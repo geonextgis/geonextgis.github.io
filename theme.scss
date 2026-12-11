@@ -664,3 +664,213 @@ footer.bb-footer { padding-top: 96px !important; padding-bottom: 36px !important
    Misc — keep portraits/figures from old global border-radius rule
    ========================================================== */
 .bb-portrait img, .quarto-grid-item img { border-radius: 0; }
+
+/* ==========================================================
+   READING NOTES
+   Landing page (reading-notes.qmd + ejs/reading-notes.ejs) and
+   individual notes (body.reading-note, see reading-notes/_metadata.yml).
+   Quiet notebook look: rules and type, few boxes.
+   ========================================================== */
+.rn-sep { margin: 0 .5em; color: var(--bb-ink-faint); }
+
+/* margin column (categories / sticky TOC) clears the fixed navbar */
+body.reading-notes-landing #quarto-margin-sidebar,
+body.reading-note #quarto-margin-sidebar { padding-top: 96px; }
+body.reading-note #quarto-margin-sidebar { top: 0; }
+/* the intro is the subtitle; the description is only for metadata */
+body.reading-notes-landing #title-block-header .description { display: none; }
+body.reading-notes-landing #title-block-header .subtitle { max-width: 62ch; font-size: 1.12rem; color: var(--bb-ink-soft); }
+
+/* ---- landing: featured latest note ---- */
+.rn-featured {
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 44px; align-items: center;
+  padding: 2.2rem 0 2.6rem; margin: .5rem 0 1rem;
+  border-top: 1px solid var(--bb-line); border-bottom: 1px solid var(--bb-line);
+}
+.rn-featured:not(:has(.rn-featured-img)) { grid-template-columns: minmax(0, 1fr); }
+.rn-eyebrow {
+  font-family: var(--bb-font-sans); font-size: .76rem; font-weight: 700; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--bb-accent); margin-bottom: .9rem;
+}
+.rn-eyebrow time { color: var(--bb-ink-soft); letter-spacing: .08em; }
+#quarto-document-content h2.rn-featured-title {
+  font-weight: 700; font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.2; letter-spacing: -.025em; margin: 0 0 .8rem;
+}
+#quarto-document-content .rn-featured-title a, #quarto-document-content .rn-item .listing-title a { color: var(--bb-ink); font-weight: inherit; }
+#quarto-document-content .rn-featured-title a:hover, #quarto-document-content .rn-item .listing-title a:hover { color: var(--bb-primary); }
+.rn-featured .rn-desc { font-size: 1.08rem; }
+.rn-featured .rn-read { margin-top: 1.1rem; }
+.rn-featured-img, .rn-item-img {
+  display: block; overflow: hidden; background: var(--bb-surface);
+  border: 1px solid var(--bb-line-2); border-radius: var(--bb-radius-sm, 12px);
+}
+.rn-featured-img { aspect-ratio: 16 / 10; }
+.rn-featured-img img, .rn-item-img img { width: 100%; height: 100%; object-fit: contain; padding: 6%; transition: transform .35s ease; }
+.rn-featured-img:hover img, .rn-item:hover .rn-item-img img { transform: scale(1.03); }
+
+/* ---- shared metadata line ---- */
+.rn-meta { font-family: var(--bb-font-serif); color: var(--bb-ink-soft); font-size: .98rem; }
+.rn-meta .rn-journal { font-style: italic; color: var(--bb-ink); }
+.rn-desc { margin: .7rem 0 0; color: var(--bb-ink); line-height: 1.6; }
+.rn-cats { margin-top: .5rem; }
+button.listing-category { cursor: pointer; line-height: 1.4; }
+
+/* ---- landing: archive header, filters, rows ---- */
+.rn-archive-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  margin-top: 3rem;
+}
+#quarto-document-content .rn-archive-head h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0; }
+.rn-count { margin: 0; font-family: var(--bb-font-sans); font-size: .92rem; color: var(--bb-ink-soft); }
+.rn-filters {
+  display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: flex-end; margin: 1.2rem 0 .6rem;
+  font-family: var(--bb-font-sans);
+}
+.rn-filters label { display: flex; flex-direction: column; gap: 4px; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--bb-ink-faint); }
+.rn-filters select { min-width: 200px; max-width: 320px; font-family: var(--bb-font-sans); font-size: .9rem; text-transform: none; letter-spacing: 0; color: var(--bb-ink); border-color: var(--bb-line); border-radius: 10px; background-color: var(--bb-cream); }
+.rn-reset { border: 0; background: none; padding: 6px 0; font-family: var(--bb-font-sans); font-weight: 600; font-size: .88rem; color: var(--bb-accent); }
+.rn-reset:hover { color: var(--bb-burnt-deep); text-decoration: underline; }
+
+.rn-list { display: flex; flex-direction: column; margin-top: .6rem; }
+.rn-item {
+  display: grid; grid-template-columns: 112px minmax(0, 1fr) 132px; gap: 26px; align-items: start;
+  padding: 26px 0; border-top: 1px solid var(--bb-line);
+}
+.rn-item:not(:has(.rn-item-img)) { grid-template-columns: 112px minmax(0, 1fr); }
+.rn-list .rn-item:last-child { border-bottom: 1px solid var(--bb-line); }
+.rn-item-date { font-family: var(--bb-font-sans); font-size: .85rem; font-weight: 600; color: var(--bb-ink-soft); padding-top: 4px; }
+#quarto-document-content .rn-item h3.listing-title { font-weight: 700; font-size: 1.2rem; line-height: 1.32; margin: 0 0 .35rem; color: var(--bb-ink); letter-spacing: -.01em; }
+.rn-item .rn-desc { font-size: 1rem; color: var(--bb-ink-soft); }
+.rn-item-img { aspect-ratio: 4 / 3; }
+.rn-empty { margin-top: 1.5rem; font-style: italic; color: var(--bb-ink-soft); }
+.rn-feed { margin-top: 2rem; font-family: var(--bb-font-sans); font-size: .9rem; }
+
+/* Quarto listing chrome on this page: search box, categories, pagination */
+.quarto-listing-filter input, #listing-reading-notes-archive-search {
+  font-family: var(--bb-font-sans); border-radius: 10px; border-color: var(--bb-line);
+}
+.quarto-listing-category-title { font-family: var(--bb-font-sans); font-size: .76rem !important; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--bb-ink-faint); cursor: pointer; }
+.quarto-listing-category .category { font-family: var(--bb-font-sans); font-size: .9rem; color: var(--bb-ink-soft); padding: 3px 0; cursor: pointer; }
+.quarto-listing-category .category:hover { color: var(--bb-primary); }
+.quarto-listing-category .category.active { color: var(--bb-primary); font-weight: 700; }
+.quarto-category-count { color: var(--bb-ink-faint); font-size: .82em; }
+.pagination .page-link { font-family: var(--bb-font-sans); color: var(--bb-primary); border-color: var(--bb-line); }
+.pagination .active .page-link { background: var(--bb-primary); border-color: var(--bb-primary); color: #fff; }
+
+/* category select duplicates the sidebar, which Quarto hides on small screens */
+.rn-filter-category { display: none !important; }
+@media (max-width: 991.98px) { .rn-filter-category { display: flex !important; } }
+@media (max-width: 860px) {
+  .rn-featured { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .rn-featured-img { order: -1; max-width: 520px; }
+  .rn-item, .rn-item:not(:has(.rn-item-img)) { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .rn-item-img { display: none; }
+  .rn-filters select { min-width: 0; width: 100%; }
+  .rn-filters label { flex: 1 1 160px; }
+}
+
+/* ---- individual note ---- */
+body.reading-note main#quarto-document-content { font-size: 1.08rem; line-height: 1.72; }
+body.reading-note #title-block-header { margin-bottom: 1.2rem; }
+body.reading-note #title-block-header h1.title {
+  font-size: clamp(1.8rem, 3.6vw, 2.6rem); line-height: 1.15; letter-spacing: -.03em; margin-bottom: .8rem;
+}
+body.reading-note #title-block-header .description { font-size: 1.15rem; color: var(--bb-ink-soft); font-style: italic; }
+/* DOI and keywords are shown in the Publication details panel instead */
+body.reading-note .quarto-title-meta > div:has(.doi),
+body.reading-note #title-block-header .keywords { display: none; }
+
+body.reading-note #quarto-document-content h2 {
+  font-size: clamp(1.45rem, 2.4vw, 1.8rem); letter-spacing: -.02em; margin-top: 3rem; margin-bottom: 1rem;
+  padding-top: 1.2rem; border-top: 1px solid var(--bb-line-2);
+}
+body.reading-note #quarto-document-content h3 { font-size: 1.18rem; margin-top: 2rem; }
+body.reading-note .header-section-number { color: var(--bb-accent); margin-right: .35em; }
+body.reading-note h2[id], body.reading-note h3[id], body.reading-note section[id] { scroll-margin-top: 96px; }
+
+/* publication details panel (generated by filters/reading-note.lua) */
+body.reading-note .rn-details {
+  margin: 1.4rem 0 2.4rem; padding: 1.4rem 1.6rem; background: var(--bb-surface);
+  border: 1px solid var(--bb-line-2); border-radius: 14px;
+}
+body.reading-note #quarto-document-content .rn-details h2 {
+  margin: 0 0 .9rem; padding: 0; border: 0; font-size: .76rem; font-weight: 700;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--bb-ink-faint);
+}
+body.reading-note .rn-details dl { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: .45rem 1.2rem; margin: 0; }
+body.reading-note .rn-details dt { font-family: var(--bb-font-sans); font-size: .86rem; font-weight: 600; color: var(--bb-ink-soft); padding-top: .15rem; }
+body.reading-note .rn-details dd { margin: 0; font-size: 1rem; line-height: 1.5; overflow-wrap: anywhere; }
+@media (max-width: 576px) {
+  body.reading-note .rn-details { padding: 1.1rem 1.1rem; }
+  body.reading-note .rn-details dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  body.reading-note .rn-details dd { margin-bottom: .55rem; }
+}
+
+/* figures, equations, tables, code */
+body.reading-note .quarto-figure img, body.reading-note figure img { max-width: 100%; height: auto; border-radius: 8px; }
+body.reading-note figcaption, body.reading-note .figure-caption, body.reading-note .table-caption {
+  font-family: var(--bb-font-serif); font-size: .94rem; color: var(--bb-ink-soft); font-style: italic; margin-top: .6rem;
+}
+body.reading-note mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding: .2rem 0; }
+body.reading-note main table {
+  display: block; max-width: 100%; overflow-x: auto; font-size: .92rem; line-height: 1.45;
+  font-family: var(--bb-font-sans); font-variant-numeric: tabular-nums;
+}
+body.reading-note main table th { color: var(--bb-ink); border-bottom: 2px solid var(--bb-ink) !important; white-space: nowrap; }
+body.reading-note main table td { border-color: var(--bb-line) !important; }
+body.reading-note div.sourceCode, body.reading-note pre.sourceCode {
+  background: var(--bb-cream-2); border: 1px solid var(--bb-line-2); border-radius: 10px;
+}
+body.reading-note pre code { font-size: .86rem; }
+
+/* sticky table of contents */
+body.reading-note #TOC, body.reading-note nav#TOC { font-family: var(--bb-font-sans); font-size: .86rem; }
+body.reading-note #toc-title { font-size: .72rem !important; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--bb-ink-faint) !important; border: 0 !important; margin: 0 0 .6rem !important; padding: 0 !important; }
+body.reading-note #TOC .nav-link { color: var(--bb-ink-soft); padding-top: .2rem; padding-bottom: .2rem; }
+body.reading-note #TOC .nav-link.active, body.reading-note #TOC .nav-link:hover { color: var(--bb-primary); }
+
+/* disclosure + previous / next */
+body.reading-note .rn-disclosure {
+  margin-top: 2.4rem; padding-top: 1rem; border-top: 1px dashed var(--bb-line);
+  font-size: .9rem; line-height: 1.55; color: var(--bb-ink-soft);
+}
+body.reading-note .rn-disclosure strong { color: var(--bb-ink); font-family: var(--bb-font-sans); font-weight: 600; }
+body.reading-note .rn-pager {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 2.4rem; padding-top: 1.4rem;
+  border-top: 1px solid var(--bb-line);
+}
+body.reading-note .rn-pager-next { text-align: right; }
+body.reading-note .rn-pager p { margin: 0; }
+body.reading-note .rn-pager-label { display: block; font-family: var(--bb-font-sans); font-size: .74rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--bb-ink-faint); margin-bottom: .3rem; }
+body.reading-note #quarto-document-content .rn-pager a { font-family: var(--bb-font-sans); font-weight: 600; font-size: 1rem; line-height: 1.35; color: var(--bb-ink); }
+body.reading-note #quarto-document-content .rn-pager a:hover { color: var(--bb-primary); }
+@media (max-width: 576px) {
+  body.reading-note .rn-pager { grid-template-columns: 1fr; }
+  body.reading-note .rn-pager-next { text-align: left; }
+  body.reading-note .rn-pager-empty { display: none; }
+}
+
+/* print: just the note */
+@media print {
+  body.reading-note::before, body.reading-note .navbar, body.reading-note .bb-footer,
+  body.reading-note #quarto-margin-sidebar, body.reading-note #TOC, body.reading-note .rn-pager,
+  body.reading-note .code-copy-button, body.reading-note .quarto-title-meta, body.reading-note .anchorjs-link { display: none !important; }
+  body.reading-note main#quarto-document-content { padding-top: 0; font-size: 11pt; line-height: 1.5; color: #000; }
+  body.reading-note #quarto-content { display: block !important; }
+  body.reading-note main.content { max-width: 100% !important; width: 100% !important; margin: 0 !important; grid-column: 1 / -1 !important; }
+  body.reading-note .rn-details { background: none; border: 1px solid #999; }
+  body.reading-note .rn-details a[href^="http"]::after { content: " <" attr(href) ">"; font-size: .85em; color: #444; }
+  body.reading-note h2, body.reading-note h3 { break-after: avoid; }
+  body.reading-note figure, body.reading-note table, body.reading-note pre, body.reading-note .rn-details { break-inside: avoid; }
+  body.reading-note main table { display: table; overflow: visible; }
+  body.reading-note a { color: #000 !important; }
+}
+
+/* navbar: seven text items + icons + CV button need tighter spacing on
+   mid-width screens before the menu collapses at 992px */
+.navbar .nav-link { white-space: nowrap; }
+@media (min-width: 992px) and (max-width: 1279.98px) {
+  .navbar .nav-link { margin: 0 .32rem; font-size: .92rem; }
+  .navbar .nav-link .cv-btn { padding-left: 14px; padding-right: 14px; }
+  .navbar-brand, .navbar-title { font-size: 1.12rem !important; }
+}

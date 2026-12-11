@@ -1,0 +1,169 @@
+---
+# ─── Reading note template ────────────────────────────────────────────────
+# Copy to reading-notes/YYYY/YYYY-MM-DD-slug/index.qmd and replace every
+# <…> placeholder. Field rules: READING_NOTES_GUIDE.md and
+# reading-notes/_schema/reading-note.schema.json.
+# Delete optional lines you cannot fill; never leave a placeholder in place.
+
+# required
+title: "<Original paper title, exactly as published>"
+description: "<One or two plain sentences: what the paper does and why it matters (≤ 300 characters)>"
+date: "<YYYY-MM-DD: date this note is published>"
+publication-date: "<YYYY-MM-DD, YYYY-MM or YYYY: the paper's publication date>"
+paper-authors:
+  - "<Surname, Given names>"
+  - "<Surname, Given names>"
+journal: "<Full journal name>"
+doi: "<10.xxxx/xxxxx: bare DOI, no https://doi.org/ prefix>"
+paper-url: "<https://… publisher landing page>"
+categories:
+  - "<Category from the list in the guide; new ones are allowed>"
+keywords:
+  - "<keyword>"
+full-text-access: "<open-access | free-to-read | preprint-available | subscription | unknown>"
+verification-status: "ai-assisted-unreviewed"
+
+# optional (delete the line if unavailable)
+image: "methodology.svg"
+image-alt: "<What the schematic shows, in one sentence>"
+bibliography: "references.bib"
+code-url: "<https://… verified code repository>"
+dataset-url: "<https://… verified dataset>"
+supplement-url: "<https://… supplementary material>"
+study-region: "<Country / region / global>"
+volume: "<volume>"
+issue: "<issue>"
+pages: "<pages or article number>"
+---
+
+<!--
+The "Publication details" panel, reading time, disclosure and previous/next
+links are generated automatically from the metadata above. Do not write them.
+Sections are numbered automatically: do not type numbers in headings.
+-->
+
+## Executive summary
+
+**Research problem.** <What question does the paper answer?>
+
+**Proposed approach.** <Data, method or model in two or three sentences.>
+
+**Principal findings.** <The main quantitative results, with numbers.>
+
+**Key takeaways.**
+
+- <Takeaway 1>
+- <Takeaway 2>
+- <Takeaway 3>
+
+## Research background and knowledge gap
+
+<Scientific context, motivation, the gap the paper addresses, and its stated objectives. Cite related work from references.bib as [@key].>
+
+## Data and experimental design
+
+<Datasets, study area, period, preprocessing, experimental design and validation strategy.>
+
+| Dataset | Type | Resolution | Period | Role |
+|:--------|:-----|:-----------|:-------|:-----|
+| <name>  | <…>  | <…>        | <…>    | <…>  |
+
+: <Table caption> {#tbl-data}
+
+## Methodology and model architecture
+
+<Detailed technical explanation of the method and its components.>
+
+The model minimises
+
+$$
+\mathcal{L}(\theta) = \frac{1}{N}\sum_{i=1}^{N}\left(y_i - f_\theta(\mathbf{x}_i)\right)^2 + \lambda \lVert \theta \rVert_2^2 ,
+$$ {#eq-loss}
+
+where … (see @eq-loss).
+
+### Methodological workflow
+
+1. <Step 1>
+2. <Step 2>
+3. <Step 3>
+
+### Visual methodology schematic
+
+![<Caption describing the methodology schematic.>](methodology.svg){#fig-methodology fig-alt="<Alt text>"}
+
+@fig-methodology summarises …
+
+## Key results and scientific findings
+
+<Quantitative results and benchmark comparisons. Report numbers as given in the paper.>
+
+| Model | Metric 1 | Metric 2 |
+|:------|---------:|---------:|
+| <…>   | <…>      | <…>      |
+
+: <Table caption> {#tbl-results}
+
+## Scientific novelty and contributions
+
+<What is genuinely new relative to prior work.>
+
+## Critical evaluation
+
+### Strengths
+
+- <…>
+
+### Limitations
+
+- <…>
+
+### Unresolved research questions
+
+- <…>
+
+### Potential improvements
+
+- <…>
+
+## Research implications and future directions
+
+<Implications for the field and promising directions.>
+
+## Reproducibility and research resources
+
+<Verified links only: code, data, supplementary material, documentation. State clearly when a resource is not publicly available.>
+
+## Overall assessment
+
+<A balanced paragraph on the paper's significance, rigour and usefulness.>
+
+## Citation
+
+**APA.** <Authors (Year). Title. *Journal*, *volume*(issue), pages. https://doi.org/…>
+
+**DOI.** [<10.xxxx/xxxxx>](https://doi.org/<10.xxxx/xxxxx>)
+
+```bibtex
+@article{<key>,
+  title   = {<Title>},
+  author  = {<Surname, Given and Surname, Given>},
+  journal = {<Journal>},
+  year    = {<YYYY>},
+  volume  = {<volume>},
+  pages   = {<pages>},
+  doi     = {<10.xxxx/xxxxx>}
+}
+```
+
+### References cited in this note
+
+<!-- Filled automatically from references.bib by [@key] citations in the text.
+     Delete this subsection if the note cites nothing beyond the paper itself. -->
+
+::: {#refs}
+:::
+
+## Verification and limitations
+
+<Which parts of the paper were accessed (abstract only, full text, supplementary material), which links were checked, and any statements in this note that could not be verified against the paper.>

@@ -1,0 +1,22 @@
+---
+title: "[Fixture] An older note in a different year directory"
+description: "Development fixture for year folders, the journal filter and previous/next ordering. Not a real paper."
+date: "2025-06-15"
+publication-date: "2024-11"
+paper-authors: ["Older, Olu", "Archive, Ari"]
+journal: "Journal of Test Fixtures"
+doi: "10.5555/fixture.0003"
+paper-url: "https://example.org/fixture-0003"
+categories: ["Crop modelling", "Climate change"]
+keywords: ["fixture"]
+full-text-access: "preprint-available"
+verification-status: "author-written"
+---
+
+## Executive summary
+
+An older fixture note with no image.
+
+## Verification and limitations
+
+Fixture only.

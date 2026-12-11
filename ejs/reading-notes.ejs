@@ -1,0 +1,193 @@
+```{=html}
+<%
+  // Reading Notes archive (reading-notes.qmd).
+  // `items` arrive sorted by note date, newest first. Quarto supplies the
+  // search box, numbered category sidebar, pagination and RSS feed; this
+  // template adds the featured latest note and the journal / year filters.
+  const esc = (s) => String(s ?? '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  // paper dates may be YYYY, YYYY-MM or YYYY-MM-DD (string or parsed Date)
+  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const isoOf = (d) => (d instanceof Date) ? d.toISOString().slice(0, 10) : String(d ?? '').trim();
+  const yearOf = (d) => { const m = isoOf(d).match(/^\d{4}/); return m ? m[0] : ''; };
+  const paperDate = (d) => {
+    const m = isoOf(d).match(/^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/);
+    if (!m) return isoOf(d);
+    if (m[3]) return `${parseInt(m[3], 10)} ${MONTHS[parseInt(m[2], 10) - 1]} ${m[1]}`;
+    if (m[2]) return `${MONTHS[parseInt(m[2], 10) - 1]} ${m[1]}`;
+    return m[1];
+  };
+  const minutes = (v) => {
+    if (v === undefined || v === null || v === '') return '';
+    const n = parseInt(String(v), 10);
+    return isNaN(n) ? String(v) : `${Math.max(1, n)} min read`;
+  };
+  const tally = (key) => {
+    const counts = {};
+    for (const it of items) { const k = key(it); if (k) counts[k] = (counts[k] || 0) + 1; }
+    return counts;
+  };
+  const journals = tally((it) => it.journal);
+  const cats = {};
+  for (const it of items) for (const c of (it.categories || [])) cats[c] = (cats[c] || 0) + 1;
+  const catNames = Object.keys(cats).sort((a, b) => a.localeCompare(b));
+  const years = tally((it) => yearOf(it['publication-date']));
+  const journalNames = Object.keys(journals).sort((a, b) => a.localeCompare(b));
+  const yearNames = Object.keys(years).sort((a, b) => b.localeCompare(a));
+  const featured = items.length ? items[0] : null;
+
+  const meta = (item) => {
+    const parts = [];
+    if (item.journal) parts.push(`<span class="rn-journal">${esc(item.journal)}</span>`);
+    if (item['publication-date']) parts.push(`<span class="rn-pubdate">Paper published ${esc(paperDate(item['publication-date']))}</span>`);
+    const rt = minutes(item['reading-time']);
+    if (rt) parts.push(`<span class="rn-readtime">${esc(rt)}</span>`);
+    return parts.join('<span class="rn-sep" aria-hidden="true">·</span>');
+  };
+  const chips = (item) => (item.categories || []).map((c) =>
+    `<button type="button" class="listing-category" onclick="window.quartoListingCategory('${utils.b64encode(c)}'); return false;">${esc(c)}</button>`
+  ).join('');
+  const thumb = (item, cls) => item.image
+    ? `<a class="${cls} no-external-icon" href="${item.path}" tabindex="-1" aria-hidden="true"><img loading="lazy" src="${esc(item.image)}" alt="${esc(item['image-alt'] || '')}" onerror="this.parentElement.remove()"></a>`
+    : '';
+%>
+
+<% if (featured) { %>
+<section class="rn-featured" aria-labelledby="rn-featured-title">
+  <div class="rn-featured-text">
+    <div class="rn-eyebrow">Latest note<span class="rn-sep" aria-hidden="true">·</span><time><%- featured.date %></time></div>
+    <h2 class="rn-featured-title no-anchor" id="rn-featured-title"><a href="<%= featured.path %>"><%- featured.title %></a></h2>
+    <div class="rn-meta"><%= meta(featured) %></div>
+    <% if (featured.description) { %><p class="rn-desc"><%- featured.description %></p><% } %>
+    <div class="rn-cats"><%= chips(featured) %></div>
+    <a class="section-more rn-read" href="<%= featured.path %>">Read the note</a>
+  </div>
+  <%= thumb(featured, 'rn-featured-img') %>
+</section>
+<% } %>
+
+<div class="rn-archive-head">
+  <h2 class="no-anchor" id="archive">Archive</h2>
+  <p class="rn-count" aria-live="polite">
+    <span id="rn-count-visible"><%- items.length %></span>
+    <%- items.length === 1 ? 'note' : 'notes' %><span id="rn-count-total" class="d-none"> of <%- items.length %></span>
+    <% if (journalNames.length) { %><span class="rn-sep" aria-hidden="true">·</span><%- journalNames.length %> <%- journalNames.length === 1 ? 'journal' : 'journals' %><% } %>
+  </p>
+</div>
+
+<% if (items.length) { %>
+<div class="rn-filters" role="group" aria-label="Filter reading notes">
+  <label class="rn-filter-category">
+    <span>Category</span>
+    <select id="rn-filter-category" class="form-select form-select-sm">
+      <option value="">All categories</option>
+      <% for (const c of catNames) { %><option value="<%- utils.b64encode(c) %>"><%- c %> (<%- cats[c] %>)</option><% } %>
+    </select>
+  </label>
+  <label>
+    <span>Journal</span>
+    <select id="rn-filter-journal" class="form-select form-select-sm">
+      <option value="">All journals</option>
+      <% for (const j of journalNames) { %><option value="<%- j %>"><%- j %> (<%- journals[j] %>)</option><% } %>
+    </select>
+  </label>
+  <label>
+    <span>Paper year</span>
+    <select id="rn-filter-year" class="form-select form-select-sm">
+      <option value="">All years</option>
+      <% for (const y of yearNames) { %><option value="<%- y %>"><%- y %> (<%- years[y] %>)</option><% } %>
+    </select>
+  </label>
+  <button type="button" id="rn-filter-reset" class="rn-reset" hidden>Clear filters</button>
+</div>
+<% } %>
+
+<div class="list rn-list">
+<% for (const item of items) { %>
+  <article class="rn-item" <%= metadataAttrs(item) %> data-journal="<%- item.journal || '' %>" data-year="<%- yearOf(item['publication-date']) %>">
+    <div class="rn-item-date"><time class="listing-date"><%- item.date %></time></div>
+    <div class="rn-item-body">
+      <h3 class="no-anchor listing-title"><a href="<%= item.path %>"><%- item.title %></a></h3>
+      <div class="rn-meta"><%= meta(item) %></div>
+      <% if (item.description) { %><p class="rn-desc listing-description"><%- item.description %></p><% } %>
+      <div class="rn-cats listing-categories"><%= chips(item) %></div>
+      <div class="d-none" aria-hidden="true"><span class="listing-journal"><%- item.journal || '' %></span> <span class="listing-paper-authors"><%- [].concat(item['paper-authors'] || []).join('; ') %></span> <span class="listing-keywords"><%- [].concat(item.keywords || []).join('; ') %></span> <span class="listing-doi"><%- item.doi || '' %></span></div>
+    </div>
+    <%= thumb(item, 'rn-item-img') %>
+  </article>
+<% } %>
+</div>
+
+<% if (!items.length) { %>
+<p class="rn-empty">The first reading notes are on their way. Subscribe to the <a href="reading-notes.xml">RSS feed</a> to hear about new ones.</p>
+<% } %>
+
+<p class="rn-feed"><a href="reading-notes.xml"><i class="bi bi-rss" aria-hidden="true"></i> Subscribe via RSS</a></p>
+
+<script>
+(function () {
+  // Journal / year filters, combined with Quarto's own category filter and
+  // text search. Quarto owns the List.js instance; we only re-apply a
+  // combined filter whenever any of the three inputs changes.
+  var LISTING = 'listing-reading-notes-archive';  // Quarto prefixes the listing id
+  function decode(b64) { try { return decodeURIComponent(atob(b64)); } catch (e) { return ''; } }
+  function activeCategory() {
+    var el = document.querySelector('.quarto-listing-category .category.active');
+    return el ? decode(el.getAttribute('data-category') || '') : '';
+  }
+  function init() {
+    var lists = window['quarto-listings'];
+    var list = lists && lists[LISTING];
+    if (!list) { return setTimeout(init, 50); }
+    var journal = document.getElementById('rn-filter-journal');
+    var year = document.getElementById('rn-filter-year');
+    var reset = document.getElementById('rn-filter-reset');
+    var category = document.getElementById('rn-filter-category');  // small screens only
+    var visible = document.getElementById('rn-count-visible');
+    var total = document.getElementById('rn-count-total');
+
+    function apply() {
+      var cat = activeCategory();
+      if (category) category.value = cat ? btoa(encodeURIComponent(cat)) : '';
+      var j = journal ? journal.value : '';
+      var y = year ? year.value : '';
+      if (reset) reset.hidden = !(j || y);
+      if (!cat && !j && !y) { list.filter(); return; }
+      list.filter(function (item) {
+        var d = item.elm.dataset;
+        if (j && d.journal !== j) return false;
+        if (y && d.year !== y) return false;
+        if (cat) {
+          var cats = d.categories ? decode(d.categories).split(',') : [];
+          if (cats.indexOf(cat) === -1) return false;
+        }
+        return true;
+      });
+    }
+    function count() {
+      if (!visible) return;
+      visible.textContent = list.matchingItems.length;
+      if (total) total.classList.toggle('d-none', list.matchingItems.length === list.items.length);
+    }
+    if (category) category.addEventListener('change', function () {
+      if (category.value) window.quartoListingCategory(category.value);
+      else document.querySelector('.quarto-listing-category-title').click();
+      setTimeout(apply, 0);
+    });
+    if (journal) journal.addEventListener('change', apply);
+    if (year) year.addEventListener('change', apply);
+    if (reset) reset.addEventListener('click', function () { journal.value = ''; year.value = ''; apply(); });
+    // Quarto's category click replaces the filter; re-apply ours afterwards.
+    document.querySelectorAll('.quarto-listing-category .category, .quarto-listing-category-title, .rn-list .listing-category, .rn-featured .listing-category')
+      .forEach(function (el) { el.addEventListener('click', function () { setTimeout(apply, 0); }); });
+    window.addEventListener('hashchange', function () { setTimeout(apply, 0); });
+    list.on('updated', count);
+    apply();
+    count();
+  }
+  if (document.readyState !== 'loading') init();
+  else document.addEventListener('DOMContentLoaded', init);
+})();
+</script>
+```

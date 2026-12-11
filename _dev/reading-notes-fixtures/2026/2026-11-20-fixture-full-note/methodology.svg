@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="t">
+  <title id="t">Synthetic methodology schematic: data, model, evaluation</title>
+  <rect width="960" height="540" fill="#FBF7EE"/>
+  <g font-family="Satoshi, system-ui, sans-serif" font-size="30" font-weight="700" text-anchor="middle">
+    <rect x="60" y="200" width="220" height="140" rx="18" fill="#36513C"/><text x="170" y="280" fill="#fff">Data</text>
+    <rect x="370" y="200" width="220" height="140" rx="18" fill="#6E7350"/><text x="480" y="280" fill="#fff">Model</text>
+    <rect x="680" y="200" width="220" height="140" rx="18" fill="#BC5C32"/><text x="790" y="280" fill="#fff">Evaluation</text>
+  </g>
+  <g stroke="#2B2620" stroke-width="5" fill="none"><path d="M285 270h75M595 270h75"/></g>
+  <g fill="#2B2620"><path d="M360 258l18 12-18 12z"/><path d="M670 258l18 12-18 12z"/></g>
+</svg>
