@@ -1,0 +1,201 @@
+---
+title: "The contribution of animal pollinators to world crops"
+description: "A global synthesis quantifies animal pollination benefits for crop yield and quality, highlighting the dependence of regional crops and the importance of distinguishing crop-level effects from production-weighted estimates."
+date: "2026-12-11"
+publication-date: "2026-12-09"
+paper-authors:
+  - "Obregon, Diana"
+  - "Davis, Jules K."
+  - "Deutsch, Kaitlin R."
+  - "Figueroa, Laura L."
+  - "Pederson, Grace"
+  - "Morris-Knower, Jim"
+  - "Urban-Mead, Katherine R."
+  - "Grab, Heather"
+journal: "Nature"
+doi: "10.1038/s41586-026-11389-4"
+paper-url: "https://www.nature.com/articles/s41586-026-11389-4"
+categories:
+  - "Biodiversity and resilience"
+  - "Landscape ecology"
+  - "Agroecosystem modelling"
+keywords:
+  - "animal pollination"
+  - "crop yield"
+  - "crop quality"
+  - "meta-analysis"
+  - "regional crops"
+  - "ecosystem services"
+full-text-access: "open-access"
+verification-status: "ai-assisted-unreviewed"
+image: "methodology.svg"
+image-alt: "Diagram connecting pollination experiments and evidence synthesis to crop-level estimates and production-weighted global assessment."
+study-region: "Global"
+---
+
+## Executive summary
+
+**Research problem.** A crop may depend strongly on animal pollination even if it occupies little of the world's agricultural land. Assessments centred on major commodities can therefore obscure important vulnerabilities in regional food systems. Obregon and colleagues ask how much animal pollination contributes to crop production and quality when these less prominent crops are explicitly considered.
+
+**Proposed approach.** The researchers combine experimental pollination contrasts from published research with existing crop-dependence estimates and national agricultural production statistics. They distinguish the biological response of individual crops from the aggregate contribution to agricultural output.
+
+**Principal findings.** The synthesis covers 436 crops, drawing on 893 studies in 80 countries. The estimated animal-pollination contribution to annual world crop production during 2012–2022 is 13.4%. Crop-level contributions are substantially greater for regional crops than for globally produced crops. These findings are reported in the [original article](https://www.nature.com/articles/s41586-026-11389-4).
+
+**Key takeaways.**
+
+- Dependence on animal pollination is a crop-specific biological property, not simply a function of cropped area.
+- An estimate weighted by production answers a different question from an average across crop species.
+- Food quality and quantity deserve separate attention in ecosystem-service assessment.
+- For landscape modelling, dependence estimates provide a starting point for translating pollinator activity into crop outcomes, not a complete predictive model of service provision.
+
+## Research background and knowledge gap
+
+Crop production is frequently described through the availability of water, nutrients and radiation, together with the genetic potential of a plant. Yet for many crops, these resources cannot fully translate into harvested reproductive organs unless pollen reaches the appropriate floral structures. Pollination is thus an important biological link between ecosystems and agricultural production.
+
+A distinction is needed between the capacity of a crop to benefit from pollination and the actual delivery of that service. The former concerns plant reproductive biology; the latter depends on pollinator populations, flowering schedules, environmental conditions and access to flowers. A crop can be biologically dependent on insects even when the existing service is already sufficient, or it can experience a shortage that prevents attainment of its potential yield.
+
+Large-scale assessments also face a representativeness problem. Global commodity statistics are dominated by crops produced in substantial quantities. A crop that contributes relatively little to worldwide tonnage may nevertheless be indispensable for a particular community's diet, income or cultural practices. Losing a local crop cannot necessarily be compensated for by producing an equivalent mass of an unrelated commodity.
+
+The paper's central objective is to quantify the scope of agricultural dependence on animal-mediated pollen transfer, including regional crops and traits that reflect product quality. An additional objective is to characterise the animals involved. For landscape scientists, the question matters because a crop field is connected to its surroundings through the movement of pollinators; the study itself, however, estimates dependence rather than the spatial mechanism of that movement.
+
+## Data and experimental design
+
+The underlying observations come from comparisons in which animals could access reproductive plant structures or were prevented from doing so. This provides a stronger basis for estimating the biological contribution of pollination than simply correlating crop yield with insect abundance.
+
+The paper follows a systematic screening protocol. The new experimental evidence spans publications from 1925 to 2020 and covers 288 crops; prior assessments supplement the resulting crop inventory. The national scaling analysis uses production statistics from FAOSTAT for 2012–2022. These are distinct time periods: the experimental archive informs dependence estimates, while the production archive determines the scale to which those estimates are applied.
+
+| Evidence component | Unit of analysis | Function in the study |
+|:--|:--|:--|
+| Experimental literature | Pollination and exclusion contrasts | Estimate biological response |
+| Earlier crop assessments | Crop-level dependence information | Extend crop coverage |
+| FAOSTAT | Country, commodity and year | Weight crop dependence by production |
+| Reported flower visitors | Animal taxon and crop | Describe the diversity of visitors |
+
+: Distinct evidence streams used for estimating pollination contributions. {#tbl-data}
+
+This is a synthesis of experiments rather than a new coordinated field experiment. Consequently, it does not have a conventional train–test split. Its reliability depends instead on transparent selection criteria, the treatment of repeated observations, the representativeness of crop and geographical coverage, and sensitivity to individual studies.
+
+For interpretation, readers should distinguish an observed treatment contrast from a crop-level estimate supplemented by historical classifications. These two types of evidence do not carry the same precision. A national production estimate inherits uncertainty from the dependence estimates used to construct it.
+
+## Methodology and model architecture
+
+The analytical logic can be understood in three stages: estimate the contribution of pollination to a measured trait, combine estimates across experiments, and translate the resulting crop dependence into a production-scale quantity.
+
+Let $P$ denote the response measured with pollination and $E$ the corresponding response measured under exclusion. For a desirable trait and positive responses, the paper's bounded effect-size definition can be written equivalently as
+
+$$
+d = 100\frac{P-E}{\max(P,E)}.
+$$ {#eq-dependence}
+
+For traits where smaller values are preferable, the interpretation of the sign is reversed. The expression in @eq-dependence makes the denominator particularly clear: it is the larger of the two measured responses, not automatically the exclusion value. This differs from a conventional percentage increase relative to a baseline.
+
+For example, consider an imaginary crop producing 100 units with animal pollination and 60 without. The contribution would be 40%, whereas the conventional increase over the exclusion treatment would be approximately 67%. These values refer to the same hypothetical experiment but communicate different quantities. Confusing the denominators would distort interpretation of the paper's results.
+
+The authors retain the largest available contrast for a response and use hierarchical bootstrap resampling to combine observations (999 repetitions). The maximum contrast is relevant when asking about the potential contribution of pollination; it is not necessarily a measure of the additional yield achievable under existing farm conditions.
+
+Bootstrapping means repeatedly drawing samples with replacement from the available evidence and recomputing a statistic. A hierarchy matters because several measurements may originate from the same experiment. Treating every measurement as an independent experiment could make heavily sampled studies dominate the estimate. The article also examines sensitivity to removing individual studies.
+
+To see the production calculation intuitively, let $Q_{ci}$ be the recorded production of crop $i$ in country $c$, and let $d_i$ be its contribution expressed as a fraction. The conceptual production-weighted expression is
+
+$$
+D_c = \frac{\sum_i Q_{ci}d_i}{\sum_i Q_{ci}}.
+$$ {#eq-production}
+
+This is an explanatory restatement of the aggregation described in the Methods, with the study's crop eligibility and missing-data conventions applied before weighting. Multiplying a crop's production by its estimated dependence gives an attributed quantity; adding such quantities and dividing by total output produces a national share. The denominator includes production, rather than a count of crop species.
+
+### Methodological workflow
+
+1. Define the crop inventory and identify relevant published experiments.
+2. Harmonise crop identities and response variables across studies.
+3. Calculate comparable effect sizes for pollination treatments and animal exclusion.
+4. Aggregate evidence at crop level and distinguish regional from global crops.
+5. Link dependence estimates to recorded agricultural production and summarise reported animal taxa.
+
+### Visual methodology schematic
+
+![Original conceptual schematic of the evidence-to-production workflow; icons are illustrative rather than depictions of particular experiments.](methodology.svg){#fig-methodology fig-alt="Pollination contrasts lead to crop-level dependence estimates, which combine with production statistics to quantify aggregate contributions."}
+
+@fig-methodology highlights the difference between biological dependence and production-weighted attribution.
+
+## Key results and scientific findings
+
+| Quantity | Reported estimate |
+|:--|--:|
+| Crops with increased yield in the presence of animal pollinators | 89% |
+| Mean crop-level yield contribution | 55% |
+| Mean crop-level quality contribution | 30% |
+| Mean crop-level yield contribution for regional crops | 61% |
+| Mean crop-level yield contribution for global crops | 48% |
+| Average share of annual world crop production attributed to pollination | 13.4% |
+
+: Selected results from the article's main text and Figure 1. Crop-level means are distinct from the production-weighted share. {#tbl-results}
+
+The difference between 55% and 13.4% is scientifically meaningful rather than contradictory. Consider a hypothetical food system with a low-volume, highly dependent fruit crop and a high-volume grain crop with negligible dependence. The two crops might receive equal weight in a species-level average, while the grain dominates a production-weighted average. Neither number is intrinsically more correct: each answers a different question.
+
+The regional–global contrast likewise suggests that an assessment restricted to high-volume commodities may systematically overlook biological dependence. It does not show that regional crops would necessarily lose a fixed percentage of yield in any particular landscape. Actual losses depend on local conditions, the abundance and identity of pollinators, crop cultivars and existing management.
+
+The study also documents diverse flower visitors and managed pollinating animals. A visitor record should not be equated with demonstrated pollination effectiveness: the presence of an animal near a flower is not sufficient evidence that it transfers compatible pollen.
+
+## Scientific novelty and contributions
+
+The contribution is primarily an expansion and integration of empirical evidence, not the invention of a new crop simulation algorithm. It brings regional crop dependence and product quality into a common global assessment alongside conventional yield measurements.
+
+The separation of crop-level and production-scale quantities provides a useful bridge between ecological experiments and agricultural accounting. It makes clear why the significance of an ecosystem service can appear different depending on the aggregation rule.
+
+For researchers constructing landscape indicators, this distinction is valuable because indicator choice determines which vulnerabilities are visible. A tonnage-based indicator can be appropriate for aggregate production but insufficient for evaluating dietary diversity or the livelihoods of specialised producers.
+
+## Critical evaluation
+
+### Strengths
+
+The experimental contrast gives the synthesis a clear biological interpretation. The use of a bounded effect size facilitates comparison of traits with different units, and hierarchical resampling acknowledges the clustered nature of the evidence. Explicit inclusion of regional crops broadens the assessment beyond widely studied commodities. Separating yield and quality also prevents the latter from being implicitly treated as unimportant.
+
+### Limitations
+
+- Dependence differs among cultivars and environments. A single crop-level coefficient cannot describe every field.
+- Selecting the strongest experimental contrast gives a useful upper-bound interpretation, but may be inappropriate for representing the marginal benefit of increasing pollinator abundance.
+- The evidence base is geographically uneven, and the authors identify numerous crops lacking quantitative estimates. Missing observations should not be interpreted as proof that pollination is irrelevant.
+- The national scaling calculation is an attribution exercise. It does not simulate adaptation, substitution, prices, behavioural responses or changing pollinator populations following a disturbance.
+- The experimental literature ends before the production time series. Transferring dependence estimates across these periods assumes that the synthesis remains informative despite changing varieties and management.
+
+### Unresolved research questions
+
+How do dependence coefficients vary with the type and configuration of semi-natural habitat? How much does pollination limitation change between normal and extreme-weather years? Does simultaneous loss of several visitor groups lead to a larger reduction in production than would be predicted by average crop dependence? These are questions that the global synthesis motivates but does not directly resolve.
+
+### Potential improvements
+
+A future analysis could represent crop dependence and observed pollination supply separately, with uncertainty assigned to each. Harmonised field experiments that measure fruit set, yield and quality under different levels of visitation could help estimate response curves rather than only contrasting presence with exclusion. Linking experiments to mapped floral resources, nesting habitats and management histories could help explain why outcomes differ within the same crop.
+
+## Research implications and future directions
+
+For an agroecosystem model, a useful conceptual extension would be to represent crop-specific sensitivity to pollination as a parameter and actual pollination service as a dynamic, spatially varying state or external input. Such a model would require independent evidence to connect habitat configuration, pollinator movement, flowering and successful pollen delivery. The paper does not supply or validate that model; this is a possible application of its evidence.
+
+A landscape assessment could also report several complementary outcomes: total production, production diversity and crop quality. This would avoid reducing all ecosystem-service contributions to a single mass-based indicator.
+
+## Reproducibility and research resources
+
+The [publisher's full-text article](https://www.nature.com/articles/s41586-026-11389-4) provides the Methods, figure captions, extended-data descriptions and supplementary-resource listings. Its Data availability and Code availability statements identify a Figshare deposit (DOI 10.6084/m9.figshare.30277033). That destination could not be independently retrieved for this note; therefore no independently verified code or dataset URL is supplied in the metadata. The analyses were not rerun.
+
+## Overall assessment
+
+This is a valuable global synthesis for understanding the biological contribution of pollinators to agricultural production, particularly the difference between crop-level dependence and aggregate output. Its main value for landscape modelling lies in supplying a structured empirical perspective on one ecosystem service often omitted from crop productivity assessments. The results should be used with their experimental and aggregation assumptions in mind. They are better interpreted as evidence about potential dependence than as universal predictions of yield loss under local pollinator decline.
+
+## Citation
+
+**APA.** Obregon, D., Davis, J. K., Deutsch, K. R., Figueroa, L. L., Pederson, G., Morris-Knower, J., Urban-Mead, K. R., & Grab, H. (2026). The contribution of animal pollinators to world crops. *Nature*. https://doi.org/10.1038/s41586-026-11389-4
+
+**DOI.** [10.1038/s41586-026-11389-4](https://doi.org/10.1038/s41586-026-11389-4)
+
+```bibtex
+@article{obregon2026pollinators,
+  title = {The contribution of animal pollinators to world crops},
+  author = {Obregon, Diana and Davis, Jules K. and Deutsch, Kaitlin R. and Figueroa, Laura L. and Pederson, Grace and Morris-Knower, Jim and Urban-Mead, Katherine R. and Grab, Heather},
+  journal = {Nature},
+  year = {2026},
+  doi = {10.1038/s41586-026-11389-4}
+}
+```
+
+## Verification and limitations
+
+The publisher's open-access HTML article, author list, publication date, Methods, main results and figure captions were consulted. The publication and headline findings were cross-checked against the Penn State research announcement. Supplementary files, underlying data and analysis code were not independently inspected. DOI redirects and the external Figshare deposit could not be retrieved directly through the available web service, although the article's DOI is confirmed on the publisher page. The schematic and illustrative examples are original explanatory material, not author figures or empirical observations. This note has not been reviewed by the site owner.
