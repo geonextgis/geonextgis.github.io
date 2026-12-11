@@ -1,20 +1,18 @@
 [
   {
-    "listing": "/publications.html",
+    "listing": "/reading-notes.html",
     "items": []
   },
   {
-    "listing": "/posts.html",
+    "listing": "/presentations.html",
     "items": [
-      "/posts/2026-10-01-phd-university-of-bonn.html",
-      "/posts/2025-09-01-tropentag-hy4cast-workshop.html",
-      "/posts/2025-04-01-egu-2025-posters.html",
-      "/posts/2025-01-01-joining-zalf.html"
+      "/presentations/2026_05_EGU_planetary_boundaries.html",
+      "/presentations/2025_10_Pantnagar_phenology.html",
+      "/presentations/2025_04_EGU_diffusion_models.html",
+      "/presentations/2025_04_EGU_CORINE.html",
+      "/presentations/2024_02_R-FARM_Bonn.html",
+      "/presentations/2023_09_Rampurhat_seminar.html"
     ]
-  },
-  {
-    "listing": "/about.html",
-    "items": []
   },
   {
     "listing": "/index.html",
@@ -32,20 +30,20 @@
     ]
   },
   {
-    "listing": "/presentations.html",
+    "listing": "/about.html",
+    "items": []
+  },
+  {
+    "listing": "/posts.html",
     "items": [
-      "/presentations/2026_05_EGU_planetary_boundaries.html",
-      "/presentations/2025_10_Pantnagar_phenology.html",
-      "/presentations/2025_04_EGU_diffusion_models.html",
-      "/presentations/2025_04_EGU_CORINE.html",
-      "/presentations/2024_02_R-FARM_Bonn.html",
-      "/presentations/2023_09_Rampurhat_seminar.html"
+      "/posts/2026-10-01-phd-university-of-bonn.html",
+      "/posts/2025-09-01-tropentag-hy4cast-workshop.html",
+      "/posts/2025-04-01-egu-2025-posters.html",
+      "/posts/2025-01-01-joining-zalf.html"
     ]
   },
   {
-    "listing": "/reading-notes.html",
-    "items": [
-      "/reading-notes/2026/2026-12-11-li-crop-yield-drought-pluvial/index.html"
-    ]
+    "listing": "/publications.html",
+    "items": []
   }
 ]
