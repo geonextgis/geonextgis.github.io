@@ -14,6 +14,10 @@ The design and site structure are adapted from [Ben Black's website](https://git
 | `publications.qmd` + `publications/*.yaml` | Journal articles and "Beyond the papers" (software and projects). |
 | `presentations.qmd` + `presentations/presentations.yaml` | Presentations (one page each, generated from the YAML). |
 | `posts.qmd` + `posts/*.qmd` | Blog posts. |
+| `reading-notes.qmd` + `reading-notes/YYYY/YYYY-MM-DD-slug/` | Reading Notes: one folder per paper (see `READING_NOTES_GUIDE.md`). |
+| `filters/reading-note.lua`, `ejs/reading-notes.ejs` | Reading-note page furniture (details panel, prev/next, disclosure) and the archive listing. |
+| `_templates/reading-note.qmd`, `reading-notes/_schema/` | Note template and metadata schema. |
+| `scripts/validate-reading-notes.py`, `_dev/reading-notes-fixtures/` | Note validator and synthetic test fixtures (never published). |
 | `ejs/` | Listing templates (publication rows, timeline rows, skills chips). |
 | `assets/` | Images (portrait, covers, paper grain). |
 | `fetch-assets.R`, `create_presentation_qmds.R` | Pre-render steps (see below). |
@@ -42,6 +46,11 @@ Presentations are managed through a YAML-based system:
 
 ### Posts
 Create `posts/YYYY-MM-DD-short-title.qmd` with `title`, `description`, `date`, `image` and `categories` in the front matter. Code in posts is frozen (`posts/_metadata.yml`), so run `quarto render` locally after editing a post that executes code, and commit `_freeze/`.
+
+### Reading Notes
+Each note is a self-contained folder `reading-notes/YYYY/YYYY-MM-DD-slug/` with an `index.qmd` (copied from `_templates/reading-note.qmd`) plus its figures and `references.bib`. New folders appear automatically in the archive, categories, search and `reading-notes.xml` feed; no configuration changes are needed. The full contract (metadata, sections, assets, publishing steps) is in [`READING_NOTES_GUIDE.md`](READING_NOTES_GUIDE.md).
+
+Check notes with `python3 scripts/validate-reading-notes.py` (add `--render` to build a temporary copy of the site, `--with-fixtures` to test with the synthetic notes in `_dev/`). The deploy workflow runs the validator first and leaves out any note with fatal problems, so one bad note cannot take the site down.
 
 ### About page
 Edit `about/experience.yaml`, `about/education.yaml`, `about/skills.yaml`, `about/honours.yaml` and `about/workshops.yaml`. The order in each file is the order on the page.

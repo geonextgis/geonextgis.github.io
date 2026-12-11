@@ -12,3 +12,6 @@
 # rendered site — published to the gh-pages branch by the GitHub Action
 /docs/
 /_site/
+
+# generated in CI by scripts/validate-reading-notes.py --write-index
+/reading-notes-index.json

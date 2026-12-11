@@ -1,0 +1,171 @@
+---
+title: "[Fixture] A synthetic paper title used to test every reading-note feature"
+description: "Development fixture. Exercises the details panel, equations, figures, tables, citations, BibTeX copy, charts and navigation. Not a real paper."
+date: "2026-11-20"
+publication-date: "2026-03-07"
+paper-authors:
+  - "Example, Ada"
+  - "Placeholder, Ben"
+  - "Synthetic, Chandra"
+journal: "Journal of Test Fixtures"
+doi: "https://doi.org/10.5555/FIXTURE.0001"
+paper-url: "https://example.org/fixture-0001"
+categories:
+  - "Crop modelling"
+  - "Scientific machine learning"
+  - "Earth observation"
+keywords:
+  - "fixture"
+  - "layout test"
+full-text-access: "open-access"
+verification-status: "ai-assisted-unreviewed"
+image: "methodology.svg"
+image-alt: "Three boxes linked by arrows: data, model, evaluation"
+bibliography: "references.bib"
+code-url: "https://example.org/fixture-code"
+dataset-url: "https://example.org/fixture-data"
+study-region: "Nowhere (synthetic)"
+volume: "1"
+issue: "2"
+pages: "100-120"
+---
+
+## Executive summary
+
+**Research problem.** This fixture checks that a long reading note renders correctly. It is not a real paper and contains no scientific claims.
+
+**Proposed approach.** Every element allowed by the template appears once: equations, a figure with a cross-reference, tables, a chart, code, citations and a BibTeX block.
+
+**Principal findings.** If this page renders with a details panel, a sticky table of contents and previous/next links, the framework works.
+
+**Key takeaways.**
+
+- The details panel is generated from metadata.
+- Section numbers are generated automatically.
+- Optional assets may be missing without breaking the build.
+
+## Research background and knowledge gap
+
+Placeholder prose for layout testing. Related work is cited from the local bibliography [@fixture2024a; @fixture2025b]. Inline maths such as $\hat{y} = f_\theta(\mathbf{x})$ should render in the body text.
+
+## Data and experimental design
+
+| Dataset | Type | Resolution | Period | Role |
+|:--------|:-----|:-----------|:-------|:-----|
+| Synthetic A | Raster | 10 m | 2018–2022 | Input |
+| Synthetic B | Tabular | County | 2000–2022 | Target |
+| Synthetic C with a deliberately long name to test table wrapping on narrow screens | Station | Point | 1990–2022 | Validation |
+
+: Datasets used in this fixture. {#tbl-data}
+
+@tbl-data lists the inputs.
+
+## Methodology and model architecture
+
+The loss function is
+
+$$
+\mathcal{L}(\theta) = \frac{1}{N}\sum_{i=1}^{N}\left(y_i - f_\theta(\mathbf{x}_i)\right)^2 + \lambda \lVert \theta \rVert_2^2 ,
+$$ {#eq-loss}
+
+and @eq-loss is minimised with stochastic gradient descent.
+
+### Methodological workflow
+
+1. Prepare inputs.
+2. Train the model.
+3. Evaluate on held-out data.
+
+```{mermaid}
+flowchart LR
+  A[Inputs] --> B[Model] --> C[Evaluation]
+```
+
+### Visual methodology schematic
+
+![Synthetic methodology schematic.](methodology.svg){#fig-methodology fig-alt="Three boxes linked by arrows: data, model, evaluation"}
+
+@fig-methodology shows the workflow.
+
+```python
+import torch
+loss = torch.nn.functional.mse_loss(pred, target)
+```
+
+## Key results and scientific findings
+
+| Model | RMSE | R² |
+|:------|-----:|---:|
+| Baseline | 1.00 | 0.50 |
+| Fixture model | 0.80 | 0.60 |
+
+: Synthetic results. {#tbl-results}
+
+```{ojs}
+//| label: fig-chart
+//| fig-cap: "A client-side chart (Observable JS, no execution engine needed)."
+Plot.plot({
+  marks: [Plot.barY([{m: "Baseline", v: 1.0}, {m: "Fixture", v: 0.8}], {x: "m", y: "v", fill: "#36513C"})],
+  y: {label: "RMSE"}
+})
+```
+
+## Scientific novelty and contributions
+
+Placeholder.
+
+## Critical evaluation
+
+### Strengths
+
+- Placeholder strength.
+
+### Limitations
+
+- Placeholder limitation.
+
+### Unresolved research questions
+
+- Placeholder question.
+
+### Potential improvements
+
+- Placeholder improvement.
+
+## Research implications and future directions
+
+Placeholder.
+
+## Reproducibility and research resources
+
+Links point to example.org because this is a fixture.
+
+## Overall assessment
+
+Placeholder.
+
+## Citation
+
+**APA.** Example, A., Placeholder, B., & Synthetic, C. (2026). A synthetic paper title used to test every reading-note feature. *Journal of Test Fixtures*, *1*(2), 100–120. https://doi.org/10.5555/fixture.0001
+
+```bibtex
+@article{example2026fixture,
+  title   = {A synthetic paper title used to test every reading-note feature},
+  author  = {Example, Ada and Placeholder, Ben and Synthetic, Chandra},
+  journal = {Journal of Test Fixtures},
+  year    = {2026},
+  volume  = {1},
+  number  = {2},
+  pages   = {100--120},
+  doi     = {10.5555/fixture.0001}
+}
+```
+
+### References cited in this note
+
+::: {#refs}
+:::
+
+## Verification and limitations
+
+Fixture only: nothing here was verified because nothing here is real.

@@ -1,6 +1,9 @@
 project:
   type: website
   output-dir: docs
+  render:
+    - "**/*.qmd"
+    - "!READING_NOTES_GUIDE.md"   # repository documentation, not a page
   pre-render:
     - fetch-assets.R
     - create_presentation_qmds.R
@@ -29,6 +32,9 @@ website:
       - text: "Posts"
         href: index.qmd#posts
         aria-label: "Posts"
+      - text: "Reading Notes"
+        href: reading-notes.qmd
+        aria-label: "Reading Notes"
       - text: "{{< fa solid envelope >}}"
         href: mailto:Krishnagopal.Halder@zalf.de
         aria-label: "Email"

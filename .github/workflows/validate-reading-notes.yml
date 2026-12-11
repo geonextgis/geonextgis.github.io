@@ -1,0 +1,44 @@
+# Checks reading notes on every branch and pull request that touches them.
+# Fails (red X) when a note has FATAL problems or ERRORs; deployment from
+# main is handled separately by quarto_render.yml and is never blocked here.
+name: Validate reading notes
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "reading-notes/**"
+      - "reading-notes.qmd"
+      - "filters/reading-note.lua"
+      - "ejs/reading-notes.ejs"
+      - "scripts/validate-reading-notes.py"
+  push:
+    paths:
+      - "reading-notes/**"
+      - "reading-notes.qmd"
+      - "filters/reading-note.lua"
+      - "ejs/reading-notes.ejs"
+      - "scripts/validate-reading-notes.py"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+
+      - name: Validate reading notes (metadata, structure, links)
+        run: |
+          python -m pip install --quiet pyyaml
+          python scripts/validate-reading-notes.py --format github
+
+      - name: Render check (site copy, without R pre-render steps)
+        run: python scripts/validate-reading-notes.py --format github --render

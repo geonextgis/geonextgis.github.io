@@ -1,0 +1,48 @@
+# Defaults for every reading note:
+#   reading-notes/YYYY/YYYY-MM-DD-slug/index.qmd
+# A note's own front matter only needs the fields in READING_NOTES_GUIDE.md.
+# Do not put per-note values here.
+
+filters:
+  - ../filters/reading-note.lua   # details panel, reading time, prev/next, disclosure
+
+body-classes: reading-note
+# `journal` is a plain string here, but Quarto's built-in schema reserves it
+# for JATS output (an object), so its YAML check is switched off for notes.
+# scripts/validate-reading-notes.py checks note metadata instead.
+validate-yaml: false
+page-layout: article
+# comfortable measure for long-form reading (the site default is 1200px)
+grid:
+  body-width: 780px
+  margin-width: 260px
+title-block-banner: false
+date-format: "D MMMM YYYY"
+language:
+  title-block-published: "Note published"
+
+# long-form reading aids
+toc: true
+toc-depth: 3
+toc-location: right
+toc-title: "On this page"
+number-sections: true
+number-depth: 3
+anchor-sections: true
+smooth-scroll: true
+lightbox: true
+
+# figures, tables, code
+fig-cap-location: bottom
+tbl-cap-location: top
+code-copy: true
+code-overflow: wrap
+code-line-numbers: false
+html-math-method: mathjax
+link-external-newwindow: true
+link-external-icon: false
+
+# notes never execute code (CI has no Python/Jupyter); charts are static
+# images or client-side {ojs}/{mermaid} blocks
+freeze: auto
+echo: false          # hide the source of {ojs} chart cells

@@ -1,0 +1,30 @@
+---
+title: "Reading Notes"
+pagetitle: "Reading Notes - Krishnagopal Halder"
+description: "A personal collection of scientific papers I explore to deepen my understanding of agroecosystem science, Earth observation and artificial intelligence."
+subtitle: "A personal collection of scientific papers I read to deepen my understanding of agroecosystem science, Earth observation and artificial intelligence. Through these notes, I document what I learn and share it with the broader research community."
+page-layout: full
+body-classes: reading-notes-landing
+title-block-banner: false
+# machine-readable list of published notes (title, DOI, URL); generated in CI
+resources:
+  - reading-notes-index.json
+
+# Every note at reading-notes/YYYY/YYYY-MM-DD-slug/index.qmd is picked up
+# automatically: archive, categories, search and RSS. Nothing here needs
+# editing when a note is added. See READING_NOTES_GUIDE.md.
+listing:
+  id: reading-notes-archive
+  contents: "reading-notes/*/*/index.qmd"
+  template: ejs/reading-notes.ejs
+  sort: "date desc"
+  date-format: "D MMM YYYY"
+  categories: numbered
+  filter-ui: true
+  sort-ui: false
+  page-size: 15
+  feed:
+    title: "Reading Notes - Krishnagopal Halder"
+    description: "Notes on research papers in agroecosystem science, Earth observation and artificial intelligence."
+    items: 50
+---

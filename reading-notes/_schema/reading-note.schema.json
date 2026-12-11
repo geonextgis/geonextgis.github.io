@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://geonextgis.github.io/reading-notes/reading-note.schema.json",
+  "title": "Reading note front matter",
+  "description": "YAML front matter of reading-notes/YYYY/YYYY-MM-DD-slug/index.qmd. Enforced by scripts/validate-reading-notes.py. Documented in READING_NOTES_GUIDE.md.",
+  "type": "object",
+  "required": [
+    "title",
+    "description",
+    "date",
+    "publication-date",
+    "paper-authors",
+    "journal",
+    "doi",
+    "paper-url",
+    "categories",
+    "keywords",
+    "full-text-access",
+    "verification-status"
+  ],
+  "properties": {
+    "title": {
+      "type": "string", "minLength": 5, "maxLength": 300,
+      "description": "Original paper title, exactly as published."
+    },
+    "description": {
+      "type": "string", "minLength": 40, "maxLength": 300,
+      "description": "One or two plain-language sentences shown on archive cards and in RSS. No Markdown links."
+    },
+    "date": {
+      "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Date the reading note is published (YYYY-MM-DD). Must equal the date prefix of the note's folder."
+    },
+    "publication-date": {
+      "type": "string", "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$",
+      "description": "Publication date of the paper: YYYY-MM-DD, YYYY-MM or YYYY. Use the version of record (or online-first) date."
+    },
+    "paper-authors": {
+      "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 2 },
+      "description": "All authors in order, each as 'Surname, Given names'."
+    },
+    "journal": {
+      "type": "string", "minLength": 2,
+      "description": "Full journal (or proceedings / preprint server) name, not abbreviated."
+    },
+    "doi": {
+      "type": "string", "pattern": "^10\\.\\d{4,9}/\\S+$",
+      "description": "Bare DOI, e.g. 10.1016/j.rse.2024.114000. No https://doi.org/ prefix. Used for duplicate detection after lower-casing."
+    },
+    "paper-url": {
+      "type": "string", "pattern": "^https://\\S+$",
+      "description": "Publisher landing page (https)."
+    },
+    "categories": {
+      "type": "array", "minItems": 1, "maxItems": 5, "uniqueItems": true, "items": { "type": "string", "minLength": 2, "maxLength": 40 },
+      "description": "1-5 research categories. Prefer the recommended list; new ones are allowed and appear automatically.",
+      "x-recommended": [
+        "Agroecosystem modelling",
+        "Crop modelling",
+        "Landscape ecology",
+        "Biodiversity and resilience",
+        "Earth observation",
+        "Remote sensing",
+        "Geospatial AI",
+        "Crop mapping",
+        "Yield forecasting",
+        "Scientific machine learning",
+        "Deep learning",
+        "Foundation models",
+        "Climate change"
+      ]
+    },
+    "keywords": {
+      "type": "array", "minItems": 1, "maxItems": 12, "items": { "type": "string", "minLength": 2 },
+      "description": "3-8 specific keywords (methods, datasets, crops, regions)."
+    },
+    "full-text-access": {
+      "type": "string",
+      "enum": ["open-access", "free-to-read", "preprint-available", "subscription", "unknown"],
+      "description": "How the full text can be read."
+    },
+    "verification-status": {
+      "type": "string",
+      "enum": ["ai-assisted-unreviewed", "ai-assisted-reviewed", "author-written"],
+      "description": "Automated notes MUST use ai-assisted-unreviewed. Only the site owner changes it."
+    },
+    "image": {
+      "type": "string", "pattern": "^[A-Za-z0-9._-]+\\.(svg|png|jpg|jpeg|webp)$",
+      "description": "Optional. File name of the methodology illustration in the note's folder; used as card thumbnail and social preview."
+    },
+    "image-alt": { "type": "string", "description": "Optional. Alt text for `image`." },
+    "bibliography": {
+      "type": "string", "pattern": "^[A-Za-z0-9._-]+\\.bib$",
+      "description": "Optional. BibTeX file in the note's folder for [@key] citations. Omit when there is none."
+    },
+    "code-url": {
+      "anyOf": [
+        { "type": "string", "pattern": "^https://\\S+$" },
+        { "type": "array", "items": { "type": "string", "pattern": "^https://\\S+$" } }
+      ],
+      "description": "Optional. Verified code repository URL(s)."
+    },
+    "dataset-url": {
+      "anyOf": [
+        { "type": "string", "pattern": "^https://\\S+$" },
+        { "type": "array", "items": { "type": "string", "pattern": "^https://\\S+$" } }
+      ],
+      "description": "Optional. Verified dataset URL(s)."
+    },
+    "supplement-url": {
+      "anyOf": [
+        { "type": "string", "pattern": "^https://\\S+$" },
+        { "type": "array", "items": { "type": "string", "pattern": "^https://\\S+$" } }
+      ],
+      "description": "Optional. Supplementary material URL(s)."
+    },
+    "study-region": { "type": "string", "description": "Optional. Study area, e.g. 'Brandenburg, Germany' or 'Global'." },
+    "volume": { "type": ["string", "integer"], "description": "Optional." },
+    "issue": { "type": ["string", "integer"], "description": "Optional." },
+    "pages": { "type": ["string", "integer"], "description": "Optional. Page range or article number." },
+    "draft": { "type": "boolean", "description": "Optional. true hides the note from the site." }
+  },
+  "additionalProperties": false
+}

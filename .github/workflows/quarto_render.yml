@@ -29,6 +29,23 @@ jobs:
             any::httr
             any::jsonlite
 
+      # Reading notes: notes with FATAL problems (bad YAML, duplicate DOI, …)
+      # are moved out of this build so the rest of the site still deploys;
+      # problems show up as annotations on the workflow run. Also writes
+      # reading-notes-index.json (published at /reading-notes-index.json).
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate reading notes
+        continue-on-error: true
+        run: |
+          python -m pip install --quiet pyyaml
+          python scripts/validate-reading-notes.py --format github \
+            --quarantine "$RUNNER_TEMP/quarantined-reading-notes" \
+            --write-index reading-notes-index.json
+
       - name: Render and Publish
         uses: quarto-dev/quarto-actions/publish@v2
         with:

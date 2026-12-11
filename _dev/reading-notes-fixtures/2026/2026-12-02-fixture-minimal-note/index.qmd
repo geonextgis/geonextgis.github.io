@@ -1,0 +1,24 @@
+---
+title: "[Fixture] Minimal note with missing optional assets"
+description: "Development fixture. Declares a bibliography and image that do not exist, to prove the build survives. Not a real paper."
+date: "2026-12-02"
+publication-date: "2025"
+paper-authors: ["Minimal, Mo"]
+journal: "Fixture Letters"
+doi: "10.5555/fixture.0002"
+paper-url: "https://example.org/fixture-0002"
+categories: ["Remote sensing", "A brand-new category"]
+keywords: ["fixture"]
+full-text-access: "subscription"
+verification-status: "ai-assisted-unreviewed"
+image: "missing-methodology.png"
+bibliography: "missing.bib"
+---
+
+## Executive summary
+
+A short fixture without code, data or figures. The image and bibliography it declares are deliberately missing.
+
+## Verification and limitations
+
+Fixture only.
