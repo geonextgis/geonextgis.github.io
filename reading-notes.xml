@@ -10,6 +10,311 @@
 <atom:link href="https://geonextgis.github.io/reading-notes.xml" rel="self" type="application/rss+xml"/>
 <description>Notes on research papers in agroecosystem science, Earth observation and artificial intelligence.</description>
 <generator>quarto-1.11.9</generator>
-<lastBuildDate>Fri, 11 Dec 2026 09:58:42 GMT</lastBuildDate>
+<lastBuildDate>Fri, 11 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>Crop yield response to drought-pluvial volatility over the contiguous United States</title>
+  <link>https://geonextgis.github.io/reading-notes/2026/2026-12-11-li-crop-yield-drought-pluvial/</link>
+  <description><![CDATA[ 
+
+
+
+
+<section id="publication-details" class="level2 unnumbered rn-details-title rn-details">
+<h2 class="unnumbered rn-details-title anchored" data-anchor-id="publication-details">Publication details</h2>
+<dl>
+<dt>Authors</dt>
+<dd>
+Li, Yichan, Cheng, Linyin, He, Yaqian, Peter, Brad G., Yang, Di, Feng, Song
+</dd>
+<dt>Journal</dt>
+<dd>
+<em>Nature Communications</em>
+</dd>
+<dt>Published</dt>
+<dd>
+5 December 2026
+</dd>
+<dt>DOI</dt>
+<dd>
+<a href="https://doi.org/10.1038/s41467-026-79786-x">10.1038/s41467-026-79786-x</a>
+</dd>
+<dt>Article</dt>
+<dd>
+<a href="https://www.nature.com/articles/s41467-026-79786-x">Publisher page</a>
+</dd>
+<dt>Full text</dt>
+<dd>
+Open access
+</dd>
+<dt>Study region</dt>
+<dd>
+Contiguous United States
+</dd>
+<dt>Resources</dt>
+<dd>
+No public code or data identified
+</dd>
+<dt>Keywords</dt>
+<dd>
+maize; soybean; compound extremes; soil moisture; superposed epoch analysis; hydroclimatic volatility
+</dd>
+<dt>This note</dt>
+<dd>
+Published 11 December 2026 · 11 min read
+</dd>
+<dt>Status</dt>
+<dd>
+AI-assisted, not reviewed by the site author
+</dd>
+</dl>
+</section>
+<section id="executive-summary" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="executive-summary"><span class="header-section-number">1</span> Executive summary</h2>
+<p><strong>Research problem.</strong> A crop may encounter a dry spell and excessive precipitation within one growing season. The central question is whether the chronological order of these disturbances explains yield variability beyond what can be learned from drought or excessive rainfall separately. Recovery from an initial disturbance does not necessarily mean that the crop has returned to its original physiological condition. This is especially relevant to agroecosystem resilience, where the effects of repeated disturbances may differ from the effects of individual events.</p>
+<p><strong>Proposed approach.</strong> Li and colleagues compare ordered hydroclimatic events with isolated extremes using historical county-level crop statistics. They align yield anomalies around event years and examine differences among crops, seasons, regions and soil conditions. This is a retrospective event study, not a trained yield-prediction model.</p>
+<p><strong>Principal findings.</strong> For maize, dry-to-wet events have yield anomalies 10–30 percentage points higher than drought-only events in parts of major producing regions; wet-to-dry sequences have differences of approximately −20 to −30 percentage points relative to pluvial-only events in several regions (Fig. 3). The direction of transition and its seasonal context are important qualifications.</p>
+<p><strong>Key takeaways.</strong></p>
+<ul>
+<li>Treat disturbance order as an explanatory variable in its own right.</li>
+<li>Distinguish precipitation excess from actual root-zone saturation.</li>
+<li>Interpret yield responses in relation to developmental stage and soil conditions.</li>
+<li>Use historical associations to motivate mechanistic experiments, not as direct causal estimates.</li>
+</ul>
+</section>
+<section id="research-background-and-knowledge-gap" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="research-background-and-knowledge-gap"><span class="header-section-number">2</span> Research background and knowledge gap</h2>
+<p>Agricultural drought and wet extremes are frequently studied separately. That division is useful for constructing indicators but can conceal the history of the crop system. A field that experiences both conditions can have the same seasonal rainfall total as a relatively unstressed field, yet the temporal distribution of available water may have been entirely different. In addition, the response to a second disturbance can depend on the condition of plants, soil and management systems left by the first disturbance.</p>
+<p>Consider two hypothetical maize fields. In one, a dry period precedes rainfall near flowering. In the other, excessive rainfall precedes drought during reproduction. Even if cumulative precipitation is identical, the resulting yields need not be comparable. In the first case, replenishment may alleviate water stress; in the second, a previously impaired root system might struggle to support canopy transpiration. These are illustrative physiological hypotheses, not direct observations from the paper.</p>
+<p>The question matters for models at regional scales. Monthly or seasonal summaries of climate can miss the trajectory of water storage. Likewise, a single static sensitivity coefficient may conceal variation among crops, soils and developmental stages. The authors analyse the order of extremes rather than just their occurrence. From a modelling perspective, the challenge is to distinguish a sequence effect from individual disturbances, their severities and background vulnerability.</p>
+</section>
+<section id="data-and-experimental-design" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="data-and-experimental-design"><span class="header-section-number">3</span> Data and experimental design</h2>
+<p>The study covers 1980–2016, with 822 maize-producing and 778 soybean-producing counties in the analysis (Methods). The observation unit is aggregated county-level yield, not individually monitored fields or plants.</p>
+<div id="tbl-data" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Principal inputs identified in the paper.
+</figcaption>
+<div aria-describedby="tbl-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Data source</th>
+<th style="text-align: left;">Variable or role</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">USDA NASS</td>
+<td style="text-align: left;">Yield, crop area and irrigation information</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NOAA NClimDiv</td>
+<td style="text-align: left;">Monthly meteorological conditions</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NLDAS Noah</td>
+<td style="text-align: left;">Root-zone soil moisture</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">POLARIS</td>
+<td style="text-align: left;">Soil texture and saturated hydraulic conductivity</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The study separates long-term changes in yield from shorter fluctuations using locally weighted regression. Crop-specific soil depths characterise moisture availability. This is a useful design choice because surface moisture alone cannot necessarily describe the water accessible to deeper roots. However, a prescribed depth is not a measurement of actual rooting depth at each site. A county yield can blend different varieties, management practices and landscape positions, so its variability should be interpreted at the scale of the observations.</p>
+<p>The comparison is retrospective: a conventional train/test split would not describe this experimental design. Instead, the analysis uses event-based resampling and regional statistical tests. In future predictive applications, any detrending parameters would need to be estimated using training data alone and later years reserved for genuine forecasts. Spatial validation would also be essential to distinguish geographic transferability from the exploitation of regional similarities.</p>
+</section>
+<section id="methodology-and-model-architecture" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="methodology-and-model-architecture"><span class="header-section-number">4</span> Methodology and model architecture</h2>
+<p>The analytical framework has three main components: defining extreme conditions, identifying their ordering and assessing event-centred crop yield responses. This is a statistical approach rather than a dynamic crop growth simulator.</p>
+<section id="methodological-workflow" class="level3" data-number="4.1">
+<h3 data-number="4.1" class="anchored" data-anchor-id="methodological-workflow"><span class="header-section-number">4.1</span> Methodological workflow</h3>
+<ol type="1">
+<li><strong>Identify climatic states.</strong> The moderate-event definitions use one-month standardised soil moisture index below −1 and standardised precipitation index above +1. Moisture depths are 0–100 cm for maize and 0–40 cm for soybean.</li>
+<li><strong>Classify ordered events.</strong> Event coincidence analysis identifies dry-to-wet (DTP) and wet-to-dry (PTD) transitions. Isolated drought and pluvial events supply reference conditions. Changing the event definition would change the membership of these groups.</li>
+<li><strong>Establish yield anomalies.</strong> Fit a local smooth trend to each yield series and express observations relative to that trend. This reduces the influence of long-term changes in average productivity but does not automatically remove changes in sensitivity to stress.</li>
+<li><strong>Align observations.</strong> Superposed epoch analysis (SEA) combines observations in a seven-year window around the event, normalising by surrounding years. Resampled event dates supply a statistical reference; regional tests and Cliff’s delta assess directional differences.</li>
+<li><strong>Examine modifiers.</strong> Compare seasons, climate regions and soil properties. These conditional comparisons help identify hypotheses about regional vulnerability.</li>
+</ol>
+<p>A simplified expression for the single-year event version of SEA is:</p>
+<p><span id="eq-sea"><img src="https://latex.codecogs.com/png.latex?%0AA(k)=100%5Cleft%5B%5Cfrac%7B1%7D%7BN%7D%5Csum_%7Be=1%7D%5E%7BN%7D%5Cfrac%7Br_%7Be+k%7D%7D%7Bb_e%7D-1%5Cright%5D,%0A%5Cquad%0Ab_e=%5Cfrac%7B1%7D%7B6%7D%5Csum_%7Bj%5Cin%5C%7B-3,-2,-1,1,2,3%5C%7D%7Dr_%7Be+j%7D,%0A%5Ctag%7B1%7D"></span></p>
+<p>Here <img src="https://latex.codecogs.com/png.latex?r_t"> is observed yield divided by its estimated trend, <img src="https://latex.codecogs.com/png.latex?e"> denotes an event year and <img src="https://latex.codecogs.com/png.latex?k"> denotes the relative year. This is an explanatory restatement of the Methods, not a verbatim equation; consecutive event years require additional treatment specified by the authors. The scale of Equation&nbsp;1 is a percentage deviation from an event-specific baseline.</p>
+<p>Importantly, the baseline includes years after the disturbance. Thus the method measures retrospective departures from a surrounding period rather than providing a forecast available before harvest.</p>
+</section>
+<section id="visual-methodology-schematic" class="level3" data-number="4.2">
+<h3 data-number="4.2" class="anchored" data-anchor-id="visual-methodology-schematic"><span class="header-section-number">4.2</span> Visual methodology schematic</h3>
+<div id="fig-methodology" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Crop statistics, climatic inputs and soil properties feed event classification and yield normalisation, followed by temporal alignment and regional comparisons.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-methodology-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="methodology.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Original conceptual diagram of the event-analysis workflow, not a reproduction of a paper figure."><img src="https://geonextgis.github.io/reading-notes/2026/2026-12-11-li-crop-yield-drought-pluvial/methodology.svg" class="img-fluid figure-img" alt="Crop statistics, climatic inputs and soil properties feed event classification and yield normalisation, followed by temporal alignment and regional comparisons."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-methodology-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Original conceptual diagram of the event-analysis workflow, not a reproduction of a paper figure.
+</figcaption>
+</figure>
+</div>
+<p>Figure&nbsp;1 illustrates the analytical workflow; it does not represent a causal model or fitted coefficients.</p>
+</section>
+</section>
+<section id="key-results-and-scientific-findings" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="key-results-and-scientific-findings"><span class="header-section-number">5</span> Key results and scientific findings</h2>
+<p>The sign of the yield response depends on which extreme occurs first. However, the general finding should not be read as a guarantee that subsequent precipitation will rescue a drought-affected crop. Seasonal results provide counterexamples.</p>
+<div id="tbl-results" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Selected regional anomalies from the seasonal analysis (Fig. 5 and Results text); these are not national averages.
+</figcaption>
+<div aria-describedby="tbl-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Crop</th>
+<th style="text-align: left;">Timing and region</th>
+<th style="text-align: left;">Transition</th>
+<th style="text-align: right;">Yield anomaly</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Maize</td>
+<td style="text-align: left;">Mid-season, Ohio Valley</td>
+<td style="text-align: left;">DTP</td>
+<td style="text-align: right;">+7.91%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Maize</td>
+<td style="text-align: left;">Mid-season, Northern Great Plains</td>
+<td style="text-align: left;">PTD</td>
+<td style="text-align: right;">−11.34%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Maize</td>
+<td style="text-align: left;">Late-season, Ohio Valley</td>
+<td style="text-align: left;">DTP</td>
+<td style="text-align: right;">−25.96%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Soybean</td>
+<td style="text-align: left;">Mid-season, Upper Midwest</td>
+<td style="text-align: left;">DTP</td>
+<td style="text-align: right;">+6.58%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Soybean</td>
+<td style="text-align: left;">Late-season, Upper Midwest</td>
+<td style="text-align: left;">PTD</td>
+<td style="text-align: right;">−35.48%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Soybean</td>
+<td style="text-align: left;">Late-season, Northeast</td>
+<td style="text-align: left;">PTD</td>
+<td style="text-align: right;">−33.98%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The regional estimates in Table&nbsp;2 illustrate the difference between a disturbance’s occurrence and its agricultural consequences. Late-season results show why a positive average response to one transition type cannot be transferred unconditionally across seasons.</p>
+<p>The interpretation requires attention to the denominator. The table contains deviations relative to event-specific yield baselines. Comparisons against isolated extremes in Fig. 3 answer a different question: how much the anomaly changes between event classes. A positive contrast against drought alone does not necessarily imply that yield exceeds its normal level. This distinction is especially important when these statistics are used to communicate adaptation benefits.</p>
+<p>The study also examines clay content and hydraulic conductivity. These properties are relevant to the hypothesis that identical meteorological disturbances can produce different agricultural outcomes in different soils. County-level correlations do not establish the underlying physiological mechanism.</p>
+</section>
+<section id="scientific-novelty-and-contributions" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="scientific-novelty-and-contributions"><span class="header-section-number">6</span> Scientific novelty and contributions</h2>
+<p>The main contribution is an explicit comparison of the two directions of hydroclimatic transition, rather than a new machine-learning algorithm. The design combines event order, crop type, season and regional heterogeneity in a shared framework.</p>
+<p>For agroecosystem research, the conceptual novelty is the emphasis on conditional response: the effect of water availability depends on what happened earlier. An aggregate climate index can characterise an exposure but cannot fully represent that conditionality. Independent yield statistics provide an outcome-based perspective that complements remote sensing analyses of vegetation response. The distinction between transition effects and isolated-extreme effects offers a useful structure for designing controlled numerical experiments.</p>
+</section>
+<section id="critical-evaluation" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="critical-evaluation"><span class="header-section-number">7</span> Critical evaluation</h2>
+<section id="strengths" class="level3" data-number="7.1">
+<h3 data-number="7.1" class="anchored" data-anchor-id="strengths"><span class="header-section-number">7.1</span> Strengths</h3>
+<ul>
+<li>The long historical record and spatially resolved agricultural observations allow geographical contrasts that would be obscured by national averages.</li>
+<li>Comparing the two event directions and their isolated counterparts is more informative than combining all transitions into one volatility index.</li>
+<li>Regional and seasonal effects provide a starting point for agronomic hypotheses.</li>
+<li>Sensitivity checks consider alternative moisture accumulation periods and severity thresholds.</li>
+</ul>
+</section>
+<section id="limitations" class="level3" data-number="7.2">
+<h3 data-number="7.2" class="anchored" data-anchor-id="limitations"><span class="header-section-number">7.2</span> Limitations</h3>
+<ul>
+<li><strong>Causal identification:</strong> Weather sequences are observational exposures. Temperature, radiation, management and other drivers can co-vary with event category.</li>
+<li><strong>Aggregation:</strong> County averages conceal field-scale variation in drainage, landscape position and management.</li>
+<li><strong>Phenology:</strong> Fixed calendar windows are an approximation. Actual development responds to sowing dates, temperature and cultivar.</li>
+<li><strong>Multiple testing:</strong> Captions of Figs. 2 and 5 indicate that significance tests were not adjusted for multiplicity. Spatial dependence could further complicate interpretation.</li>
+<li><strong>Definition of wet conditions:</strong> Positive precipitation anomalies are not direct records of flooding or crop waterlogging.</li>
+</ul>
+</section>
+<section id="unresolved-research-questions" class="level3" data-number="7.3">
+<h3 data-number="7.3" class="anchored" data-anchor-id="unresolved-research-questions"><span class="header-section-number">7.3</span> Unresolved research questions</h3>
+<p>Does a crop subjected to identical total water supply respond differently when the timing of that supply changes? How much geographical contrast would remain after explicitly controlling for phenology, heat and irrigation? Can changes in hydraulic connectivity, such as lateral movement of water from neighbouring fields, explain within-county variability? These are proposed extensions, not questions resolved by reported correlations.</p>
+</section>
+<section id="potential-improvements" class="level3" data-number="7.4">
+<h3 data-number="7.4" class="anchored" data-anchor-id="potential-improvements"><span class="header-section-number">7.4</span> Potential improvements</h3>
+<p>A follow-up analysis could use matched event groups with similar temperature, radiation and initial water status. Spatial block resampling would better reflect correlated regional weather. Dynamic phenology information could align each disturbance with a crop’s developmental stage instead of calendar months. Process-based experiments could manipulate disturbance order under otherwise identical conditions, thereby testing mechanisms directly. Independent post-2016 data would provide an opportunity to evaluate whether the historical relationships remain stable.</p>
+</section>
+</section>
+<section id="research-implications-and-future-directions" class="level2" data-number="8">
+<h2 data-number="8" class="anchored" data-anchor-id="research-implications-and-future-directions"><span class="header-section-number">8</span> Research implications and future directions</h2>
+<p>A practical next step is to integrate event history into crop simulation. A model could retain state variables describing root-zone water storage, oxygen limitation, root development and cumulative water stress. Synthetic dry–wet and wet–dry scenarios with equivalent total precipitation could then be compared under otherwise identical forcing. Such experiments would test whether the simulated response reproduces the observed directional asymmetry.</p>
+<p>For landscape-scale modelling, experiments could extend across topographic positions and soil classes, incorporating lateral redistribution where possible. Hybrid scientific machine learning might help represent unresolved processes, but it should be evaluated against independently observed yield responses and constrained by physically meaningful water balances. The paper motivates these directions; it does not establish that a specific model architecture improves forecasts.</p>
+</section>
+<section id="reproducibility-and-research-resources" class="level2" data-number="9">
+<h2 data-number="9" class="anchored" data-anchor-id="reproducibility-and-research-resources"><span class="header-section-number">9</span> Reproducibility and research resources</h2>
+<p>The <a href="https://www.nature.com/articles/s41467-026-79786-x">publisher’s article page</a> identifies the paper as open access and lists supplementary materials. Its availability statements identify USDA NASS, NClimDiv, NLDAS Noah and POLARIS as input resources and report a Zenodo deposit (DOI 10.5281/zenodo.22715221) for processed data and SEA code. The deposit could not be independently opened, so no verified dataset or code link is asserted in the metadata. Consult the current publisher record before attempting replication.</p>
+</section>
+<section id="overall-assessment" class="level2" data-number="10">
+<h2 data-number="10" class="anchored" data-anchor-id="overall-assessment"><span class="header-section-number">10</span> Overall assessment</h2>
+<p>This is a valuable paper for investigating agricultural sensitivity to compound climate hazards because it treats temporal ordering as a substantive aspect of exposure. Its strongest use is as a source of empirical patterns and hypotheses for mechanistic modelling. It is less suitable as a ready-made forecasting system or as evidence that any single physiological pathway causes the observed outcomes. Regional and seasonal variation argues against applying a uniform yield-loss factor across agricultural landscapes. The accepted manuscript merits closer reading alongside its final version and reproducibility materials.</p>
+</section>
+<section id="citation" class="level2" data-number="11">
+<h2 data-number="11" class="anchored" data-anchor-id="citation"><span class="header-section-number">11</span> Citation</h2>
+<p><strong>APA.</strong> Li, Y., Cheng, L., He, Y., Peter, B. G., Yang, D., &amp; Feng, S. (2026). Crop yield response to drought-pluvial volatility over the contiguous United States. <em>Nature Communications</em>. Advance online publication. https://doi.org/10.1038/s41467-026-79786-x</p>
+<p><strong>DOI.</strong> <a href="https://doi.org/10.1038/s41467-026-79786-x">10.1038/s41467-026-79786-x</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb1-1"><span class="va" style="color: #111111;
+background-color: null;
+font-style: inherit;">@article</span>{<span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">li2026droughtpluvial</span>,</span>
+<span id="cb1-2">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">title</span> = {Crop yield response to drought-pluvial volatility over the contiguous United States},</span>
+<span id="cb1-3">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">author</span> = {Li, Yichan and Cheng, Linyin and He, Yaqian and Peter, Brad G. and Yang, Di and Feng, Song},</span>
+<span id="cb1-4">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">journal</span> = {Nature Communications},</span>
+<span id="cb1-5">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">year</span> = {2026},</span>
+<span id="cb1-6">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">doi</span> = {10.1038/s41467-026-79786-x}</span>
+<span id="cb1-7">}</span></code></pre></div></div>
+</section>
+<section id="verification-and-limitations" class="level2" data-number="12">
+<h2 data-number="12" class="anchored" data-anchor-id="verification-and-limitations"><span class="header-section-number">12</span> Verification and limitations</h2>
+<p>The publisher-indexed article record and extracted text of the accepted manuscript (Article in Press, 5 December 2026) were consulted, including Methods, selected Results, captions and availability statements. Numerical examples were checked against the text of Figs. 3 and 5. Direct DOI resolution, visual PDF screenshot retrieval and the Zenodo deposit were unavailable; supplements and source data were not independently inspected. Volume and article number are omitted because the final version was not verified. Interpretive examples and proposed research directions are original commentary. The live reading-notes index was unavailable; repository inspection and DOI search indicated no existing note.</p>
+
+
+<div id="rn-disclosure" class="rn-disclosure">
+<p><strong>About this note.</strong> This reading note was prepared with AI assistance. It contains explanations, summaries and independent interpretations of the original publication that have not been reviewed by the site author and may contain errors or omissions. It does not represent the views of the paper's authors. Please consult and cite the original publication rather than this note.</p>
+</div>
+</section>
+
+ ]]></description>
+  <category>Climate change</category>
+  <category>Agroecosystem modelling</category>
+  <category>Biodiversity and resilience</category>
+  <guid>https://geonextgis.github.io/reading-notes/2026/2026-12-11-li-crop-yield-drought-pluvial/</guid>
+  <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+  <media:content url="https://geonextgis.github.io/reading-notes/2026/2026-12-11-li-crop-yield-drought-pluvial/methodology.svg" medium="image" type="image/svg+xml"/>
+</item>
 </channel>
 </rss>

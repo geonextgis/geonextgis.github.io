@@ -1,5 +1,20 @@
 {
-  "generated": "2026-12-11T09:58:28+00:00",
-  "count": 0,
-  "notes": []
+  "generated": "2026-12-11T10:26:37+00:00",
+  "count": 1,
+  "notes": [
+    {
+      "title": "Crop yield response to drought-pluvial volatility over the contiguous United States",
+      "doi": "10.1038/s41467-026-79786-x",
+      "date": "2026-12-11",
+      "publication-date": "2026-12-05",
+      "journal": "Nature Communications",
+      "categories": [
+        "Climate change",
+        "Agroecosystem modelling",
+        "Biodiversity and resilience"
+      ],
+      "url": "https://geonextgis.github.io/reading-notes/2026/2026-12-11-li-crop-yield-drought-pluvial/",
+      "path": "reading-notes/2026/2026-12-11-li-crop-yield-drought-pluvial/index.qmd"
+    }
+  ]
 }
