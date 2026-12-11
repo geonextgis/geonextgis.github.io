@@ -1,5 +1,20 @@
 {
-  "generated": "2026-12-11T10:49:40+00:00",
-  "count": 0,
-  "notes": []
+  "generated": "2026-12-11T11:02:06+00:00",
+  "count": 1,
+  "notes": [
+    {
+      "title": "The contribution of animal pollinators to world crops",
+      "doi": "10.1038/s41586-026-11389-4",
+      "date": "2026-12-11",
+      "publication-date": "2026-12-09",
+      "journal": "Nature",
+      "categories": [
+        "Biodiversity and resilience",
+        "Landscape ecology",
+        "Agroecosystem modelling"
+      ],
+      "url": "https://geonextgis.github.io/reading-notes/2026/2026-12-11-obregon-animal-pollinators-world-crops/",
+      "path": "reading-notes/2026/2026-12-11-obregon-animal-pollinators-world-crops/index.qmd"
+    }
+  ]
 }
