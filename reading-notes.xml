@@ -10,7 +10,310 @@
 <atom:link href="https://geonextgis.github.io/reading-notes.xml" rel="self" type="application/rss+xml"/>
 <description>Notes on research papers in agroecosystem science, Earth observation and artificial intelligence.</description>
 <generator>quarto-1.11.9</generator>
-<lastBuildDate>Fri, 11 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Sun, 13 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>Toward autonomous crop sensing: high-frequency UAV-based RGB and thermal imaging of maize and soybean</title>
+  <link>https://geonextgis.github.io/reading-notes/2026/2026-12-13-wang-autonomous-crop-sensing/</link>
+  <description><![CDATA[ 
+
+
+
+
+<section id="publication-details" class="level2 unnumbered rn-details-title rn-details">
+<h2 class="unnumbered rn-details-title anchored" data-anchor-id="publication-details">Publication details</h2>
+<dl>
+<dt>Authors</dt>
+<dd>
+Wang, Mingjun, Macialek, Justin, Fallen, Benjamin, Liew, Chee Town, Reberg-Horton, Chris, Sayde, Chadi, Bai, Frank
+</dd>
+<dt>Journal</dt>
+<dd>
+<em>Precision Agriculture</em>, 28, 1
+</dd>
+<dt>Published</dt>
+<dd>
+7 December 2026
+</dd>
+<dt>DOI</dt>
+<dd>
+<a href="https://doi.org/10.1007/s11119-026-10487-7">10.1007/s11119-026-10487-7</a>
+</dd>
+<dt>Article</dt>
+<dd>
+<a href="https://link.springer.com/article/10.1007/s11119-026-10487-7">Publisher page</a>
+</dd>
+<dt>Full text</dt>
+<dd>
+Open access
+</dd>
+<dt>Study region</dt>
+<dd>
+North Carolina, USA
+</dd>
+<dt>Resources</dt>
+<dd>
+No public code or data identified
+</dd>
+<dt>Keywords</dt>
+<dd>
+UAV; canopy cover; leaf area index; thermal imaging; maize; soybean; water stress
+</dd>
+<dt>This note</dt>
+<dd>
+Published 13 December 2026 · 11 min read
+</dd>
+<dt>Status</dt>
+<dd>
+AI-assisted, not reviewed by the site author
+</dd>
+</dl>
+</section>
+<section id="executive-summary" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="executive-summary"><span class="header-section-number">1</span> Executive summary</h2>
+<p><strong>Research problem.</strong> A crop image is a measurement of a plant at a particular instant, not necessarily a stable description of its condition. Water-stressed plants can look comparatively healthy in the morning and show pronounced symptoms later. This creates a difficult sampling problem: an observation may miss the period when differences among irrigation treatments become most visible. The paper investigates whether frequent drone observations can overcome the practical constraints on capturing such changes.</p>
+<p><strong>Proposed approach.</strong> <a href="https://link.springer.com/article/10.1007/s11119-026-10487-7">Wang and colleagues</a> evaluated a dock-equipped unmanned aerial vehicle (UAV) in maize and soybean trials during 2025. Visible-light and thermal imagery supported structural and temperature measurements, compared against field observations.</p>
+<p><strong>Principal findings.</strong> The system flew 183 missions on 22 days. In maize, the fitted relationship between canopy cover and grain yield had an <img src="https://latex.codecogs.com/png.latex?R%5E2"> of 0.046 at 08:00 and 0.652 at 11:00 on the focal observation day. This illustrates the scientific importance of observation timing, rather than establishing a universal optimal flight hour.</p>
+<p><strong>Key takeaways.</strong></p>
+<ul>
+<li>Treat acquisition time as a potentially informative covariate rather than simply a timestamp.</li>
+<li>Distinguish the ability to collect images repeatedly from the ability to infer plant processes accurately.</li>
+<li>Evaluate crop-specific sensing strategies and their transferability before using them to prescribe management.</li>
+</ul>
+</section>
+<section id="research-background-and-knowledge-gap" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="research-background-and-knowledge-gap"><span class="header-section-number">2</span> Research background and knowledge gap</h2>
+<p>Remote sensing provides a compromise between measurement detail and spatial coverage. A satellite can observe extensive agricultural areas but cannot necessarily provide repeated measurements at the same field within a single morning. In situ instruments can deliver dense temporal records but often represent only small portions of a field. A drone can fill part of the gap by providing repeated spatial measurements over research plots.</p>
+<p>There is an important distinction between seasonal and within-day variation. Seasonal changes may reflect emergence, vegetative growth, reproductive development and senescence. Within-day changes can instead arise from radiation, evaporative demand, plant hydraulics and leaf orientation. Combining observations from both timescales without distinguishing their causes can introduce misleading trends. For example, an apparent decrease in green cover at midday need not indicate that plants have lost leaf biomass.</p>
+<p>The value of automating observation therefore extends beyond reducing the need to launch an aircraft manually. It makes sampling strategies possible that would otherwise be difficult to maintain. One can ask whether a canopy response is persistent, whether plants recover when conditions become less demanding, and whether two varieties differ mainly in the magnitude or the timing of their response.</p>
+<p>This note interprets the study as an evaluation of a measurement system for dynamic phenotyping, rather than as an operational yield prediction product. The distinction matters because a promising relationship within an experiment is only the first step towards robust management advice.</p>
+</section>
+<section id="data-and-experimental-design" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="data-and-experimental-design"><span class="header-section-number">3</span> Data and experimental design</h2>
+<p>The experiments took place at the Sandhills Research Station in North Carolina. The maize trial included 26 plots with three supplemental irrigation levels; the soybean trial included 18 plots representing three genotypes under two water regimes. The authors acquired both RGB (red, green and blue) and thermal infrared imagery. The table summarises the roles of the observations described in the paper.</p>
+<div id="tbl-data" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Principal measurement streams and their roles.
+</figcaption>
+<div aria-describedby="tbl-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Observation</th>
+<th style="text-align: left;">Experimental role</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Maize irrigation treatments</td>
+<td style="text-align: left;">Create differences in water supply</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Soybean genotype and water treatments</td>
+<td style="text-align: left;">Compare canopy responses</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Repeated aerial images</td>
+<td style="text-align: left;">Extract spatially explicit crop traits</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ground height and leaf area</td>
+<td style="text-align: left;">Evaluate structural measurements</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Temperature reference</td>
+<td style="text-align: left;">Evaluate thermal measurements</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Harvest yield</td>
+<td style="text-align: left;">Relate earlier observations to production</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>A crucial point in interpreting this design is that the number of images is not the number of independent biological replicates. Repeated observations of a plot share the same soil, genotype and management history. They can provide valuable temporal information, but they do not represent additional independent fields. Comparing successive measurements within the same plot is useful precisely because much of this background variation is held constant.</p>
+<p>The irrigation treatments help establish interpretable contrasts in water supply. Nevertheless, yield also depends on the cumulative growing-season history, including conditions before and after the image acquisition. Thus, the experimental structure is particularly suitable for exploring the diagnostic value of time-resolved sensing, whereas wider forecasting applications need independent seasons and sites.</p>
+</section>
+<section id="methodology-and-model-architecture" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="methodology-and-model-architecture"><span class="header-section-number">4</span> Methodology and model architecture</h2>
+<p>The analytical pipeline in the paper combines RGB photogrammetry, image segmentation, thermal correction and regression. A useful way to understand these operations is as a sequence of measurement transformations: convert the sensor signal to a spatial representation, extract features that have agronomic meaning, then compare them with independent physical measurements.</p>
+<p>Canopy cover ratio (CCR) is the proportion of a plot classified as vegetation. The paper uses the Excess Green index and Otsu thresholding. In simplified mathematical notation:</p>
+<p><span id="eq-cover"><img src="https://latex.codecogs.com/png.latex?%0AExG%20=%202G-R-B,%20%5Cqquad%20CCR%20=%20%5Cfrac%7BN_%7B%5Cmathrm%7Bvegetation%7D%7D%7D%7BN_%7B%5Cmathrm%7Btotal%7D%7D%7D.%0A%5Ctag%7B1%7D"></span></p>
+<p>Here <img src="https://latex.codecogs.com/png.latex?R">, <img src="https://latex.codecogs.com/png.latex?G"> and <img src="https://latex.codecogs.com/png.latex?B"> are the respective visible-channel intensities, and the two counts refer to pixels in the plot. A threshold divides the index values into vegetation and background. The key intuition is that green vegetation frequently produces a different balance of channel intensities from bare soil. Thresholding converts that continuous contrast into a spatial mask.</p>
+<p>The ratio in Equation&nbsp;1 describes projected cover, not the total surface area of the leaves. Imagine the same plant with broad horizontal leaves and then with those leaves folded vertically. The overhead footprint can become smaller even though the quantity of leaf tissue is unchanged. This illustrative example explains why visible cover can respond rapidly to changes in plant water status.</p>
+<p>The authors also use a photogrammetric surface model to retrieve soybean height, and combine height with CCR to estimate leaf area index (LAI). LAI expresses leaf area per unit ground area and is an important state variable for crop modelling. Conceptually, a combination of height and cover captures two complementary aspects of canopy structure, although a locally fitted regression is still required to convert it into LAI.</p>
+<p>Thermal imagery adds a different type of information. Temperature depends partly on how available energy is divided between sensible heating and evaporation. Reduced transpiration can therefore produce warmer foliage, but wind, radiation, humidity and background soil can also change the signal. A temperature difference is evidence to interpret in its environmental context, not a direct measurement of stomatal conductance.</p>
+<section id="methodological-workflow" class="level3" data-number="4.1">
+<h3 data-number="4.1" class="anchored" data-anchor-id="methodological-workflow"><span class="header-section-number">4.1</span> Methodological workflow</h3>
+<ol type="1">
+<li>Establish repeated observations across the crop and water treatments.</li>
+<li>Assemble overlapping aerial images into spatial products.</li>
+<li>Derive vegetation masks, surface structure and thermal measurements.</li>
+<li>Aggregate the information to the experimental plot.</li>
+<li>Compare inferred traits against ground measurements and evaluate relationships with yield at different acquisition times.</li>
+</ol>
+</section>
+<section id="visual-methodology-schematic" class="level3" data-number="4.2">
+<h3 data-number="4.2" class="anchored" data-anchor-id="visual-methodology-schematic"><span class="header-section-number">4.2</span> Visual methodology schematic</h3>
+<div id="fig-methodology" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Repeated RGB and thermal observations feed plot-level trait retrieval and comparison against reference measurements.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-methodology-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="methodology.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Original conceptual diagram of the sensing and evaluation workflow."><img src="https://geonextgis.github.io/reading-notes/2026/2026-12-13-wang-autonomous-crop-sensing/methodology.svg" class="img-fluid figure-img" alt="Repeated RGB and thermal observations feed plot-level trait retrieval and comparison against reference measurements."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-methodology-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Original conceptual diagram of the sensing and evaluation workflow.
+</figcaption>
+</figure>
+</div>
+<p>Figure&nbsp;1 separates acquisition from inference. Its arrows represent the analytical sequence, not a fitted causal model.</p>
+</section>
+</section>
+<section id="key-results-and-scientific-findings" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="key-results-and-scientific-findings"><span class="header-section-number">5</span> Key results and scientific findings</h2>
+<p>The following values are reported in the article. The maize yield relationship is based on the focal day, while the other estimates concern separate reference measurements.</p>
+<div id="tbl-results" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Selected experimental results from the paper.
+</figcaption>
+<div aria-describedby="tbl-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Evaluation</th>
+<th style="text-align: left;">Reported result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Maize CCR versus yield at 08:00</td>
+<td style="text-align: left;"><img src="https://latex.codecogs.com/png.latex?R%5E2=0.046"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Maize CCR versus yield at 11:00</td>
+<td style="text-align: left;"><img src="https://latex.codecogs.com/png.latex?R%5E2=0.652"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Soybean height</td>
+<td style="text-align: left;"><img src="https://latex.codecogs.com/png.latex?R%5E2=0.650"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Soybean LAI</td>
+<td style="text-align: left;"><img src="https://latex.codecogs.com/png.latex?R%5E2=0.827"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Thermal reference comparison</td>
+<td style="text-align: left;">RMSE = 2.19 °C</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>For soybean, the authors observed the greatest rainfed temperature elevation in the fast-wilting genotype. The reported contrasts support the usefulness of thermal sensing for differentiating responses to water limitation.</p>
+<p>From an interpretation standpoint, the change in the maize regression illustrates that measurement timing can alter the apparent quality of the same predictor dramatically. This does not mean that mid-morning images cause higher yields. Instead, the crop condition revealed at that time may better reflect stress relevant to eventual production.</p>
+<p>Likewise, an <img src="https://latex.codecogs.com/png.latex?R%5E2"> value describes the fraction of response variation explained under a particular evaluation. It does not specify whether a model is unbiased or whether it will work at a new site. Thermal error also deserves attention: a model might distinguish large treatment differences while remaining insufficiently precise to detect smaller physiological changes. Practical decisions should consider errors relative to the magnitude of the signal of interest, not just goodness-of-fit statistics.</p>
+</section>
+<section id="scientific-novelty-and-contributions" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="scientific-novelty-and-contributions"><span class="header-section-number">6</span> Scientific novelty and contributions</h2>
+<p>The contribution is not primarily a new machine learning architecture. It lies in demonstrating a sensing arrangement that makes high-frequency field measurements feasible and examining what those observations reveal about the time dependence of familiar crop indicators.</p>
+<p>The conceptual novelty for crop modelling is the possibility of observing transient plant responses at spatial scales relevant to plot experiments. Rather than reducing a field campaign to one image per day, researchers can design observations around hypotheses about the trajectory of water stress. This can support more targeted experimentation and more informative calibration datasets.</p>
+</section>
+<section id="critical-evaluation" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="critical-evaluation"><span class="header-section-number">7</span> Critical evaluation</h2>
+<section id="strengths" class="level3" data-number="7.1">
+<h3 data-number="7.1" class="anchored" data-anchor-id="strengths"><span class="header-section-number">7.1</span> Strengths</h3>
+<p>The combination of irrigation contrasts, different crop types and distinct sensing channels creates opportunities to interpret observations biologically. The use of ground reference measurements is also important because an attractive aerial map alone cannot establish measurement validity. A further strength is the explicit comparison among acquisition times, which exposes a source of variability often hidden when datasets combine images from different hours.</p>
+</section>
+<section id="limitations" class="level3" data-number="7.2">
+<h3 data-number="7.2" class="anchored" data-anchor-id="limitations"><span class="header-section-number">7.2</span> Limitations</h3>
+<p>The main maize diurnal analysis concerns a single date. The authors also note the absence of direct measurements of soil moisture and stomatal conductance. These constraints limit claims about physiological mechanisms and generalisation.</p>
+<p>An additional concern, from this note’s perspective, is selection of a preferred acquisition time using the same sample on which association strength is calculated. Selecting the best time can yield an optimistic impression of performance. External evaluation would help distinguish a reproducible window from a favourable sample-specific relationship.</p>
+<p>Soybean irrigation regimes occupied different field areas. Spatial differences between those areas could potentially complicate interpretation of treatment contrasts. Repeated flights alone do not eliminate such experimental confounding.</p>
+</section>
+<section id="unresolved-research-questions" class="level3" data-number="7.3">
+<h3 data-number="7.3" class="anchored" data-anchor-id="unresolved-research-questions"><span class="header-section-number">7.3</span> Unresolved research questions</h3>
+<p>Would the most informative observation time shift under different cloud conditions, wind regimes, soils or phenological stages? Can a temporal response curve outperform individual snapshots when predicting yield or diagnosing stress? Do temperature and projected cover capture complementary stress processes, or mainly reflect overlapping aspects of the same response? These are proposed questions, not established findings.</p>
+</section>
+<section id="potential-improvements" class="level3" data-number="7.4">
+<h3 data-number="7.4" class="anchored" data-anchor-id="potential-improvements"><span class="header-section-number">7.4</span> Potential improvements</h3>
+<p>A subsequent experiment could include continuous root-zone moisture monitoring, weather records at the plot level and independent measurements of plant water status. A hierarchical statistical analysis could explicitly model dependence among observations of the same plot. A multi-site validation strategy could hold out entire site-year combinations, while a pre-defined sampling-time selection protocol would provide a stronger estimate of transfer performance.</p>
+</section>
+</section>
+<section id="research-implications-and-future-directions" class="level2" data-number="8">
+<h2 data-number="8" class="anchored" data-anchor-id="research-implications-and-future-directions"><span class="header-section-number">8</span> Research implications and future directions</h2>
+<p>For process-based crop modelling, repeated aerial observations might eventually serve as constraints on model states or observation operators. An observation operator translates a simulated state into the quantity measured by a sensor. For example, simulated LAI does not translate uniquely into projected cover if leaves differ in orientation. Including geometry and illumination in an observation operator could improve the interpretation of RGB measurements.</p>
+<p>Another promising direction is adaptive sampling. Instead of collecting images at maximum frequency throughout the season, a system might concentrate flights around predicted stress episodes or periods when crop responses diverge. Such a strategy would need independent testing, including missed events, operational costs and environmental constraints. The study motivates this direction but does not validate an adaptive management system.</p>
+</section>
+<section id="reproducibility-and-research-resources" class="level2" data-number="9">
+<h2 data-number="9" class="anchored" data-anchor-id="reproducibility-and-research-resources"><span class="header-section-number">9</span> Reproducibility and research resources</h2>
+<p>The <a href="https://link.springer.com/article/10.1007/s11119-026-10487-7">publisher’s open-access article</a> supplies the experimental methods, figures and data availability statement. The authors state that the study datasets are not publicly released because research is ongoing, but can be requested from the corresponding author. No independent public code repository was verified for this note. Reproducing the numerical results would therefore require obtaining the original observations, not merely implementing the stated equations.</p>
+</section>
+<section id="overall-assessment" class="level2" data-number="10">
+<h2 data-number="10" class="anchored" data-anchor-id="overall-assessment"><span class="header-section-number">10</span> Overall assessment</h2>
+<p>This is a valuable applied contribution to field phenotyping and remote sensing. It demonstrates why sampling design deserves attention alongside sensor selection and model architecture. The findings are especially useful for designing experiments that connect remotely sensed canopy characteristics to agricultural processes. The evidence is best viewed as a site-specific demonstration with clear hypotheses for replication, rather than a validated general forecasting or irrigation prescription model.</p>
+</section>
+<section id="citation" class="level2" data-number="11">
+<h2 data-number="11" class="anchored" data-anchor-id="citation"><span class="header-section-number">11</span> Citation</h2>
+<p><strong>APA.</strong> Wang, M., Macialek, J., Fallen, B., Liew, C. T., Reberg-Horton, C., Sayde, C., &amp; Bai, F. (2027). Toward autonomous crop sensing: high-frequency UAV-based RGB and thermal imaging of maize and soybean. <em>Precision Agriculture, 28</em>, Article 1. https://doi.org/10.1007/s11119-026-10487-7</p>
+<p><strong>DOI.</strong> <a href="https://doi.org/10.1007/s11119-026-10487-7">10.1007/s11119-026-10487-7</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb1-1"><span class="va" style="color: #111111;
+background-color: null;
+font-style: inherit;">@article</span>{<span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">wang2027autonomous</span>,</span>
+<span id="cb1-2">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">title</span> = {Toward autonomous crop sensing: high-frequency UAV-based RGB and thermal imaging of maize and soybean},</span>
+<span id="cb1-3">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">author</span> = {Wang, Mingjun and Macialek, Justin and Fallen, Benjamin and Liew, Chee Town and Reberg-Horton, Chris and Sayde, Chadi and Bai, Frank},</span>
+<span id="cb1-4">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">journal</span> = {Precision Agriculture},</span>
+<span id="cb1-5">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">year</span> = {2027},</span>
+<span id="cb1-6">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">volume</span> = {28},</span>
+<span id="cb1-7">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">pages</span> = {1},</span>
+<span id="cb1-8">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">doi</span> = {10.1007/s11119-026-10487-7}</span>
+<span id="cb1-9">}</span></code></pre></div></div>
+</section>
+<section id="verification-and-limitations" class="level2" data-number="12">
+<h2 data-number="12" class="anchored" data-anchor-id="verification-and-limitations"><span class="header-section-number">12</span> Verification and limitations</h2>
+<p>The publisher’s HTML full text, methods, results, figure descriptions, citation metadata and data availability statement were accessed. The version of record appeared on 7 December 2026 and is assigned to the 2027 journal volume. Direct DOI resolver and Crossref API requests returned access errors; the DOI was checked against the accessible publisher record instead. Supplementary files and underlying datasets were not independently inspected. This note provides original interpretation and is not an independent replication or owner-reviewed assessment.</p>
+
+
+<div id="rn-disclosure" class="rn-disclosure">
+<p><strong>About this note.</strong> This reading note was prepared with AI assistance. It contains explanations, summaries and independent interpretations of the original publication that have not been reviewed by the site author and may contain errors or omissions. It does not represent the views of the paper's authors. Please consult and cite the original publication rather than this note.</p>
+</div>
+<div class="rn-pager" aria-label="Reading note navigation">
+<div class="rn-pager-prev">
+<span class="rn-pager-label">← Previous note</span>
+<a href="../../../reading-notes/2026/2026-12-11-obregon-animal-pollinators-world-crops/index.html">The contribution of animal pollinators to world crops</a>
+</div>
+<div class="rn-pager-next rn-pager-empty">
+
+</div>
+</div>
+</section>
+
+ ]]></description>
+  <category>Remote sensing</category>
+  <category>Earth observation</category>
+  <category>Yield forecasting</category>
+  <guid>https://geonextgis.github.io/reading-notes/2026/2026-12-13-wang-autonomous-crop-sensing/</guid>
+  <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+  <media:content url="https://geonextgis.github.io/reading-notes/2026/2026-12-13-wang-autonomous-crop-sensing/methodology.svg" medium="image" type="image/svg+xml"/>
+</item>
 <item>
   <title>The contribution of animal pollinators to world crops</title>
   <link>https://geonextgis.github.io/reading-notes/2026/2026-12-11-obregon-animal-pollinators-world-crops/</link>
@@ -307,6 +610,15 @@ font-style: inherit;">doi</span> = {10.1038/s41586-026-11389-4}</span>
 
 <div id="rn-disclosure" class="rn-disclosure">
 <p><strong>About this note.</strong> This reading note was prepared with AI assistance. It contains explanations, summaries and independent interpretations of the original publication that have not been reviewed by the site author and may contain errors or omissions. It does not represent the views of the paper's authors. Please consult and cite the original publication rather than this note.</p>
+</div>
+<div class="rn-pager" aria-label="Reading note navigation">
+<div class="rn-pager-prev rn-pager-empty">
+
+</div>
+<div class="rn-pager-next">
+<span class="rn-pager-label">Next note →</span>
+<a href="../../../reading-notes/2026/2026-12-13-wang-autonomous-crop-sensing/index.html">Toward autonomous crop sensing: high-frequency UAV-based RGB and thermal imaging of maize and soybean</a>
+</div>
 </div>
 </section>
 

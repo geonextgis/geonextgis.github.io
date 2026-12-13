@@ -1,7 +1,21 @@
 {
-  "generated": "2026-12-11T11:02:06+00:00",
-  "count": 1,
+  "generated": "2026-12-13T22:34:59+00:00",
+  "count": 2,
   "notes": [
+    {
+      "title": "Toward autonomous crop sensing: high-frequency UAV-based RGB and thermal imaging of maize and soybean",
+      "doi": "10.1007/s11119-026-10487-7",
+      "date": "2026-12-13",
+      "publication-date": "2026-12-07",
+      "journal": "Precision Agriculture",
+      "categories": [
+        "Remote sensing",
+        "Earth observation",
+        "Yield forecasting"
+      ],
+      "url": "https://geonextgis.github.io/reading-notes/2026/2026-12-13-wang-autonomous-crop-sensing/",
+      "path": "reading-notes/2026/2026-12-13-wang-autonomous-crop-sensing/index.qmd"
+    },
     {
       "title": "The contribution of animal pollinators to world crops",
       "doi": "10.1038/s41586-026-11389-4",
