@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-12-14">
+<meta name="keywords" content="wheat, nitrogen leaching, irrigation, DSSAT-CERES-Wheat, multi-objective optimization, yield thresholds, XGBoost">
+<meta name="description" content="A modelling study of China’s wheat systems finds that coordinating fertilizer and irrigation could reduce simulated nitrogen losses while maintaining national average wheat yield.">
+
+<title>Risk-aware optimization reconciles productivity and sustainability in China’s wheat systems – Krishnagopal Halder</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-e4752e319f1164850719d14c64fb1428.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-dark-e3bf0c1378908020e65e4892cba3d938.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-e4752e319f1164850719d14c64fb1428.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-3e9361a2cab113039d57cc6e42d93155.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-32b306b1452c2370af8300cf57ee26a8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-3e9361a2cab113039d57cc6e42d93155.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/quarto-contrib/fontawesome6-0.1.0/all.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet">
+<script src="../../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<!-- header.html — add to _quarto.yml under format.html.include-in-header
+     Loads Satoshi (Fontshare) + Spectral (Google) + JetBrains Mono. -->
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="Risk-aware optimization reconciles productivity and sustainability in China’s wheat systems – Krishnagopal Halder">
+<meta property="og:description" content="A modelling study of China’s wheat systems finds that coordinating fertilizer and irrigation could reduce simulated nitrogen losses while maintaining national average wheat yield.">
+<meta property="og:image" content="https://geonextgis.github.io/reading-notes/2026/2026-12-14-zhuang-risk-aware-wheat-optimization/methodology.svg">
+<meta property="og:site_name" content="Krishnagopal Halder">
+<meta property="og:image:alt" content="Station observations feed a wheat model and joint nitrogen and irrigation search, after which a yield threshold selects plans for national mapping and assessment.">
+<meta name="twitter:title" content="Risk-aware optimization reconciles productivity and sustainability in China’s wheat systems – Krishnagopal Halder">
+<meta name="twitter:description" content="A modelling study of China’s wheat systems finds that coordinating fertilizer and irrigation could reduce simulated nitrogen losses while maintaining national average wheat yield.">
+<meta name="twitter:image" content="https://geonextgis.github.io/reading-notes/2026/2026-12-14-zhuang-risk-aware-wheat-optimization/methodology.svg">
+<meta name="twitter:image:alt" content="Station observations feed a wheat model and joint nitrogen and irrigation search, after which a yield threshold selects plans for national mapping and assessment.">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-fixed reading-note quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">Krishnagopal <span class="brand-2">Halder.</span></span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html#publications"> 
+<span class="menu-text">Publications</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html#presentations"> 
+<span class="menu-text">Presentations</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html#posts"> 
+<span class="menu-text">Posts</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../reading-notes.html"> 
+<span class="menu-text">Reading Notes</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="mailto:Krishnagopal.Halder@zalf.de"> 
+<span class="menu-text"><i class="fa-solid fa-envelope" aria-label="envelope"></i></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/geonextgis"> 
+<span class="menu-text"><i class="fa-brands fa-github" aria-label="github"></i></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../../../posts.xml"> <i class="bi bi-rss" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://geonextgis.github.io/curriculum-vitae/"> 
+<span class="menu-text"><span class="cv-btn">Download CV</span></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#publication-details" id="toc-publication-details" class="nav-link active" data-scroll-target="#publication-details">Publication details</a></li>
+  <li><a href="#executive-summary" id="toc-executive-summary" class="nav-link" data-scroll-target="#executive-summary"><span class="header-section-number">1</span> Executive summary</a></li>
+  <li><a href="#research-background-and-knowledge-gap" id="toc-research-background-and-knowledge-gap" class="nav-link" data-scroll-target="#research-background-and-knowledge-gap"><span class="header-section-number">2</span> Research background and knowledge gap</a></li>
+  <li><a href="#data-and-experimental-design" id="toc-data-and-experimental-design" class="nav-link" data-scroll-target="#data-and-experimental-design"><span class="header-section-number">3</span> Data and experimental design</a></li>
+  <li><a href="#methodology-and-model-architecture" id="toc-methodology-and-model-architecture" class="nav-link" data-scroll-target="#methodology-and-model-architecture"><span class="header-section-number">4</span> Methodology and model architecture</a>
+  <ul class="collapse">
+  <li><a href="#methodological-workflow" id="toc-methodological-workflow" class="nav-link" data-scroll-target="#methodological-workflow"><span class="header-section-number">4.1</span> Methodological workflow</a></li>
+  <li><a href="#visual-methodology-schematic" id="toc-visual-methodology-schematic" class="nav-link" data-scroll-target="#visual-methodology-schematic"><span class="header-section-number">4.2</span> Visual methodology schematic</a></li>
+  </ul></li>
+  <li><a href="#key-results-and-scientific-findings" id="toc-key-results-and-scientific-findings" class="nav-link" data-scroll-target="#key-results-and-scientific-findings"><span class="header-section-number">5</span> Key results and scientific findings</a></li>
+  <li><a href="#scientific-novelty-and-contributions" id="toc-scientific-novelty-and-contributions" class="nav-link" data-scroll-target="#scientific-novelty-and-contributions"><span class="header-section-number">6</span> Scientific novelty and contributions</a></li>
+  <li><a href="#critical-evaluation" id="toc-critical-evaluation" class="nav-link" data-scroll-target="#critical-evaluation"><span class="header-section-number">7</span> Critical evaluation</a>
+  <ul class="collapse">
+  <li><a href="#strengths" id="toc-strengths" class="nav-link" data-scroll-target="#strengths"><span class="header-section-number">7.1</span> Strengths</a></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations"><span class="header-section-number">7.2</span> Limitations</a></li>
+  <li><a href="#unresolved-research-questions" id="toc-unresolved-research-questions" class="nav-link" data-scroll-target="#unresolved-research-questions"><span class="header-section-number">7.3</span> Unresolved research questions</a></li>
+  <li><a href="#potential-improvements" id="toc-potential-improvements" class="nav-link" data-scroll-target="#potential-improvements"><span class="header-section-number">7.4</span> Potential improvements</a></li>
+  </ul></li>
+  <li><a href="#research-implications-and-future-directions" id="toc-research-implications-and-future-directions" class="nav-link" data-scroll-target="#research-implications-and-future-directions"><span class="header-section-number">8</span> Research implications and future directions</a></li>
+  <li><a href="#reproducibility-and-research-resources" id="toc-reproducibility-and-research-resources" class="nav-link" data-scroll-target="#reproducibility-and-research-resources"><span class="header-section-number">9</span> Reproducibility and research resources</a></li>
+  <li><a href="#overall-assessment" id="toc-overall-assessment" class="nav-link" data-scroll-target="#overall-assessment"><span class="header-section-number">10</span> Overall assessment</a></li>
+  <li><a href="#citation" id="toc-citation" class="nav-link" data-scroll-target="#citation"><span class="header-section-number">11</span> Citation</a></li>
+  <li><a href="#verification-and-limitations" id="toc-verification-and-limitations" class="nav-link" data-scroll-target="#verification-and-limitations"><span class="header-section-number">12</span> Verification and limitations</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Risk-aware optimization reconciles productivity and sustainability in China’s wheat systems</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">Agroecosystem modelling</div>
+    <div class="quarto-category">Crop modelling</div>
+    <div class="quarto-category">Scientific machine learning</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    A modelling study of China’s wheat systems finds that coordinating fertilizer and irrigation could reduce simulated nitrogen losses while maintaining national average wheat yield.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Note published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">14 December 2026</p>
+    </div>
+  </div>
+  
+    
+    <div>
+    <div class="quarto-title-meta-heading">Doi</div>
+    <div class="quarto-title-meta-contents">
+      <p class="doi">
+        <a href="https://doi.org/10.1038/s41467-026-80496-7">10.1038/s41467-026-80496-7</a>
+      </p>
+    </div>
+  </div>
+  </div>
+  
+
+<div>
+  <div class="keywords">
+    <div class="block-title">Keywords</div>
+    <p>wheat, nitrogen leaching, irrigation, DSSAT-CERES-Wheat, multi-objective optimization, yield thresholds, XGBoost</p>
+  </div>
+</div>
+
+</header>
+
+
+<section id="publication-details" class="level2 unnumbered rn-details-title rn-details">
+<h2 class="unnumbered rn-details-title anchored" data-anchor-id="publication-details">Publication details</h2>
+<dl>
+<dt>Authors</dt>
+<dd>
+Zhuang, Huimin, Zhang, Zhao, Xu, Jialu, Zhang, Liangliang, Wu, Xinyu, Zhang, Zongliang, Wang, Han, Han, Jichong, Li, Shaokun, Li, Sichang, Jin, Shan, Tao, Fulu
+</dd>
+<dt>Journal</dt>
+<dd>
+<em>Nature Communications</em>
+</dd>
+<dt>Published</dt>
+<dd>
+13 December 2026
+</dd>
+<dt>DOI</dt>
+<dd>
+<a href="https://doi.org/10.1038/s41467-026-80496-7">10.1038/s41467-026-80496-7</a>
+</dd>
+<dt>Article</dt>
+<dd>
+<a href="https://www.nature.com/articles/s41467-026-80496-7">Publisher page</a>
+</dd>
+<dt>Full text</dt>
+<dd>
+Open access
+</dd>
+<dt>Study region</dt>
+<dd>
+China
+</dd>
+<dt>Resources</dt>
+<dd>
+<a href="https://zenodo.org/records/22841532">Code</a> · <a href="https://zenodo.org/records/10963932">Data</a>
+</dd>
+<dt>Keywords</dt>
+<dd>
+wheat; nitrogen leaching; irrigation; DSSAT-CERES-Wheat; multi-objective optimization; yield thresholds; XGBoost
+</dd>
+<dt>This note</dt>
+<dd>
+Published 14 December 2026 · 12 min read
+</dd>
+<dt>Status</dt>
+<dd>
+<a href="#rn-disclosure">AI-assisted, not reviewed by the site author</a>
+</dd>
+</dl>
+</section>
+<section id="executive-summary" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="executive-summary"><span class="header-section-number">1</span> Executive summary</h2>
+<p><strong>Research problem.</strong> A wheat management plan can save water and fertilizer yet still be unattractive to a grower if it reduces the harvest. For farm advisers, the useful question is how much environmental benefit is possible while keeping yield above an acceptable minimum. Zhuang and colleagues ask how the answer varies across China’s wheat-growing regions, where soils, water availability and existing practices differ.</p>
+<p><strong>Proposed approach.</strong> The authors use a process-based crop model to simulate wheat yield and soil nitrogen losses under many fertilizer and irrigation combinations. They then select a plan for each of five yield thresholds relative to recorded practice. Machine-learning models extend those site-level decisions to a national grid and estimate what each plan would mean for production, inputs and emissions.</p>
+<p><strong>Principal findings.</strong> The national scenario targeting no yield loss retained an average yield near 4.8 tonnes per hectare and reduced modelled nitrate leaching by about 90% and nitrous oxide emissions by about 9% relative to the baseline. The scenarios that permitted up to 5% or 10% yield loss at individual sites produced further opportunities to save fertilizer and irrigation water. These estimates describe simulated management changes and their projected effects.</p>
+<p><strong>Key takeaways.</strong></p>
+<ul>
+<li>An explicit yield floor lets readers trace how a recommendation changes when the production target changes.</li>
+<li>Fertilizer and irrigation respond to different conditions across the wheat belt, which supports regional targeting.</li>
+<li>The environmental estimates depend on simulated nitrogen losses, with stronger observational support for yield and phenology.</li>
+</ul>
+</section>
+<section id="research-background-and-knowledge-gap" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="research-background-and-knowledge-gap"><span class="header-section-number">2</span> Research background and knowledge gap</h2>
+<p>Nitrogen fertilizer helps wheat build leaves and grain, and irrigation can sustain growth and nutrient uptake during dry periods. The two inputs interact. Water moving below the roots can carry dissolved nitrate, while wet soil conditions can alter microbial nitrogen transformations and nitrous oxide emissions. The same change in irrigation can therefore influence production and several environmental outcomes at once. The size of those effects depends on local soil, weather and crop conditions.</p>
+<p>Previous work has already shown how crop models and experiments can identify more efficient input combinations. The practical gap addressed here concerns the choice among those combinations. A model can identify many efficient plans, each with a different balance between production, water use and nitrogen losses. An adviser still needs a rule for choosing a plan that respects the grower’s priorities. Using current management as the reference gives the threshold an immediate meaning. A grower can assess an option in relation to a familiar production level.</p>
+<p>The authors set three objectives. They quantified the trade-offs available at individual sites, investigated which variables helped predict the preferred nitrogen and water inputs, and estimated the aggregate consequences of deploying these strategies across China. Their design connects a local management question to a national assessment while retaining regional differences in the underlying inputs. The thresholds are illustrative scenarios for comparison. Their empirical relevance to individual growers remains a separate question.</p>
+</section>
+<section id="data-and-experimental-design" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="data-and-experimental-design"><span class="header-section-number">3</span> Data and experimental design</h2>
+<p>The station analysis used observations from 263 agrometeorological stations operated by the China Meteorological Administration. The network covered 29 provinces and eight agroecological zones. The authors used 2013–2018 station records to represent local cultivars, observed crop development and harvests, and recorded management. They classified stations as rain-fed or irrigated using reported irrigation practice. At national scale, they applied the fitted models to 30,052 valid 4 × 4 km wheat grid cells for 2001–2020. A grid cell can contain several farms and land uses. Its modelled recommendation represents the wheat area within that spatial unit.</p>
+<div id="tbl-design" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-design-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Main observational and gridded inputs used in the modelling workflow.
+</figcaption>
+<div aria-describedby="tbl-design-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Evidence or input</th>
+<th>Design and role</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Wheat observations and local practice</td>
+<td>Station phenology and grain yields supported crop model fitting and evaluation. Records of nitrogen and irrigation helped define baseline management.</td>
+</tr>
+<tr class="even">
+<td>Daily station weather</td>
+<td>Temperature, precipitation and sunshine supported site simulations. Solar radiation was estimated from sunshine duration.</td>
+</tr>
+<tr class="odd">
+<td>China Daily Meteorological Dataset (CDMet)</td>
+<td>Daily 4 km weather for 2000–2020 provided gridded climate predictors for national upscaling.</td>
+</tr>
+<tr class="even">
+<td>Harmonized World Soil Database v2.0</td>
+<td>Soil information at about 1 km resolution was harmonized to the national analysis grid.</td>
+</tr>
+<tr class="odd">
+<td>Global-WheatYield4km</td>
+<td>Gridded wheat yields and harvested areas provided spatial reference data. Harvested area was used to convert per-hectare indicators to aggregate totals.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The two modelling stages use different validation targets. For crop model calibration and validation the paper reports a four-to-two-year split at stations with sufficient records, comparing simulated development and yield with observations. The machine-learning split used 80% of records for training and 20% for validation, stratified by agroecological zone. This second check evaluated agreement with site-level optimization or simulation outputs. It provides limited evidence about transfer to entirely unseen regions.</p>
+</section>
+<section id="methodology-and-model-architecture" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="methodology-and-model-architecture"><span class="header-section-number">4</span> Methodology and model architecture</h2>
+<p>Imagine several fertilizer and irrigation plans for a single field and season. Some save a great deal of water while others better protect yield. A plan sits on the <em>Pareto frontier</em> when improving one of the modelled objectives requires worsening at least one other objective among the candidates considered. Starting from this shortlist lets the authors keep feasible trade-offs visible until a yield requirement is imposed.</p>
+<p>The paper couples DSSAT-CERES-Wheat with the Non-dominated Sorting Genetic Algorithm II (NSGA-II), a search method that iteratively evaluates and refines candidate plans. The search pursued four objectives together. It maximized grain yield and minimized nitrogen fertilizer input, irrigation and the combined amount of nitrogen lost as nitrate leaching and nitrous oxide. CERES-Wheat links the candidate inputs to crop demand, uptake, soil moisture and drainage, so the simulated effect of extra fertilizer can depend on irrigation.</p>
+<p>For candidate plan <span class="math inline">\(m\)</span> in a given site and year, the relative yield change can be written as</p>
+<p><span id="eq-yield-change"><span class="math display">\[
+\Delta Y(m)=100\,\frac{Y(m)-Y_{\mathrm{field}}}{Y_{\mathrm{field}}}.
+\tag{1}\]</span></span></p>
+<p>Here <span class="math inline">\(Y(m)\)</span> is the simulated yield under the candidate plan and <span class="math inline">\(Y_{\mathrm{field}}\)</span> is the simulated yield under recorded local management. The ratio expresses the change as a percentage of the baseline yield. A plan enters a scenario’s shortlist when <span class="math inline">\(\Delta Y(m)\ge\tau\)</span>, where <span class="math inline">\(\tau\)</span> is one of <span class="math inline">\(+10\)</span>, <span class="math inline">\(+5\)</span>, <span class="math inline">\(0\)</span>, <span class="math inline">\(-5\)</span> or <span class="math inline">\(-10\)</span> percent. In an illustrative example, a plan yielding 4.8 tonnes per hectare against a 5.0 baseline gives <span class="math inline">\(-4\%\)</span> in <a href="#eq-yield-change" class="quarto-xref">Equation&nbsp;1</a>. It qualifies at <span class="math inline">\(-5\%\)</span> and falls below the zero-loss requirement. The algorithm chooses the admissible plan with the lowest modelled nitrogen losses. If the threshold is unattainable, it falls back to the frontier plan closest in yield change, so a scenario label alone gives limited information about local compliance.</p>
+<section id="methodological-workflow" class="level3" data-number="4.1">
+<h3 data-number="4.1" class="anchored" data-anchor-id="methodological-workflow"><span class="header-section-number">4.1</span> Methodological workflow</h3>
+<ol type="1">
+<li>Calibrate wheat development against observed heading and maturity and tune growth parameters against observed yields.</li>
+<li>Vary nitrogen and irrigation jointly in DSSAT and retain the competing management plans on the simulated trade-off frontier.</li>
+<li>Apply each yield floor and select a site-year plan. Use those plans to train XGBoost regressors, which combine successive decision trees, to predict fertilizer and irrigation prescriptions.</li>
+<li>Predict yield, leaching and emissions from environmental covariates and prescribed inputs using separate response models. The authors trained separate leaching models for baseline and optimized conditions.</li>
+<li>Apply the models to wheat grid cells and aggregate area-weighted outcomes. <a href="#fig-methodology" class="quarto-xref">Figure&nbsp;1</a> summarizes the sequence.</li>
+</ol>
+</section>
+<section id="visual-methodology-schematic" class="level3" data-number="4.2">
+<h3 data-number="4.2" class="anchored" data-anchor-id="visual-methodology-schematic"><span class="header-section-number">4.2</span> Visual methodology schematic</h3>
+<div id="fig-methodology" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Station observations feed a wheat model and joint nitrogen and irrigation search, after which a yield threshold selects plans for national mapping and assessment.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-methodology-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="methodology.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Original schematic of the site-level optimization and national assessment workflow."><img src="methodology.svg" class="img-fluid figure-img" alt="Station observations feed a wheat model and joint nitrogen and irrigation search, after which a yield threshold selects plans for national mapping and assessment."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-methodology-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Original schematic of the site-level optimization and national assessment workflow.
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="key-results-and-scientific-findings" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="key-results-and-scientific-findings"><span class="header-section-number">5</span> Key results and scientific findings</h2>
+<p>At site level, 13.4% of candidate frontier solutions combined higher yield with lower modelled nitrogen losses than recorded practice. The paper reports that nearly half paired lower yield with lower nitrogen losses. The comparison shows how a yield floor changes the set of options available to someone willing to trade a small amount of production for an environmental gain.</p>
+<div id="tbl-results" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Selected scenario estimates and validation statistics reported in the paper. RMSE is root mean square error.
+</figcaption>
+<div aria-describedby="tbl-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Comparison</th>
+<th>Reported result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Zero-loss target (T0) versus national baseline</td>
+<td>About 4.8 t ha<span class="math inline">\(^{-1}\)</span> average yield, about 90% less nitrate leaching and about 9% lower nitrous oxide emissions</td>
+</tr>
+<tr class="even">
+<td>T−5% to T−10% versus national baseline</td>
+<td>Annual reductions of 1.6–2 Mt in nitrogen fertilizer, 3.5–3.7 km³ in irrigation and 21–25 Mt CO₂-equivalent in greenhouse gas emissions</td>
+</tr>
+<tr class="odd">
+<td>Baseline nitrogen rate above the T0 recommendation</td>
+<td>53.5% of the national wheat area, rising to 70.3% under the T−10% recommendation</td>
+</tr>
+<tr class="even">
+<td>Validation of nitrogen and irrigation prescription models</td>
+<td>Nitrogen <span class="math inline">\(R^2=0.89\)</span>, RMSE 30.70 kg ha<span class="math inline">\(^{-1}\)</span>. Irrigation <span class="math inline">\(R^2=0.94\)</span>, RMSE 24.06 mm.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>In <a href="#tbl-results" class="quarto-xref">Table&nbsp;2</a>, the percentage of area above the nitrogen recommendation depends on the selected yield floor and the model. The gap helps locate areas for investigation. It does not establish a universal cutoff for over-fertilization. The prescription models’ validation statistics measure how closely they reproduce the site model’s selected inputs. The authors’ analysis of predictor contributions highlighted scenario and soil or zone characteristics for nitrogen, and precipitation, maximum temperature and solar radiation for irrigation. These are associations within the fitted models.</p>
+</section>
+<section id="scientific-novelty-and-contributions" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="scientific-novelty-and-contributions"><span class="header-section-number">6</span> Scientific novelty and contributions</h2>
+<p>The contribution is the decision rule linking simulations to a spatial recommendation. Process-based crop models, evolutionary search and tree ensembles were already available. Here they are arranged so that the reader can change a meaningful assumption, the minimum acceptable yield relative to local practice, and trace the consequences through the resulting fertilizer, irrigation and nitrogen-loss estimates. This makes the production constraint visible in a way that a single map of optimum input rates would obscure.</p>
+<p>The study also distinguishes prescribing an input from estimating the consequences of that input. Its response models use the recommended rates as explicit predictors alongside environmental variables. This separation makes the workflow easier to audit. Any prescription error can still propagate through the response models, especially in settings poorly represented by the station network.</p>
+</section>
+<section id="critical-evaluation" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="critical-evaluation"><span class="header-section-number">7</span> Critical evaluation</h2>
+<section id="strengths" class="level3" data-number="7.1">
+<h3 data-number="7.1" class="anchored" data-anchor-id="strengths"><span class="header-section-number">7.1</span> Strengths</h3>
+<p>The comparison uses local practice as the starting point and tests nitrogen and water jointly. This matters because a proposal that changes either input alone can miss their effects on uptake and losses. Reporting multiple yield floors also exposes the trade-off range that disappears when a study publishes only one set of optimal rates. The paper provides separate results for crop modelling, prescription prediction and spatial aggregation, which helps readers identify what each stage actually establishes.</p>
+</section>
+<section id="limitations" class="level3" data-number="7.2">
+<h3 data-number="7.2" class="anchored" data-anchor-id="limitations"><span class="header-section-number">7.2</span> Limitations</h3>
+<p>Measured yield and phenology informed calibration. Nationally distributed, paired observations of nitrate leaching and nitrous oxide were unavailable for direct validation, so the large leaching reduction remains conditional on DSSAT and the gridded response models. The nitrogen-loss metric also omits pathways such as ammonia volatilization. Zone-stratified validation may leave nearby observations on both sides of the split. Finally, a yield threshold on simulated site-year performance conveys neither the probability of falling below that threshold in an upcoming season nor grower preferences elicited in the field.</p>
+</section>
+<section id="unresolved-research-questions" class="level3" data-number="7.3">
+<h3 data-number="7.3" class="anchored" data-anchor-id="unresolved-research-questions"><span class="header-section-number">7.3</span> Unresolved research questions</h3>
+<p>How often would a plan chosen before planting meet its yield floor across several possible weather outcomes? Would environmental savings persist when farmers adjust to changing fertilizer and grain prices or lack access to timely irrigation? The simulations also leave open how nitrogen losses would shift among pathways if management changed widely across a watershed.</p>
+</section>
+<section id="potential-improvements" class="level3" data-number="7.4">
+<h3 data-number="7.4" class="anchored" data-anchor-id="potential-improvements"><span class="header-section-number">7.4</span> Potential improvements</h3>
+<p>A spatially blocked or leave-region-out evaluation could test whether the prescriptions hold outside well-sampled environments. Multi-year farm trials that measure nitrate drainage, nitrous oxide and yield under the same treatments could test the size and ordering of the modelled benefits. Adding uncertainty intervals for each management plan and recording when the fallback rule is used would help advisers judge how much confidence to place in the stated yield floor.</p>
+</section>
+</section>
+<section id="research-implications-and-future-directions" class="level2" data-number="8">
+<h2 data-number="8" class="anchored" data-anchor-id="research-implications-and-future-directions"><span class="header-section-number">8</span> Research implications and future directions</h2>
+<p>For landscape-scale modelling, this framework offers a way to make local production constraints visible before aggregating outcomes. National totals can guide decisions about where to investigate first. Farm-scale trials and advice still need local information about soil, costs and water availability. The paper identifies the North China Plain as a priority for investigating fertilizer reductions and arid northwestern zones as a priority for water savings. Those patterns provide testable starting points for region-specific comparisons.</p>
+<p>A useful next step would carry the decision rule across several possible weather sequences and track the chance that each plan falls below its yield floor. Pairing that analysis with farmer interviews or choice experiments would help connect model scenarios to real decisions. Catchment-scale hydrology could then test how lower losses below roots translate into downstream water quality.</p>
+</section>
+<section id="reproducibility-and-research-resources" class="level2" data-number="9">
+<h2 data-number="9" class="anchored" data-anchor-id="reproducibility-and-research-resources"><span class="header-section-number">9</span> Reproducibility and research resources</h2>
+<p>The authors archive version 1.0.0 of the study code on Zenodo. The CDMet weather input is also publicly archived. The publisher lists supplementary information, a reporting summary, a peer-review file and a source-data workbook. These can be located through the article’s landing page. The station-level phenology, yield and management records are subject to China Meteorological Administration access restrictions. The open code and weather data provide a starting point for examining the workflow, while full reproduction of the published calibration requires access to the restricted observations. <a href="https://zenodo.org/records/22841532">Code archive</a> · <a href="https://zenodo.org/records/10963932">Gridded weather data</a> · <a href="https://www.nature.com/articles/s41467-026-80496-7">Publisher resources</a>.</p>
+</section>
+<section id="overall-assessment" class="level2" data-number="10">
+<h2 data-number="10" class="anchored" data-anchor-id="overall-assessment"><span class="header-section-number">10</span> Overall assessment</h2>
+<p>This study shows how to turn a crop model’s many efficient management combinations into scenarios that can be compared on a common basis. Its strongest result is the geographically differentiated picture of production and input trade-offs under explicit yield requirements. The approximate 90% leaching reduction deserves particular attention as a testable model estimate. The strongest evidence for using the workflow today is its ability to prioritize locations and scenarios for verification. The magnitude of environmental gains and the reliability of field-level recommendations depend on validating nitrogen flows, spatial transfer and performance under uncertain weather.</p>
+</section>
+<section id="citation" class="level2" data-number="11">
+<h2 data-number="11" class="anchored" data-anchor-id="citation"><span class="header-section-number">11</span> Citation</h2>
+<p><strong>APA.</strong> Zhuang, H., Zhang, Z., Xu, J., Zhang, L., Wu, X., Zhang, Z., Wang, H., Han, J., Li, S., Li, S., Jin, S., &amp; Tao, F. (2026). Risk-aware optimization reconciles productivity and sustainability in China’s wheat systems. <em>Nature Communications</em>. Advance online publication. https://doi.org/10.1038/s41467-026-80496-7</p>
+<p><strong>DOI.</strong> <a href="https://doi.org/10.1038/s41467-026-80496-7">10.1038/s41467-026-80496-7</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">@article</span>{<span class="ot">zhuang2026wheat</span>,</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span> = {Zhuang, Huimin and Zhang, Zhao and Xu, Jialu and Zhang, Liangliang and Wu, Xinyu and Zhang, Zongliang and Wang, Han and Han, Jichong and Li, Shaokun and Li, Sichang and Jin, Shan and Tao, Fulu},</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span> = {Risk-aware optimization reconciles productivity and sustainability in {China's} wheat systems},</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">journal</span> = {Nature Communications},</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span> = {2026},</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">doi</span> = {10.1038/s41467-026-80496-7},</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">note</span> = {Advance online publication}</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="verification-and-limitations" class="level2" data-number="12">
+<h2 data-number="12" class="anchored" data-anchor-id="verification-and-limitations"><span class="header-section-number">12</span> Verification and limitations</h2>
+<p>This note used the publisher’s peer-reviewed Article in Press, first published online on 13 December 2026. The methods, main results, and figure material for the site trade-offs, spatial recommendations and national estimates were checked against that version. Scilit corroborated the publication date and DOI. The Zenodo records were checked against the study’s availability statement. The separate supplement and source-data workbook were listed by the publisher but were not inspected, and the code was not run. <a href="https://www.nature.com/articles/s41467-026-80496-7_reference.pdf#page=8">Article in Press PDF</a>.</p>
+
+
+<div id="rn-disclosure" class="rn-disclosure" role="note">
+<p><strong>About this note.</strong> This reading note was prepared with AI assistance. It contains explanations, summaries and independent interpretations of the original publication that have not been reviewed by the site author and may contain errors or omissions. It does not represent the views of the paper's authors. Please consult and cite the original publication rather than this note.</p>
+</div>
+<div class="rn-pager" aria-label="Reading note navigation">
+<div class="rn-pager-prev">
+<span class="rn-pager-label">← Previous note</span>
+<a href="../../../reading-notes/2026/2026-12-13-wang-autonomous-crop-sensing/index.html">Toward autonomous crop sensing: high-frequency UAV-based RGB and thermal imaging of maize and soybean</a>
+</div>
+<div class="rn-pager-next rn-pager-empty">
+
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<!-- nav-scroll.html — add to _quarto.yml under format.html.include-after-body
+     Makes the navbar transparent over the homepage hero and solid on scroll.
+     On pages WITHOUT a hero (.bb-hero) the navbar is always solid. -->
+<script>
+  (function () {
+    function init() {
+      var navbar = document.querySelector('.navbar');
+      if (!navbar) return;
+      var hasHero = !!document.querySelector('.bb-hero');
+      function update() {
+        var solid = !hasHero || window.scrollY > 40;
+        navbar.classList.toggle('navbar-solid', solid);
+      }
+      update();
+      // Mobile menu: keep the bar opaque while the collapse is opening/open.
+      navbar.addEventListener('show.bs.collapse', function () {
+        navbar.classList.add('navbar-open');
+      });
+      navbar.addEventListener('hidden.bs.collapse', function () {
+        navbar.classList.remove('navbar-open');
+      });
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update, { passive: true });
+    }
+    if (document.readyState !== 'loading') init();
+    else document.addEventListener('DOMContentLoaded', init);
+  })();
+</script>
+<!-- bb-footer.html — add to _quarto.yml under format.html.include-after-body
+     (AFTER nav-scroll.html). Replaces Quarto's default page-footer, which the
+     theme hides. Edit the links/text to taste. -->
+<footer class="bb-footer">
+  <div class="bb-footer-wrap">
+    <div>
+      <h3>Let's talk.</h3>
+      <p class="bb-ft-sub">Open to collaboration on agroecosystem modelling, geospatial machine learning and open-source scientific software.</p>
+      <a class="bb-ft-mail" href="mailto:Krishnagopal.Halder@zalf.de">Krishnagopal.Halder@zalf.de</a>
+    </div>
+    <div class="bb-ft-cols">
+      <div class="bb-ft-col">
+        <h4>Site</h4>
+        <a href="../../../about.html">About</a>
+        <a href="../../../index.html#publications">Publications</a>
+        <a href="../../../index.html#presentations">Presentations</a>
+        <a href="../../../index.html#posts">Posts</a>
+        <a href="../../../reading-notes.html">Reading Notes</a>
+        <a href="https://geonextgis.github.io/curriculum-vitae/">CV</a>
+      </div>
+      <div class="bb-ft-col">
+        <h4>Elsewhere</h4>
+        <a href="https://github.com/geonextgis">GitHub</a>
+        <a href="https://scholar.google.com/citations?user=b02pfFMAAAAJ&amp;hl=en">Google Scholar</a>
+        <a href="https://www.linkedin.com/in/krishnagopal-halder/">LinkedIn</a>
+        <a href="https://medium.com/@geonextgis">Medium</a>
+      </div>
+    </div>
+  </div>
+  <div class="bb-ft-bottom">
+    <span>© Krishnagopal Halder 2026 · CC BY-NC-SA 4.0</span>
+    <span>Made with <a href="https://quarto.org/">Quarto</a></span>
+  </div>
+</footer>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/geonextgis\.github\.io\/");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

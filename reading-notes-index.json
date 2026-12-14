@@ -1,7 +1,21 @@
 {
-  "generated": "2026-12-13T22:34:59+00:00",
-  "count": 2,
+  "generated": "2026-12-14T09:16:28+00:00",
+  "count": 3,
   "notes": [
+    {
+      "title": "Risk-aware optimization reconciles productivity and sustainability in China’s wheat systems",
+      "doi": "10.1038/s41467-026-80496-7",
+      "date": "2026-12-14",
+      "publication-date": "2026-12-13",
+      "journal": "Nature Communications",
+      "categories": [
+        "Agroecosystem modelling",
+        "Crop modelling",
+        "Scientific machine learning"
+      ],
+      "url": "https://geonextgis.github.io/reading-notes/2026/2026-12-14-zhuang-risk-aware-wheat-optimization/",
+      "path": "reading-notes/2026/2026-12-14-zhuang-risk-aware-wheat-optimization/index.qmd"
+    },
     {
       "title": "Toward autonomous crop sensing: high-frequency UAV-based RGB and thermal imaging of maize and soybean",
       "doi": "10.1007/s11119-026-10487-7",

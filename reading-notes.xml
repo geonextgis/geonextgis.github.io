@@ -10,7 +10,298 @@
 <atom:link href="https://geonextgis.github.io/reading-notes.xml" rel="self" type="application/rss+xml"/>
 <description>Notes on research papers in agroecosystem science, Earth observation and artificial intelligence.</description>
 <generator>quarto-1.11.9</generator>
-<lastBuildDate>Sun, 13 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Mon, 14 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>Risk-aware optimization reconciles productivity and sustainability in China’s wheat systems</title>
+  <link>https://geonextgis.github.io/reading-notes/2026/2026-12-14-zhuang-risk-aware-wheat-optimization/</link>
+  <description><![CDATA[ 
+
+
+
+
+<section id="publication-details" class="level2 unnumbered rn-details-title rn-details">
+<h2 class="unnumbered rn-details-title anchored" data-anchor-id="publication-details">Publication details</h2>
+<dl>
+<dt>Authors</dt>
+<dd>
+Zhuang, Huimin, Zhang, Zhao, Xu, Jialu, Zhang, Liangliang, Wu, Xinyu, Zhang, Zongliang, Wang, Han, Han, Jichong, Li, Shaokun, Li, Sichang, Jin, Shan, Tao, Fulu
+</dd>
+<dt>Journal</dt>
+<dd>
+<em>Nature Communications</em>
+</dd>
+<dt>Published</dt>
+<dd>
+13 December 2026
+</dd>
+<dt>DOI</dt>
+<dd>
+<a href="https://doi.org/10.1038/s41467-026-80496-7">10.1038/s41467-026-80496-7</a>
+</dd>
+<dt>Article</dt>
+<dd>
+<a href="https://www.nature.com/articles/s41467-026-80496-7">Publisher page</a>
+</dd>
+<dt>Full text</dt>
+<dd>
+Open access
+</dd>
+<dt>Study region</dt>
+<dd>
+China
+</dd>
+<dt>Resources</dt>
+<dd>
+<a href="https://zenodo.org/records/22841532">Code</a> · <a href="https://zenodo.org/records/10963932">Data</a>
+</dd>
+<dt>Keywords</dt>
+<dd>
+wheat; nitrogen leaching; irrigation; DSSAT-CERES-Wheat; multi-objective optimization; yield thresholds; XGBoost
+</dd>
+<dt>This note</dt>
+<dd>
+Published 14 December 2026 · 12 min read
+</dd>
+<dt>Status</dt>
+<dd>
+AI-assisted, not reviewed by the site author
+</dd>
+</dl>
+</section>
+<section id="executive-summary" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="executive-summary"><span class="header-section-number">1</span> Executive summary</h2>
+<p><strong>Research problem.</strong> A wheat management plan can save water and fertilizer yet still be unattractive to a grower if it reduces the harvest. For farm advisers, the useful question is how much environmental benefit is possible while keeping yield above an acceptable minimum. Zhuang and colleagues ask how the answer varies across China’s wheat-growing regions, where soils, water availability and existing practices differ.</p>
+<p><strong>Proposed approach.</strong> The authors use a process-based crop model to simulate wheat yield and soil nitrogen losses under many fertilizer and irrigation combinations. They then select a plan for each of five yield thresholds relative to recorded practice. Machine-learning models extend those site-level decisions to a national grid and estimate what each plan would mean for production, inputs and emissions.</p>
+<p><strong>Principal findings.</strong> The national scenario targeting no yield loss retained an average yield near 4.8 tonnes per hectare and reduced modelled nitrate leaching by about 90% and nitrous oxide emissions by about 9% relative to the baseline. The scenarios that permitted up to 5% or 10% yield loss at individual sites produced further opportunities to save fertilizer and irrigation water. These estimates describe simulated management changes and their projected effects.</p>
+<p><strong>Key takeaways.</strong></p>
+<ul>
+<li>An explicit yield floor lets readers trace how a recommendation changes when the production target changes.</li>
+<li>Fertilizer and irrigation respond to different conditions across the wheat belt, which supports regional targeting.</li>
+<li>The environmental estimates depend on simulated nitrogen losses, with stronger observational support for yield and phenology.</li>
+</ul>
+</section>
+<section id="research-background-and-knowledge-gap" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="research-background-and-knowledge-gap"><span class="header-section-number">2</span> Research background and knowledge gap</h2>
+<p>Nitrogen fertilizer helps wheat build leaves and grain, and irrigation can sustain growth and nutrient uptake during dry periods. The two inputs interact. Water moving below the roots can carry dissolved nitrate, while wet soil conditions can alter microbial nitrogen transformations and nitrous oxide emissions. The same change in irrigation can therefore influence production and several environmental outcomes at once. The size of those effects depends on local soil, weather and crop conditions.</p>
+<p>Previous work has already shown how crop models and experiments can identify more efficient input combinations. The practical gap addressed here concerns the choice among those combinations. A model can identify many efficient plans, each with a different balance between production, water use and nitrogen losses. An adviser still needs a rule for choosing a plan that respects the grower’s priorities. Using current management as the reference gives the threshold an immediate meaning. A grower can assess an option in relation to a familiar production level.</p>
+<p>The authors set three objectives. They quantified the trade-offs available at individual sites, investigated which variables helped predict the preferred nitrogen and water inputs, and estimated the aggregate consequences of deploying these strategies across China. Their design connects a local management question to a national assessment while retaining regional differences in the underlying inputs. The thresholds are illustrative scenarios for comparison. Their empirical relevance to individual growers remains a separate question.</p>
+</section>
+<section id="data-and-experimental-design" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="data-and-experimental-design"><span class="header-section-number">3</span> Data and experimental design</h2>
+<p>The station analysis used observations from 263 agrometeorological stations operated by the China Meteorological Administration. The network covered 29 provinces and eight agroecological zones. The authors used 2013–2018 station records to represent local cultivars, observed crop development and harvests, and recorded management. They classified stations as rain-fed or irrigated using reported irrigation practice. At national scale, they applied the fitted models to 30,052 valid 4 × 4 km wheat grid cells for 2001–2020. A grid cell can contain several farms and land uses. Its modelled recommendation represents the wheat area within that spatial unit.</p>
+<div id="tbl-design" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-design-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Main observational and gridded inputs used in the modelling workflow.
+</figcaption>
+<div aria-describedby="tbl-design-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Evidence or input</th>
+<th>Design and role</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Wheat observations and local practice</td>
+<td>Station phenology and grain yields supported crop model fitting and evaluation. Records of nitrogen and irrigation helped define baseline management.</td>
+</tr>
+<tr class="even">
+<td>Daily station weather</td>
+<td>Temperature, precipitation and sunshine supported site simulations. Solar radiation was estimated from sunshine duration.</td>
+</tr>
+<tr class="odd">
+<td>China Daily Meteorological Dataset (CDMet)</td>
+<td>Daily 4 km weather for 2000–2020 provided gridded climate predictors for national upscaling.</td>
+</tr>
+<tr class="even">
+<td>Harmonized World Soil Database v2.0</td>
+<td>Soil information at about 1 km resolution was harmonized to the national analysis grid.</td>
+</tr>
+<tr class="odd">
+<td>Global-WheatYield4km</td>
+<td>Gridded wheat yields and harvested areas provided spatial reference data. Harvested area was used to convert per-hectare indicators to aggregate totals.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The two modelling stages use different validation targets. For crop model calibration and validation the paper reports a four-to-two-year split at stations with sufficient records, comparing simulated development and yield with observations. The machine-learning split used 80% of records for training and 20% for validation, stratified by agroecological zone. This second check evaluated agreement with site-level optimization or simulation outputs. It provides limited evidence about transfer to entirely unseen regions.</p>
+</section>
+<section id="methodology-and-model-architecture" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="methodology-and-model-architecture"><span class="header-section-number">4</span> Methodology and model architecture</h2>
+<p>Imagine several fertilizer and irrigation plans for a single field and season. Some save a great deal of water while others better protect yield. A plan sits on the <em>Pareto frontier</em> when improving one of the modelled objectives requires worsening at least one other objective among the candidates considered. Starting from this shortlist lets the authors keep feasible trade-offs visible until a yield requirement is imposed.</p>
+<p>The paper couples DSSAT-CERES-Wheat with the Non-dominated Sorting Genetic Algorithm II (NSGA-II), a search method that iteratively evaluates and refines candidate plans. The search pursued four objectives together. It maximized grain yield and minimized nitrogen fertilizer input, irrigation and the combined amount of nitrogen lost as nitrate leaching and nitrous oxide. CERES-Wheat links the candidate inputs to crop demand, uptake, soil moisture and drainage, so the simulated effect of extra fertilizer can depend on irrigation.</p>
+<p>For candidate plan <img src="https://latex.codecogs.com/png.latex?m"> in a given site and year, the relative yield change can be written as</p>
+<p><span id="eq-yield-change"><img src="https://latex.codecogs.com/png.latex?%0A%5CDelta%20Y(m)=100%5C,%5Cfrac%7BY(m)-Y_%7B%5Cmathrm%7Bfield%7D%7D%7D%7BY_%7B%5Cmathrm%7Bfield%7D%7D%7D.%0A%5Ctag%7B1%7D"></span></p>
+<p>Here <img src="https://latex.codecogs.com/png.latex?Y(m)"> is the simulated yield under the candidate plan and <img src="https://latex.codecogs.com/png.latex?Y_%7B%5Cmathrm%7Bfield%7D%7D"> is the simulated yield under recorded local management. The ratio expresses the change as a percentage of the baseline yield. A plan enters a scenario’s shortlist when <img src="https://latex.codecogs.com/png.latex?%5CDelta%20Y(m)%5Cge%5Ctau">, where <img src="https://latex.codecogs.com/png.latex?%5Ctau"> is one of <img src="https://latex.codecogs.com/png.latex?+10">, <img src="https://latex.codecogs.com/png.latex?+5">, <img src="https://latex.codecogs.com/png.latex?0">, <img src="https://latex.codecogs.com/png.latex?-5"> or <img src="https://latex.codecogs.com/png.latex?-10"> percent. In an illustrative example, a plan yielding 4.8 tonnes per hectare against a 5.0 baseline gives <img src="https://latex.codecogs.com/png.latex?-4%5C%25"> in Equation&nbsp;1. It qualifies at <img src="https://latex.codecogs.com/png.latex?-5%5C%25"> and falls below the zero-loss requirement. The algorithm chooses the admissible plan with the lowest modelled nitrogen losses. If the threshold is unattainable, it falls back to the frontier plan closest in yield change, so a scenario label alone gives limited information about local compliance.</p>
+<section id="methodological-workflow" class="level3" data-number="4.1">
+<h3 data-number="4.1" class="anchored" data-anchor-id="methodological-workflow"><span class="header-section-number">4.1</span> Methodological workflow</h3>
+<ol type="1">
+<li>Calibrate wheat development against observed heading and maturity and tune growth parameters against observed yields.</li>
+<li>Vary nitrogen and irrigation jointly in DSSAT and retain the competing management plans on the simulated trade-off frontier.</li>
+<li>Apply each yield floor and select a site-year plan. Use those plans to train XGBoost regressors, which combine successive decision trees, to predict fertilizer and irrigation prescriptions.</li>
+<li>Predict yield, leaching and emissions from environmental covariates and prescribed inputs using separate response models. The authors trained separate leaching models for baseline and optimized conditions.</li>
+<li>Apply the models to wheat grid cells and aggregate area-weighted outcomes. Figure&nbsp;1 summarizes the sequence.</li>
+</ol>
+</section>
+<section id="visual-methodology-schematic" class="level3" data-number="4.2">
+<h3 data-number="4.2" class="anchored" data-anchor-id="visual-methodology-schematic"><span class="header-section-number">4.2</span> Visual methodology schematic</h3>
+<div id="fig-methodology" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Station observations feed a wheat model and joint nitrogen and irrigation search, after which a yield threshold selects plans for national mapping and assessment.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-methodology-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="methodology.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Original schematic of the site-level optimization and national assessment workflow."><img src="https://geonextgis.github.io/reading-notes/2026/2026-12-14-zhuang-risk-aware-wheat-optimization/methodology.svg" class="img-fluid figure-img" alt="Station observations feed a wheat model and joint nitrogen and irrigation search, after which a yield threshold selects plans for national mapping and assessment."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-methodology-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Original schematic of the site-level optimization and national assessment workflow.
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="key-results-and-scientific-findings" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="key-results-and-scientific-findings"><span class="header-section-number">5</span> Key results and scientific findings</h2>
+<p>At site level, 13.4% of candidate frontier solutions combined higher yield with lower modelled nitrogen losses than recorded practice. The paper reports that nearly half paired lower yield with lower nitrogen losses. The comparison shows how a yield floor changes the set of options available to someone willing to trade a small amount of production for an environmental gain.</p>
+<div id="tbl-results" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Selected scenario estimates and validation statistics reported in the paper. RMSE is root mean square error.
+</figcaption>
+<div aria-describedby="tbl-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Comparison</th>
+<th>Reported result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Zero-loss target (T0) versus national baseline</td>
+<td>About 4.8 t ha<img src="https://latex.codecogs.com/png.latex?%5E%7B-1%7D"> average yield, about 90% less nitrate leaching and about 9% lower nitrous oxide emissions</td>
+</tr>
+<tr class="even">
+<td>T−5% to T−10% versus national baseline</td>
+<td>Annual reductions of 1.6–2 Mt in nitrogen fertilizer, 3.5–3.7 km³ in irrigation and 21–25 Mt CO₂-equivalent in greenhouse gas emissions</td>
+</tr>
+<tr class="odd">
+<td>Baseline nitrogen rate above the T0 recommendation</td>
+<td>53.5% of the national wheat area, rising to 70.3% under the T−10% recommendation</td>
+</tr>
+<tr class="even">
+<td>Validation of nitrogen and irrigation prescription models</td>
+<td>Nitrogen <img src="https://latex.codecogs.com/png.latex?R%5E2=0.89">, RMSE 30.70 kg ha<img src="https://latex.codecogs.com/png.latex?%5E%7B-1%7D">. Irrigation <img src="https://latex.codecogs.com/png.latex?R%5E2=0.94">, RMSE 24.06 mm.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>In Table&nbsp;2, the percentage of area above the nitrogen recommendation depends on the selected yield floor and the model. The gap helps locate areas for investigation. It does not establish a universal cutoff for over-fertilization. The prescription models’ validation statistics measure how closely they reproduce the site model’s selected inputs. The authors’ analysis of predictor contributions highlighted scenario and soil or zone characteristics for nitrogen, and precipitation, maximum temperature and solar radiation for irrigation. These are associations within the fitted models.</p>
+</section>
+<section id="scientific-novelty-and-contributions" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="scientific-novelty-and-contributions"><span class="header-section-number">6</span> Scientific novelty and contributions</h2>
+<p>The contribution is the decision rule linking simulations to a spatial recommendation. Process-based crop models, evolutionary search and tree ensembles were already available. Here they are arranged so that the reader can change a meaningful assumption, the minimum acceptable yield relative to local practice, and trace the consequences through the resulting fertilizer, irrigation and nitrogen-loss estimates. This makes the production constraint visible in a way that a single map of optimum input rates would obscure.</p>
+<p>The study also distinguishes prescribing an input from estimating the consequences of that input. Its response models use the recommended rates as explicit predictors alongside environmental variables. This separation makes the workflow easier to audit. Any prescription error can still propagate through the response models, especially in settings poorly represented by the station network.</p>
+</section>
+<section id="critical-evaluation" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="critical-evaluation"><span class="header-section-number">7</span> Critical evaluation</h2>
+<section id="strengths" class="level3" data-number="7.1">
+<h3 data-number="7.1" class="anchored" data-anchor-id="strengths"><span class="header-section-number">7.1</span> Strengths</h3>
+<p>The comparison uses local practice as the starting point and tests nitrogen and water jointly. This matters because a proposal that changes either input alone can miss their effects on uptake and losses. Reporting multiple yield floors also exposes the trade-off range that disappears when a study publishes only one set of optimal rates. The paper provides separate results for crop modelling, prescription prediction and spatial aggregation, which helps readers identify what each stage actually establishes.</p>
+</section>
+<section id="limitations" class="level3" data-number="7.2">
+<h3 data-number="7.2" class="anchored" data-anchor-id="limitations"><span class="header-section-number">7.2</span> Limitations</h3>
+<p>Measured yield and phenology informed calibration. Nationally distributed, paired observations of nitrate leaching and nitrous oxide were unavailable for direct validation, so the large leaching reduction remains conditional on DSSAT and the gridded response models. The nitrogen-loss metric also omits pathways such as ammonia volatilization. Zone-stratified validation may leave nearby observations on both sides of the split. Finally, a yield threshold on simulated site-year performance conveys neither the probability of falling below that threshold in an upcoming season nor grower preferences elicited in the field.</p>
+</section>
+<section id="unresolved-research-questions" class="level3" data-number="7.3">
+<h3 data-number="7.3" class="anchored" data-anchor-id="unresolved-research-questions"><span class="header-section-number">7.3</span> Unresolved research questions</h3>
+<p>How often would a plan chosen before planting meet its yield floor across several possible weather outcomes? Would environmental savings persist when farmers adjust to changing fertilizer and grain prices or lack access to timely irrigation? The simulations also leave open how nitrogen losses would shift among pathways if management changed widely across a watershed.</p>
+</section>
+<section id="potential-improvements" class="level3" data-number="7.4">
+<h3 data-number="7.4" class="anchored" data-anchor-id="potential-improvements"><span class="header-section-number">7.4</span> Potential improvements</h3>
+<p>A spatially blocked or leave-region-out evaluation could test whether the prescriptions hold outside well-sampled environments. Multi-year farm trials that measure nitrate drainage, nitrous oxide and yield under the same treatments could test the size and ordering of the modelled benefits. Adding uncertainty intervals for each management plan and recording when the fallback rule is used would help advisers judge how much confidence to place in the stated yield floor.</p>
+</section>
+</section>
+<section id="research-implications-and-future-directions" class="level2" data-number="8">
+<h2 data-number="8" class="anchored" data-anchor-id="research-implications-and-future-directions"><span class="header-section-number">8</span> Research implications and future directions</h2>
+<p>For landscape-scale modelling, this framework offers a way to make local production constraints visible before aggregating outcomes. National totals can guide decisions about where to investigate first. Farm-scale trials and advice still need local information about soil, costs and water availability. The paper identifies the North China Plain as a priority for investigating fertilizer reductions and arid northwestern zones as a priority for water savings. Those patterns provide testable starting points for region-specific comparisons.</p>
+<p>A useful next step would carry the decision rule across several possible weather sequences and track the chance that each plan falls below its yield floor. Pairing that analysis with farmer interviews or choice experiments would help connect model scenarios to real decisions. Catchment-scale hydrology could then test how lower losses below roots translate into downstream water quality.</p>
+</section>
+<section id="reproducibility-and-research-resources" class="level2" data-number="9">
+<h2 data-number="9" class="anchored" data-anchor-id="reproducibility-and-research-resources"><span class="header-section-number">9</span> Reproducibility and research resources</h2>
+<p>The authors archive version 1.0.0 of the study code on Zenodo. The CDMet weather input is also publicly archived. The publisher lists supplementary information, a reporting summary, a peer-review file and a source-data workbook. These can be located through the article’s landing page. The station-level phenology, yield and management records are subject to China Meteorological Administration access restrictions. The open code and weather data provide a starting point for examining the workflow, while full reproduction of the published calibration requires access to the restricted observations. <a href="https://zenodo.org/records/22841532">Code archive</a> · <a href="https://zenodo.org/records/10963932">Gridded weather data</a> · <a href="https://www.nature.com/articles/s41467-026-80496-7">Publisher resources</a>.</p>
+</section>
+<section id="overall-assessment" class="level2" data-number="10">
+<h2 data-number="10" class="anchored" data-anchor-id="overall-assessment"><span class="header-section-number">10</span> Overall assessment</h2>
+<p>This study shows how to turn a crop model’s many efficient management combinations into scenarios that can be compared on a common basis. Its strongest result is the geographically differentiated picture of production and input trade-offs under explicit yield requirements. The approximate 90% leaching reduction deserves particular attention as a testable model estimate. The strongest evidence for using the workflow today is its ability to prioritize locations and scenarios for verification. The magnitude of environmental gains and the reliability of field-level recommendations depend on validating nitrogen flows, spatial transfer and performance under uncertain weather.</p>
+</section>
+<section id="citation" class="level2" data-number="11">
+<h2 data-number="11" class="anchored" data-anchor-id="citation"><span class="header-section-number">11</span> Citation</h2>
+<p><strong>APA.</strong> Zhuang, H., Zhang, Z., Xu, J., Zhang, L., Wu, X., Zhang, Z., Wang, H., Han, J., Li, S., Li, S., Jin, S., &amp; Tao, F. (2026). Risk-aware optimization reconciles productivity and sustainability in China’s wheat systems. <em>Nature Communications</em>. Advance online publication. https://doi.org/10.1038/s41467-026-80496-7</p>
+<p><strong>DOI.</strong> <a href="https://doi.org/10.1038/s41467-026-80496-7">10.1038/s41467-026-80496-7</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb1-1"><span class="va" style="color: #111111;
+background-color: null;
+font-style: inherit;">@article</span>{<span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">zhuang2026wheat</span>,</span>
+<span id="cb1-2">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">author</span> = {Zhuang, Huimin and Zhang, Zhao and Xu, Jialu and Zhang, Liangliang and Wu, Xinyu and Zhang, Zongliang and Wang, Han and Han, Jichong and Li, Shaokun and Li, Sichang and Jin, Shan and Tao, Fulu},</span>
+<span id="cb1-3">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">title</span> = {Risk-aware optimization reconciles productivity and sustainability in {China's} wheat systems},</span>
+<span id="cb1-4">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">journal</span> = {Nature Communications},</span>
+<span id="cb1-5">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">year</span> = {2026},</span>
+<span id="cb1-6">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">doi</span> = {10.1038/s41467-026-80496-7},</span>
+<span id="cb1-7">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">note</span> = {Advance online publication}</span>
+<span id="cb1-8">}</span></code></pre></div></div>
+</section>
+<section id="verification-and-limitations" class="level2" data-number="12">
+<h2 data-number="12" class="anchored" data-anchor-id="verification-and-limitations"><span class="header-section-number">12</span> Verification and limitations</h2>
+<p>This note used the publisher’s peer-reviewed Article in Press, first published online on 13 December 2026. The methods, main results, and figure material for the site trade-offs, spatial recommendations and national estimates were checked against that version. Scilit corroborated the publication date and DOI. The Zenodo records were checked against the study’s availability statement. The separate supplement and source-data workbook were listed by the publisher but were not inspected, and the code was not run. <a href="https://www.nature.com/articles/s41467-026-80496-7_reference.pdf#page=8">Article in Press PDF</a>.</p>
+
+
+<div id="rn-disclosure" class="rn-disclosure">
+<p><strong>About this note.</strong> This reading note was prepared with AI assistance. It contains explanations, summaries and independent interpretations of the original publication that have not been reviewed by the site author and may contain errors or omissions. It does not represent the views of the paper's authors. Please consult and cite the original publication rather than this note.</p>
+</div>
+<div class="rn-pager" aria-label="Reading note navigation">
+<div class="rn-pager-prev">
+<span class="rn-pager-label">← Previous note</span>
+<a href="../../../reading-notes/2026/2026-12-13-wang-autonomous-crop-sensing/index.html">Toward autonomous crop sensing: high-frequency UAV-based RGB and thermal imaging of maize and soybean</a>
+</div>
+<div class="rn-pager-next rn-pager-empty">
+
+</div>
+</div>
+</section>
+
+ ]]></description>
+  <category>Agroecosystem modelling</category>
+  <category>Crop modelling</category>
+  <category>Scientific machine learning</category>
+  <guid>https://geonextgis.github.io/reading-notes/2026/2026-12-14-zhuang-risk-aware-wheat-optimization/</guid>
+  <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+  <media:content url="https://geonextgis.github.io/reading-notes/2026/2026-12-14-zhuang-risk-aware-wheat-optimization/methodology.svg" medium="image" type="image/svg+xml"/>
+</item>
 <item>
   <title>Toward autonomous crop sensing: high-frequency UAV-based RGB and thermal imaging of maize and soybean</title>
   <link>https://geonextgis.github.io/reading-notes/2026/2026-12-13-wang-autonomous-crop-sensing/</link>
@@ -300,8 +591,9 @@ font-style: inherit;">doi</span> = {10.1007/s11119-026-10487-7}</span>
 <span class="rn-pager-label">← Previous note</span>
 <a href="../../../reading-notes/2026/2026-12-11-obregon-animal-pollinators-world-crops/index.html">The contribution of animal pollinators to world crops</a>
 </div>
-<div class="rn-pager-next rn-pager-empty">
-
+<div class="rn-pager-next">
+<span class="rn-pager-label">Next note →</span>
+<a href="../../../reading-notes/2026/2026-12-14-zhuang-risk-aware-wheat-optimization/index.html">Risk-aware optimization reconciles productivity and sustainability in China’s wheat systems</a>
 </div>
 </div>
 </section>
