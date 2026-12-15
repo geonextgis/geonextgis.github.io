@@ -10,7 +10,310 @@
 <atom:link href="https://geonextgis.github.io/reading-notes.xml" rel="self" type="application/rss+xml"/>
 <description>Notes on research papers in agroecosystem science, Earth observation and artificial intelligence.</description>
 <generator>quarto-1.11.9</generator>
-<lastBuildDate>Mon, 14 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Tue, 15 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>Diversified cropping systems substantially increase staple crop yields with context-dependent benefits: a global meta-analysis</title>
+  <link>https://geonextgis.github.io/reading-notes/2026/2026-12-15-jiang-diversified-cropping-staple-yields/</link>
+  <description><![CDATA[ 
+
+
+
+
+<section id="publication-details" class="level2 unnumbered rn-details-title rn-details">
+<h2 class="unnumbered rn-details-title anchored" data-anchor-id="publication-details">Publication details</h2>
+<dl>
+<dt>Authors</dt>
+<dd>
+Jiang, Pan, Cheng, Yi, Hu, Jinmeng, Liu, Yao, Wang, Yizhe, Li, Junru, Mahemuti, Mukedaisi, Zhang, Yuping, Guo, Junjie, Fallah, Nyumah, Luo, Yuhan, Li, Changjian, et al.
+</dd>
+<dt>Journal</dt>
+<dd>
+<em>Nature Communications</em>
+</dd>
+<dt>Published</dt>
+<dd>
+13 December 2026
+</dd>
+<dt>DOI</dt>
+<dd>
+<a href="https://doi.org/10.1038/s41467-026-80236-x">10.1038/s41467-026-80236-x</a>
+</dd>
+<dt>Article</dt>
+<dd>
+<a href="https://www.nature.com/articles/s41467-026-80236-x">Publisher page</a>
+</dd>
+<dt>Full text</dt>
+<dd>
+Open access
+</dd>
+<dt>Study region</dt>
+<dd>
+Global
+</dd>
+<dt>Resources</dt>
+<dd>
+No public code or data identified
+</dd>
+<dt>Keywords</dt>
+<dd>
+intercropping; crop rotation; maize; wheat; rice; meta-analysis; random forest
+</dd>
+<dt>This note</dt>
+<dd>
+Published 15 December 2026 · 12 min read
+</dd>
+<dt>Status</dt>
+<dd>
+AI-assisted, not reviewed by the site author
+</dd>
+</dl>
+</section>
+<section id="executive-summary" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="executive-summary"><span class="header-section-number">1</span> Executive summary</h2>
+<p><strong>Research problem.</strong> A farm can diversify by growing two crops side by side or by changing which crops occupy a field over time. Both practices can raise the yield of a staple crop, yet they change different processes. Intercropping changes which plants compete or share resources during the same growing season. Rotation changes the conditions a crop inherits from the previous crop. Jiang and colleagues asked how these strategies performed across field experiments and where their benefits might differ.</p>
+<p><strong>Proposed approach.</strong> The team combined 5,822 paired yield comparisons from 747 studies. Each comparison linked the yield of maize, wheat or rice in a diversified treatment to its yield in a monoculture control. The authors pooled the effects, tested associations with site conditions and management, then trained models to estimate how each strategy might perform across harvested areas worldwide.</p>
+<p><strong>Principal findings.</strong> The pooled yield gain was 12% for intercropping and 11% for rotation. Intercropping gains varied more across crops, with estimates of 9% for maize, 22% for wheat and 31% for rice. Mean annual temperature was the leading predictor in the intercropping analysis, and experiment duration led for rotation.</p>
+<p><strong>Key takeaways.</strong></p>
+<ul>
+<li>The two diversification strategies produced similar pooled gains across crops, but their performance differed by crop and growing conditions.</li>
+<li>Field-trial estimates and global model projections answer different questions. The projections assume that a suitable strategy can be chosen locally.</li>
+<li>Yield was measured for the focal staple. Whole-system productivity, farm income and environmental outcomes require additional measurements.</li>
+</ul>
+</section>
+<section id="research-background-and-knowledge-gap" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="research-background-and-knowledge-gap"><span class="header-section-number">2</span> Research background and knowledge gap</h2>
+<p>Continuous monoculture gives growers a consistent set of operations, equipment needs and markets. Repeated planting of the same crop can also favour pests that depend on that crop or create similar nutrient demands year after year. Rotation interrupts that pattern by replacing the focal crop for one or more growing periods. A preceding legume, for example, can change the nitrogen available to a following cereal, while a crop outside the cereal family can interrupt some disease cycles. These are possible mechanisms. The study chiefly analysed yield responses.</p>
+<p>Intercropping brings crops together within one growing season. Two crops can use resources at different times or at different depths, which leaves more resources available to each. They can also compete for light or water. Consequently, a combination that performs well in one setting may perform poorly when crop density, rainfall or the overlap between growing periods changes.</p>
+<p>The authors brought together evidence that had often been reported separately by crop, management or type of diversification. They asked how large the yield effects were, which environmental and management variables helped explain differences, and where the two strategies might complement one another. That final question matters for regional modelling. Similar global means can conceal major local differences, and those differences determine whether a map helps identify places worth testing.</p>
+</section>
+<section id="data-and-experimental-design" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="data-and-experimental-design"><span class="header-section-number">3</span> Data and experimental design</h2>
+<p>The literature search covered Web of Science and China National Knowledge Infrastructure through 28 March 2024. Eligible papers reported a field experiment, included a monoculture control and a diversified treatment, and supplied yield data for maize, wheat or rice. The included studies were published from 1980 to 2024. The design counts in Table&nbsp;1 refer to paired comparisons. Individual studies can contribute multiple pairs.</p>
+<div id="tbl-design" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-design-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Trial comparisons and principal spatial inputs in the study.
+</figcaption>
+<div aria-describedby="tbl-design-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 40%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Evidence or input</th>
+<th style="text-align: right;">Coverage</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Maize field trials</td>
+<td style="text-align: right;">2,720 intercropping and 855 rotation pairs</td>
+<td>Estimate relative yield effects</td>
+</tr>
+<tr class="even">
+<td>Wheat field trials</td>
+<td style="text-align: right;">721 intercropping and 500 rotation pairs</td>
+<td>Estimate relative yield effects</td>
+</tr>
+<tr class="odd">
+<td>Rice field trials</td>
+<td style="text-align: right;">182 intercropping and 844 rotation pairs</td>
+<td>Estimate relative yield effects</td>
+</tr>
+<tr class="even">
+<td>CHELSA, SoilGrids and other gridded layers</td>
+<td style="text-align: right;">Climate, soil, terrain and environmental context</td>
+<td>Describe sites and supply predictors for mapping</td>
+</tr>
+<tr class="odd">
+<td>NPKGRIDS and trial records</td>
+<td style="text-align: right;">Fertilizer rates and experiment duration</td>
+<td>Characterise management in the spatial models</td>
+</tr>
+<tr class="even">
+<td>EarthStat</td>
+<td style="text-align: right;">Harvested areas for the three staples</td>
+<td>Delimit the crop-specific projections</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The researchers extracted mean yield, sample size and standard deviation where available. Their methods specify that 910 comparisons with approximate locations could contribute to pooled yield effects, while models requiring environmental inputs used sites with reported coordinates. This matters when assigning a plot the climate or soil value of a grid cell. For the predictive models, the authors reported tenfold cross-validation and compared error and explained variation. The main Methods section gives no spatial or temporal holdout rule for the folds, so the scores are best read as internal comparisons among algorithms.</p>
+</section>
+<section id="methodology-and-model-architecture" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="methodology-and-model-architecture"><span class="header-section-number">4</span> Methodology and model architecture</h2>
+<p>A yield difference expressed in tonnes per hectare can be hard to compare across highly productive and low-yield sites. The authors instead divided the mean diversified yield by the mean control yield and took its natural logarithm.</p>
+<p><span id="eq-response"><img src="https://latex.codecogs.com/png.latex?%0A%5Cmathrm%7BlnRR%7D_i=%5Cln%5C!%5Cleft(%5Cfrac%7BY_%7Bd,i%7D%7D%7BY_%7Bc,i%7D%7D%5Cright)%0A%5Ctag%7B1%7D"></span></p>
+<p>In Equation&nbsp;1, <img src="https://latex.codecogs.com/png.latex?i"> denotes a paired field comparison, <img src="https://latex.codecogs.com/png.latex?Y_%7Bd,i%7D"> is the focal crop’s mean yield in the diversified treatment, and <img src="https://latex.codecogs.com/png.latex?Y_%7Bc,i%7D"> is its mean yield in the monoculture control. Zero represents equal yields. As an illustration, yields of 6 and 5 tonnes per hectare give a ratio of 1.2 and a log response near 0.182. To express a pooled log response <img src="https://latex.codecogs.com/png.latex?r"> as a percentage, the authors used <img src="https://latex.codecogs.com/png.latex?100%5B%5Cexp(r)-1%5D">.</p>
+<p>They estimated sampling variance using the standard deviations, replicate counts and mean yields of both treatment arms. Missing standard deviations were imputed. A multilevel random-effects model allowed trial effects to differ and accounted for multiple comparisons from the same publication by nesting comparisons within studies. A sensitivity analysis recalculated uncertainty with study-level clustering. The team then used meta-regression, which relates trial effect sizes to trial characteristics, and examined all additive subsets of seven candidate predictors.</p>
+<section id="methodological-workflow" class="level3" data-number="4.1">
+<h3 data-number="4.1" class="anchored" data-anchor-id="methodological-workflow"><span class="header-section-number">4.1</span> Methodological workflow</h3>
+<ol type="1">
+<li><strong>Pool the trials.</strong> Estimate yield changes overall and by focal crop and diversification strategy, accounting for study-level dependence.</li>
+<li><strong>Link trials to their environments.</strong> Pair yield responses with variables describing climate, management and soils, then assess which variables help explain the differences.</li>
+<li><strong>Compare predictive models.</strong> Evaluate random forests, extreme gradient boosting, support vector machines and generalised additive models. For mapping, average the predictions of the ten highest-ranked forests from the search. A random forest averages decision trees that partition the predictor space into groups with similar observed responses.</li>
+<li><strong>Map the two strategies.</strong> Predict responses over harvested areas, with duration initially set to one year. Compare the predicted effects of rotation and intercropping in each grid cell. Map variation among the ten models and flag cells whose joint predictor values lie unusually far from the training data.</li>
+</ol>
+</section>
+<section id="visual-methodology-schematic" class="level3" data-number="4.2">
+<h3 data-number="4.2" class="anchored" data-anchor-id="visual-methodology-schematic"><span class="header-section-number">4.2</span> Visual methodology schematic</h3>
+<p>The split in Figure&nbsp;1 distinguishes evidence pooled directly from field trials from the predictions made for harvested areas.</p>
+<div id="fig-methodology" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Paired monoculture and diversified field trials feed a meta-analysis and a spatial model that compares intercropping and rotation across harvested areas.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-methodology-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="methodology.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Paired field trials support a statistical synthesis and, together with gridded predictors, a spatial comparison of the two diversification strategies."><img src="https://geonextgis.github.io/reading-notes/2026/2026-12-15-jiang-diversified-cropping-staple-yields/methodology.svg" class="img-fluid figure-img" alt="Paired monoculture and diversified field trials feed a meta-analysis and a spatial model that compares intercropping and rotation across harvested areas."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-methodology-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Paired field trials support a statistical synthesis and, together with gridded predictors, a spatial comparison of the two diversification strategies.
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="key-results-and-scientific-findings" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="key-results-and-scientific-findings"><span class="header-section-number">5</span> Key results and scientific findings</h2>
+<p>Across the full set of field comparisons, the pooled diversification gain was 12%, with a 95% confidence interval of 10–14%. The comparison between the two pooled strategy means gave <img src="https://latex.codecogs.com/png.latex?P=0.47">. The interval describes uncertainty in the overall mean. Individual comparisons showed a wider range of responses, including yield decreases. The crop-specific estimates in Table&nbsp;2 make clear why an overall mean has limited value as a field-level expectation.</p>
+<div id="tbl-results" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Rounded focal-crop yield changes relative to monoculture, reported in the article’s Results and Figure 1.
+</figcaption>
+<div aria-describedby="tbl-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Focal crop</th>
+<th style="text-align: right;">Intercropping, pooled trials</th>
+<th style="text-align: right;">Rotation, pooled trials</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Maize</td>
+<td style="text-align: right;">+9%</td>
+<td style="text-align: right;">+10%</td>
+</tr>
+<tr class="even">
+<td>Wheat</td>
+<td style="text-align: right;">+22%</td>
+<td style="text-align: right;">+14%</td>
+</tr>
+<tr class="odd">
+<td>Rice</td>
+<td style="text-align: right;">+31%</td>
+<td style="text-align: right;">+10%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>In the meta-regression, mean annual temperature had a negative coefficient for intercropping (−0.004 on the log-response scale, <img src="https://latex.codecogs.com/png.latex?P=0.006">). Duration had a positive coefficient for rotation (0.005, <img src="https://latex.codecogs.com/png.latex?P%3C0.001">). These estimates describe associations across trials. They give a basis for testing why particular systems respond differently, for example by measuring seasonal water use or tracking soil changes across rotation cycles.</p>
+<p>The mapping exercise identified a separate potential benefit from choosing the stronger strategy by location. Figure 5 reports mean gains of 18.09% for maize, 33.80% for wheat and 37.64% for rice under its positive-change scenario. This scenario uses the strategy with the larger projected benefit where a benefit is predicted. The corresponding net maize estimate was 17.12% when areas with predicted losses were included. The distinction matters most when a crop occupies substantial acreage where neither strategy is expected to help.</p>
+</section>
+<section id="scientific-novelty-and-contributions" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="scientific-novelty-and-contributions"><span class="header-section-number">6</span> Scientific novelty and contributions</h2>
+<p>The study applies a common yield metric and baseline to intercropping and rotation across three staples. That makes it possible to connect two questions usually handled separately. How do the practices perform in the existing evidence base? Where might their predicted suitability diverge? The contribution lies in linking the meta-analysis to the spatial decision, using the same evidence base to evaluate both practices.</p>
+<p>The authors also mapped two different signals of uncertainty. Agreement among forests indicates how sensitive a grid-cell prediction is to the fitted models used in the ensemble. Environmental distance indicates whether the cell resembles the conditions represented in the trials. Scientists can use both signals to decide where the resulting map warrants a closer look.</p>
+</section>
+<section id="critical-evaluation" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="critical-evaluation"><span class="header-section-number">7</span> Critical evaluation</h2>
+<section id="strengths" class="level3" data-number="7.1">
+<h3 data-number="7.1" class="anchored" data-anchor-id="strengths"><span class="header-section-number">7.1</span> Strengths</h3>
+<p>Pairing treatments with controls makes the outcome interpretable across crops and regions. The multilevel model respects the structure of the literature, where one study can provide many comparisons. The study-clustered sensitivity analysis checks whether the main findings depend on how the original model handles that dependence. Restricting environmental analyses to accurately located observations also reduces the chance of linking a field to the wrong soil or climate values.</p>
+</section>
+<section id="limitations" class="level3" data-number="7.2">
+<h3 data-number="7.2" class="anchored" data-anchor-id="limitations"><span class="header-section-number">7.2</span> Limitations</h3>
+<p>Trial coverage is uneven. The rice intercropping result draws on 182 comparisons, while maize intercropping has 2,720. Cross-validation can give optimistic scores if training and validation observations share a study or come from nearby locations. Agreement across forests cannot reveal errors shared by all of them. Long-term climatologies and coarse soil products can also miss growing-season weather and within-field variability.</p>
+<p>The global scenario assumes growers can choose the strategy with the larger predicted gain. Since both predictions contain error, selecting the larger estimate can amplify optimistic errors. The choice may also prove impractical once equipment, seed availability, crop compatibility and markets are considered. Finally, the yield response concerns the staple alone. A full-system comparison would count the companion crop or the other crops in the rotation and include input costs.</p>
+</section>
+<section id="unresolved-research-questions" class="level3" data-number="7.3">
+<h3 data-number="7.3" class="anchored" data-anchor-id="unresolved-research-questions"><span class="header-section-number">7.3</span> Unresolved research questions</h3>
+<p>How stable is the preferred strategy through wet and dry growing seasons? Would the site rankings change if the objective were multi-year profit or downside yield risk? Does the temperature association persist when experiments separate seasonal water stress from differences in species, crop density and planting dates?</p>
+</section>
+<section id="potential-improvements" class="level3" data-number="7.4">
+<h3 data-number="7.4" class="anchored" data-anchor-id="potential-improvements"><span class="header-section-number">7.4</span> Potential improvements</h3>
+<p>A follow-up could hold entire studies and regions out of model fitting, then evaluate the accuracy of the predicted difference between strategies. Local trials could compare both practices with monoculture using matched fertilizer and water treatments. Measurements of all crop harvests, labour and gross margins over complete rotations would help determine whether the spatial ranking translates into feasible choices.</p>
+</section>
+</section>
+<section id="research-implications-and-future-directions" class="level2" data-number="8">
+<h2 data-number="8" class="anchored" data-anchor-id="research-implications-and-future-directions"><span class="header-section-number">8</span> Research implications and future directions</h2>
+<p>Regional trial networks could use the responsiveness maps to choose locations where the two strategies make sharply different predictions. Sites where forecasts are uncertain or environmental conditions are uncommon in the training data deserve attention because new measurements there can test transferability. Trials should also include areas where the model predicts little gain to learn whether the model identifies real limits.</p>
+<p>For agroecosystem modelling, one opportunity is to test how soil nitrogen, crop water use and species interactions jointly explain the response patterns. A process-based model anchored by multi-year field observations could test candidate mechanisms across weather sequences. This would add a way to ask whether a benefit persists when weather changes, alongside the study’s spatial analysis of average conditions.</p>
+</section>
+<section id="reproducibility-and-research-resources" class="level2" data-number="9">
+<h2 data-number="9" class="anchored" data-anchor-id="reproducibility-and-research-resources"><span class="header-section-number">9</span> Reproducibility and research resources</h2>
+<p>The <a href="https://www.nature.com/articles/s41467-026-80236-x_reference.pdf">publisher’s full-text PDF</a> gives the search and screening criteria, effect-size equations, predictor sources, modelling packages and uncertainty diagnostics. The authors identify figshare record 30343870 for both code and data and list supplementary information and a reporting summary on the publisher landing page. The archive contents and standalone supplements could not be inspected for this note. A reproduction would start by matching the published design counts and pooled yield effects, then use the exact fold assignments and prediction grids to check the maps.</p>
+</section>
+<section id="overall-assessment" class="level2" data-number="10">
+<h2 data-number="10" class="anchored" data-anchor-id="overall-assessment"><span class="header-section-number">10</span> Overall assessment</h2>
+<p>The strongest conclusion comes from the controlled field comparisons. Both forms of diversification raised staple crop yields on average in the assembled trials, with substantial variation across crops and environments. The projections extend that finding into a useful research question about where each practice deserves a local test. Their magnitude depends on model transferability and on an idealised ability to choose a strategy by location. Decisions at farm scale require evidence on the other crops in the system, costs and the stability of yields across seasons.</p>
+</section>
+<section id="citation" class="level2" data-number="11">
+<h2 data-number="11" class="anchored" data-anchor-id="citation"><span class="header-section-number">11</span> Citation</h2>
+<p><strong>APA.</strong> Jiang, P., Cheng, Y., Hu, J., Liu, Y., Wang, Y., Li, J., Mahemuti, M., Zhang, Y., Guo, J., Fallah, N., Luo, Y., Li, C., Xie, G., Liao, C., Zhang, J., Rong, X., Nie, J., Uwiragiye, Y., Peng, J., &amp; Luo, G. (2026). Diversified cropping systems substantially increase staple crop yields with context-dependent benefits: a global meta-analysis. <em>Nature Communications</em>. Advance online publication. https://doi.org/10.1038/s41467-026-80236-x</p>
+<p><strong>DOI.</strong> <a href="https://doi.org/10.1038/s41467-026-80236-x">10.1038/s41467-026-80236-x</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb1-1"><span class="va" style="color: #111111;
+background-color: null;
+font-style: inherit;">@article</span>{<span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">jiang2026diversified</span>,</span>
+<span id="cb1-2">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">author</span> = {Jiang, Pan and Cheng, Yi and Hu, Jinmeng and Liu, Yao and Wang, Yizhe and Li, Junru and Mahemuti, Mukedaisi and Zhang, Yuping and Guo, Junjie and Fallah, Nyumah and Luo, Yuhan and Li, Changjian and Xie, Guixian and Liao, Chaolin and Zhang, Jianglin and Rong, Xiangmin and Nie, Jun and Uwiragiye, Yves and Peng, Jianwei and Luo, Gongwen},</span>
+<span id="cb1-3">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">title</span> = {Diversified cropping systems substantially increase staple crop yields with context-dependent benefits: a global meta-analysis},</span>
+<span id="cb1-4">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">journal</span> = {Nature Communications},</span>
+<span id="cb1-5">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">year</span> = {2026},</span>
+<span id="cb1-6">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">doi</span> = {10.1038/s41467-026-80236-x},</span>
+<span id="cb1-7">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">url</span> = {https://doi.org/10.1038/s41467-026-80236-x},</span>
+<span id="cb1-8">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">note</span> = {Advance online publication}</span>
+<span id="cb1-9">}</span></code></pre></div></div>
+</section>
+<section id="verification-and-limitations" class="level2" data-number="12">
+<h2 data-number="12" class="anchored" data-anchor-id="verification-and-limitations"><span class="header-section-number">12</span> Verification and limitations</h2>
+<p>The publisher’s open-access, peer-reviewed Article in Press was posted on 13 December 2026. This note used its full-text Methods, Results and main figures, with bibliographic details cross-checked against the publisher listing and an independent scholarly discovery record. Figure 5 and the Results resolve a rounding discrepancy for wheat in the PDF abstract. The note uses Figure 5 values for the local-choice scenario. The standalone supplementary tables, deposited code and source data could not be inspected, and the analyses were not rerun.</p>
+
+
+<div id="rn-disclosure" class="rn-disclosure">
+<p><strong>About this note.</strong> This reading note was prepared with AI assistance. It contains explanations, summaries and independent interpretations of the original publication that have not been reviewed by the site author and may contain errors or omissions. It does not represent the views of the paper's authors. Please consult and cite the original publication rather than this note.</p>
+</div>
+<div class="rn-pager" aria-label="Reading note navigation">
+<div class="rn-pager-prev">
+<span class="rn-pager-label">← Previous note</span>
+<a href="../../../reading-notes/2026/2026-12-14-zhuang-risk-aware-wheat-optimization/index.html">Risk-aware optimization reconciles productivity and sustainability in China’s wheat systems</a>
+</div>
+<div class="rn-pager-next rn-pager-empty">
+
+</div>
+</div>
+</section>
+
+ ]]></description>
+  <category>Agroecosystem modelling</category>
+  <category>Landscape ecology</category>
+  <category>Scientific machine learning</category>
+  <guid>https://geonextgis.github.io/reading-notes/2026/2026-12-15-jiang-diversified-cropping-staple-yields/</guid>
+  <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+  <media:content url="https://geonextgis.github.io/reading-notes/2026/2026-12-15-jiang-diversified-cropping-staple-yields/methodology.svg" medium="image" type="image/svg+xml"/>
+</item>
 <item>
   <title>Risk-aware optimization reconciles productivity and sustainability in China’s wheat systems</title>
   <link>https://geonextgis.github.io/reading-notes/2026/2026-12-14-zhuang-risk-aware-wheat-optimization/</link>
@@ -288,8 +591,9 @@ font-style: inherit;">note</span> = {Advance online publication}</span>
 <span class="rn-pager-label">← Previous note</span>
 <a href="../../../reading-notes/2026/2026-12-13-wang-autonomous-crop-sensing/index.html">Toward autonomous crop sensing: high-frequency UAV-based RGB and thermal imaging of maize and soybean</a>
 </div>
-<div class="rn-pager-next rn-pager-empty">
-
+<div class="rn-pager-next">
+<span class="rn-pager-label">Next note →</span>
+<a href="../../../reading-notes/2026/2026-12-15-jiang-diversified-cropping-staple-yields/index.html">Diversified cropping systems substantially increase staple crop yields with context-dependent benefits: a global meta-analysis</a>
 </div>
 </div>
 </section>

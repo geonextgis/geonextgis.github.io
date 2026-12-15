@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title description" font-family="system-ui, sans-serif">
+  <title id="title">From paired cropping trials to global suitability maps</title>
+  <desc id="description">Field comparisons feed a pooled yield analysis and, with mapped predictors at georeferenced sites, models of intercropping and rotation. The models compare the two strategies on harvested land.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="11" markerHeight="11" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5 0 10Z" fill="#6E7350"/></marker>
+    <g id="crop" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 0v-38M0-15c-12 0-19-8-20-19 10 1 17 6 20 13M0-26c10-1 16-8 17-17-10 2-15 6-17 13"/>
+    </g>
+    <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#FBF7EE" stroke-width="1.5"/></pattern>
+    <clipPath id="gridClip"><rect x="1232" y="338" width="222" height="150" rx="14"/></clipPath>
+  </defs>
+  <rect width="1600" height="1000" fill="#FBF7EE"/>
+  <path d="M80 76h64" stroke="#BC5C32" stroke-width="7" stroke-linecap="round"/>
+  <text x="80" y="142" fill="#2B2620" font-weight="720" font-size="54">From field trials to diversification maps</text>
+  <text x="82" y="192" fill="#36513C" font-size="28">Comparing intercropping and rotation for maize, wheat and rice</text>
+  <g stroke="#6E7350" stroke-width="3" marker-end="url(#arrow)" fill="none">
+    <path d="M455 450H486Q505 450 505 431V394Q505 374 532 374"/>
+    <path d="M455 556H485Q505 556 505 576V624Q505 644 532 644"/>
+    <path d="M1064 656h44"/>
+  </g>
+  <g fill="#FFFDF8" stroke="#DAC6A0" stroke-width="2">
+    <rect x="80" y="258" width="375" height="614" rx="26"/>
+    <rect x="535" y="258" width="529" height="235" rx="26"/>
+    <rect x="535" y="521" width="529" height="351" rx="26"/>
+    <rect x="1112" y="258" width="408" height="614" rx="26"/>
+  </g>
+  <g fill="#36513C" font-size="21" font-weight="700" letter-spacing="2">
+    <text x="109" y="307">FIELD EVIDENCE</text>
+    <text x="563" y="307">META-ANALYSIS</text>
+    <text x="563" y="570">SPATIAL MODELLING</text>
+    <text x="1141" y="307">LOCAL COMPARISON</text>
+  </g>
+  <g fill="#F0E7D5">
+    <rect x="107" y="335" width="321" height="105" rx="14"/>
+    <rect x="107" y="456" width="321" height="105" rx="14"/>
+    <rect x="107" y="577" width="321" height="105" rx="14"/>
+  </g>
+  <g fill="none" stroke="#97A083" stroke-width="2" stroke-linecap="round">
+    <path d="M124 407h104m-104 8h104m-104 114h104m-104 8h104m-104 113h104m-104 8h104"/>
+  </g>
+  <g color="#36513C">
+    <use href="#crop" x="143" y="405"/><use href="#crop" x="175" y="405"/><use href="#crop" x="207" y="405"/>
+    <use href="#crop" x="143" y="526"/><use href="#crop" x="207" y="526"/>
+    <use href="#crop" x="143" y="647"/>
+  </g>
+  <g color="#BC5C32">
+    <use href="#crop" x="175" y="526"/><use href="#crop" x="207" y="647"/>
+  </g>
+  <path d="M160 620h29" fill="none" stroke="#6E7350" stroke-width="3" marker-end="url(#arrow)"/>
+  <g fill="#2B2620" font-size="21" font-weight="680">
+    <text x="244" y="393">Monoculture</text>
+    <text x="244" y="514">Intercropping</text>
+    <text x="244" y="635">Rotation</text>
+  </g>
+  <text x="109" y="751" fill="#36513C" font-size="31" font-weight="720">5,822 yield pairs</text>
+  <text x="109" y="787" fill="#2B2620" font-size="23">Yield comparisons in 747 studies</text>
+  <g stroke="#6E7350" stroke-width="2.5" stroke-linecap="round">
+    <path d="M602 345v93m-18 0h110" stroke="#97A083"/>
+    <path d="M589 360h48m-21 26h45m-26 26h62"/>
+  </g>
+  <g fill="#36513C"><circle cx="618" cy="360" r="6"/><circle cx="641" cy="386" r="6"/><circle cx="676" cy="412" r="6"/></g>
+  <g fill="#2B2620">
+    <text x="732" y="370" font-size="29" font-weight="700">Pool relative yield</text>
+    <text x="732" y="406" font-size="22">Group comparisons by study</text>
+    <text x="732" y="440" font-size="22">Estimate drivers and mean effects</text>
+  </g>
+  <rect x="563" y="602" width="215" height="173" rx="16" fill="#E9EDDF"/>
+  <rect x="819" y="602" width="217" height="173" rx="16" fill="#F0E7D5"/>
+  <path d="M783 683h27" fill="none" stroke="#6E7350" stroke-width="3" marker-end="url(#arrow)"/>
+  <g fill="none" stroke="#36513C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M622 658l47-18 47 18-47 18zM622 673l47 18 47-18m-94 15 47 18 47-18"/>
+    <path d="M928 643v19m-52 17 21-17h62l21 17m-52-17v17"/>
+  </g>
+  <g fill="#36513C"><circle cx="928" cy="641" r="7"/><circle cx="876" cy="683" r="7"/><circle cx="928" cy="683" r="7"/><circle cx="980" cy="683" r="7"/></g>
+  <g fill="#2B2620" text-anchor="middle" font-weight="680" font-size="22">
+    <text x="670" y="738">Site predictors</text>
+    <text x="927" y="738">Random forests</text>
+  </g>
+  <text x="563" y="825" fill="#36513C" font-size="22">Climate, soils and management at trial locations</text>
+  <rect x="1232" y="338" width="222" height="150" rx="14" fill="#E9EDDF"/>
+  <g clip-path="url(#gridClip)">
+    <path d="M1232 378l48-21 27 19 29-19 29 28-8 37-54 12-36 37-35-16Z" fill="#97A083"/>
+    <path d="M1351 352l38 19 65-19v113l-49 14-7-39-43-7 11-43Z" fill="#C68B71"/>
+    <path d="M1232 338h222v150h-222z" fill="url(#grid)"/>
+  </g>
+  <g fill="#2B2620">
+    <text x="1141" y="537" font-size="27" font-weight="700">Compare strategies</text>
+    <text x="1141" y="572" font-size="22">Predict relative yield in each cell</text>
+    <text x="1141" y="605" font-size="22">Select the higher predicted gain</text>
+  </g>
+  <path d="M1141 641h350" stroke="#DAC6A0" stroke-width="2"/>
+  <g fill="none" stroke="#36513C" stroke-width="3">
+    <circle cx="1162" cy="689" r="16"/><path d="M1175 701l11 12m-30-24h12m-6-6v12"/>
+  </g>
+  <g fill="#2B2620">
+    <text x="1200" y="692" font-size="23" font-weight="680">Flag low confidence</text>
+    <text x="1141" y="743" font-size="21">Forest disagreement</text>
+    <text x="1141" y="779" font-size="21">Unfamiliar growing conditions</text>
+  </g>
+  <path d="M80 915h1440" stroke="#DAC6A0" stroke-width="2"/>
+  <text x="80" y="954" fill="#36513C" font-size="23">The trial averages describe observed comparisons. The maps estimate possible outcomes.</text>
+</svg>

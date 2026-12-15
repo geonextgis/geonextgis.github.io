@@ -1,7 +1,21 @@
 {
-  "generated": "2026-12-14T09:16:28+00:00",
-  "count": 3,
+  "generated": "2026-12-15T06:07:56+00:00",
+  "count": 4,
   "notes": [
+    {
+      "title": "Diversified cropping systems substantially increase staple crop yields with context-dependent benefits: a global meta-analysis",
+      "doi": "10.1038/s41467-026-80236-x",
+      "date": "2026-12-15",
+      "publication-date": "2026-12-13",
+      "journal": "Nature Communications",
+      "categories": [
+        "Agroecosystem modelling",
+        "Landscape ecology",
+        "Scientific machine learning"
+      ],
+      "url": "https://geonextgis.github.io/reading-notes/2026/2026-12-15-jiang-diversified-cropping-staple-yields/",
+      "path": "reading-notes/2026/2026-12-15-jiang-diversified-cropping-staple-yields/index.qmd"
+    },
     {
       "title": "Risk-aware optimization reconciles productivity and sustainability in China’s wheat systems",
       "doi": "10.1038/s41467-026-80496-7",
