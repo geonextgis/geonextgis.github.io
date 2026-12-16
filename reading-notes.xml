@@ -10,7 +10,305 @@
 <atom:link href="https://geonextgis.github.io/reading-notes.xml" rel="self" type="application/rss+xml"/>
 <description>Notes on research papers in agroecosystem science, Earth observation and artificial intelligence.</description>
 <generator>quarto-1.11.9</generator>
-<lastBuildDate>Tue, 15 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>MuScaRi: Multi-scale species richness estimation with deep learning</title>
+  <link>https://geonextgis.github.io/reading-notes/2026/2026-12-16-boussange-muscari-species-richness/</link>
+  <description><![CDATA[ 
+
+
+
+
+<section id="publication-details" class="level2 unnumbered rn-details-title rn-details">
+<h2 class="unnumbered rn-details-title anchored" data-anchor-id="publication-details">Publication details</h2>
+<dl>
+<dt>Authors</dt>
+<dd>
+Boussange, Victor, Wuyts, Bert, Brun, Philipp, Malle, Johanna T., Midolo, Gabriele, Portier, Jeanne, Sanchez, Théophile, Zimmermann, Niklaus E., Axmanová, Irena, Bruelheide, Helge, Chytrý, Milan, Kambach, Stephan, et al.
+</dd>
+<dt>Journal</dt>
+<dd>
+<em>Nature Communications</em>
+</dd>
+<dt>Published</dt>
+<dd>
+13 December 2026
+</dd>
+<dt>DOI</dt>
+<dd>
+<a href="https://doi.org/10.1038/s41467-026-79853-3">10.1038/s41467-026-79853-3</a>
+</dd>
+<dt>Article</dt>
+<dd>
+<a href="https://www.nature.com/articles/s41467-026-79853-3">Publisher page</a>
+</dd>
+<dt>Full text</dt>
+<dd>
+Open access
+</dd>
+<dt>Study region</dt>
+<dd>
+Europe
+</dd>
+<dt>Resources</dt>
+<dd>
+<a href="https://github.com/vboussange/MuScaRi">Code</a> · <a href="https://huggingface.co/datasets/vboussange/muscari-data">Data</a>
+</dd>
+<dt>Keywords</dt>
+<dd>
+vascular plants; species richness; rarefaction; European Vegetation Archive; GIFT; spatial cross-validation
+</dd>
+<dt>This note</dt>
+<dd>
+Published 16 December 2026 · 12 min read
+</dd>
+<dt>Status</dt>
+<dd>
+AI-assisted, not reviewed by the site author
+</dd>
+</dl>
+</section>
+<section id="executive-summary" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="executive-summary"><span class="header-section-number">1</span> Executive summary</h2>
+<p><strong>Research problem.</strong> A vegetation survey records the plant species found in a small plot. Land managers and ecologists usually need a count for a larger area, such as a protected landscape or a region. Adding up plot-level counts would count widespread species repeatedly. Pooling the lists avoids that problem, but misses species that none of the plots happened to capture. The challenge is to estimate how many distinct species occur across the entire area when survey effort varies from place to place.</p>
+<p><strong>Proposed approach.</strong> Boussange and colleagues developed MuScaRi, a model that learns how the number of detected species rises with survey effort. A neural network uses information about climate, elevation and, in some versions, the size of the target area to estimate the shape of that rising curve. Its upper limit represents the estimated total richness of the target area.</p>
+<p><strong>Principal findings.</strong> The authors trained on 352,908 European vegetation plots and evaluated total richness against an independent source of regional plant inventories. The environment-only variant achieved a normalized root mean squared error (NRMSE) of 29.47% across the fold models, versus 64.98% for the Chao2 estimator. That is a 55% relative error reduction on this benchmark.</p>
+<p><strong>Key takeaways.</strong></p>
+<ul>
+<li>Surveyed area and target area play different roles in a richness estimate.</li>
+<li>A model that fits observed sampling efforts well may still extrapolate poorly.</li>
+<li>The independent benchmark mostly represents large regions, so its accuracy gives limited guidance for small polygons.</li>
+</ul>
+</section>
+<section id="research-background-and-knowledge-gap" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="research-background-and-knowledge-gap"><span class="header-section-number">2</span> Research background and knowledge gap</h2>
+<p>Species richness counts distinct species within a specified boundary. The boundary matters because a larger area can contain more habitats and more opportunities for species to occur. Sampling effort matters separately because even a botanically rich region may appear species-poor if relatively little of it has been surveyed. Comparing raw species counts across unequally surveyed regions confounds these two effects.</p>
+<p>Consider two hypothetical landscapes sampled with equal total plot area. One includes wet meadows, dry grasslands and woodland edges, while the other is mostly grassland. Adding another plot might contribute more new species in the first landscape because the survey is more likely to encounter a different habitat. The example illustrates why the link between added effort and added species can vary among landscapes even when their surveyed areas are equal.</p>
+<p>Classical richness estimators use information about rarely recorded species to infer how many have been missed within a given area. A regional mapping problem also asks whether observations from a well-surveyed area can inform predictions in a sparsely surveyed one. The authors address this by learning how the shape of the richness–effort curve changes with environmental context. This also lets them distinguish the curve for a single target area from the species–area relationship obtained by comparing estimated total richness across progressively larger targets.</p>
+</section>
+<section id="data-and-experimental-design" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="data-and-experimental-design"><span class="header-section-number">3</span> Data and experimental design</h2>
+<p>The European Vegetation Archive (EVA) supplied plot records. The authors retained land plots within the study extent with known area, coordinate uncertainty below 1 km and observations dating from 1972 onward. They kept vascular plants, harmonised names against the Global Inventory of Floras and Traits (GIFT) taxonomy, and restricted the reference inventories to species represented in the curated EVA data. The aligned species pool contained 8,526 distinct species.</p>
+<div id="tbl-data" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Data sources and their roles in the European analysis.
+</figcaption>
+<div aria-describedby="tbl-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Input</th>
+<th style="text-align: left;">Spatial or temporal support</th>
+<th style="text-align: left;">Use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">European Vegetation Archive</td>
+<td style="text-align: left;">352,908 retained plots, recorded from 1972 onward</td>
+<td style="text-align: left;">Training labels and held-out tests at observed sampling effort</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Global Inventory of Floras and Traits</td>
+<td style="text-align: left;">184 filtered regional inventories, mostly political units</td>
+<td style="text-align: left;">Independent reference for total richness after taxonomic alignment</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">CHELSA climate layers and European Digital Elevation Model</td>
+<td style="text-align: left;">Common 1 km grid and 1981–2010 climate normals</td>
+<td style="text-align: left;">Means and standard deviations of temperature, rainfall, wind speed, potential evapotranspiration and elevation</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Plots were assigned to spatial groups before training examples were generated. Each of five folds used three groups for training, one for validation and one for testing. The design used 1 km blocks and was repeated with 100 km blocks to assess geographic transfer. Random target units could overlap across partitions, so the separation concerns plot membership within a fold. The design did not impose a time-based holdout. For GIFT regions, the authors derived environmental features from the axis-aligned bounding box, while the area predictor used the polygon area. The footprint difference can matter along coastlines or for irregular boundaries.</p>
+</section>
+<section id="methodology-and-model-architecture" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="methodology-and-model-architecture"><span class="header-section-number">4</span> Methodology and model architecture</h2>
+<p>MuScaRi learns from partial species lists. Each training example comprises a target area, a subset of vegetation plots inside it and a count of the distinct species in those plots. Sampling effort <img src="https://latex.codecogs.com/png.latex?a"> is the sum of plot areas, expressed in square metres. This quantity represents the amount of survey effort accumulated within the target. An area can be surveyed repeatedly, so the theoretical limit of effort does not require the target boundary to grow.</p>
+<p>A feedforward neural network takes a vector <img src="https://latex.codecogs.com/png.latex?%5Cmathbf%7BX%7D"> of target-unit features and predicts the four parameters of a Weibull rarefaction curve. Here, rarefaction describes the expected number of detected species at a specified survey effort. The decoder takes <img src="https://latex.codecogs.com/png.latex?a"> and those four parameters and computes the expected richness.</p>
+<p><span id="eq-rarefaction"><img src="https://latex.codecogs.com/png.latex?%0Ag_%7B%5CTheta%7D(a)=c+(S_T-c)%5Cleft%5B1-%5Cexp%5Cleft(-%5Cleft(%5Cfrac%7B%5Cln%20a%7D%7B%5Ceta%7D%5Cright)%5Eb%5Cright)%5Cright%5D,%0A%5Cqquad%20%5CTheta=(S_T,c,b,%5Ceta),%5Cquad%20a%5Cgeq1.%0A%5Ctag%7B1%7D"></span></p>
+<p>In Equation&nbsp;1, <img src="https://latex.codecogs.com/png.latex?c"> is predicted richness at the unit effort of one square metre. The shape parameter <img src="https://latex.codecogs.com/png.latex?b"> influences the curve’s steepness, while <img src="https://latex.codecogs.com/png.latex?%5Ceta"> sets the scale on the log-effort axis. The network enforces <img src="https://latex.codecogs.com/png.latex?S_T%3Ec%3E0"> and positive <img src="https://latex.codecogs.com/png.latex?b"> and <img src="https://latex.codecogs.com/png.latex?%5Ceta">. At high effort, the term in square brackets approaches one, so the predicted richness approaches <img src="https://latex.codecogs.com/png.latex?S_T">. This gives the model a finite estimate even when no training example contains every species in its target area.</p>
+<p>The authors fit the network and decoder together by minimising squared prediction errors against counts from sampled plots. They compared three input configurations: area only, environment only, and both. The direct feedforward baseline received log effort as an input and returned a richness prediction without fitting a saturating curve. Chao2 instead used the occurrence frequencies of species found in only one or two local plots to estimate the number missed.</p>
+<section id="methodological-workflow" class="level3" data-number="4.1">
+<h3 data-number="4.1" class="anchored" data-anchor-id="methodological-workflow"><span class="header-section-number">4.1</span> Methodological workflow</h3>
+<ol type="1">
+<li>Draw target units spanning 4 to 1,000,000 km² and summarise the environment in each.</li>
+<li>Select a subset of vegetation plots per unit, sum their areas and count distinct species across their lists.</li>
+<li>Learn to predict curve parameters from the unit features and compare decoded richness with observed counts.</li>
+<li>Predict at observed effort for held-out plots and compare the estimated limit with independent regional inventories.</li>
+</ol>
+</section>
+<section id="visual-methodology-schematic" class="level3" data-number="4.2">
+<h3 data-number="4.2" class="anchored" data-anchor-id="visual-methodology-schematic"><span class="header-section-number">4.2</span> Visual methodology schematic</h3>
+<div id="fig-methodology" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Vegetation plots and kilometre-scale climate and elevation summaries feed a model that estimates plant richness at specified sampling effort and at saturation.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-methodology-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="methodology.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Original schematic showing how survey observations and environmental features inform finite-effort and total richness estimates."><img src="https://geonextgis.github.io/reading-notes/2026/2026-12-16-boussange-muscari-species-richness/methodology.svg" class="img-fluid figure-img" alt="Vegetation plots and kilometre-scale climate and elevation summaries feed a model that estimates plant richness at specified sampling effort and at saturation."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-methodology-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Original schematic showing how survey observations and environmental features inform finite-effort and total richness estimates.
+</figcaption>
+</figure>
+</div>
+<p>Figure&nbsp;1 shows the two evaluation routes and where sampling effort enters the model.</p>
+</section>
+</section>
+<section id="key-results-and-scientific-findings" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="key-results-and-scientific-findings"><span class="header-section-number">5</span> Key results and scientific findings</h2>
+<p>NRMSE divides root mean squared prediction error by the mean observed richness. It expresses error relative to the typical count in an evaluation set. It is not the fraction of species the model correctly identified. Lower values in Table&nbsp;2 indicate better performance within the same evaluation.</p>
+<div id="tbl-results" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Selected NRMSE values reported in the article. Empty cells indicate comparisons omitted from this table. Chao2 applies to the total-richness task only.
+</figcaption>
+<div aria-describedby="tbl-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Model or feature set</th>
+<th style="text-align: right;">EVA finite effort, 1 km blocks</th>
+<th style="text-align: right;">GIFT total richness</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">MuScaRi, environment and area</td>
+<td style="text-align: right;">17.68%</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">MuScaRi, environment only</td>
+<td style="text-align: right;">18.17%</td>
+<td style="text-align: right;">29.47%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">MuScaRi, area only</td>
+<td style="text-align: right;">59.91%</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Direct feedforward network</td>
+<td style="text-align: right;">17.59%</td>
+<td style="text-align: right;">163.72%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Chao2</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">64.98%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The two neural models had similar finite-effort errors under the 1 km split. Their performance diverged on regional inventories. The direct baseline used each region’s area as its effort input on that test, while MuScaRi gave the limiting value of its curve. The result supports the structured decoder for this extrapolation task, conditional on the authors’ baseline setup.</p>
+<p>Under the broader 100 km blocks, finite-effort error rose to 34.76% for the environment-only model and 32.94% for the combined model. The drop in accuracy suggests that nearby training observations help with prediction, even when the exact test plots are held out. Environmental inputs were more useful than area alone, but the paired tests did not give clear evidence that adding area improved the environment-only variant. Environmental variability can itself carry information about area because larger targets often encompass a broader range of conditions.</p>
+</section>
+<section id="scientific-novelty-and-contributions" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="scientific-novelty-and-contributions"><span class="header-section-number">6</span> Scientific novelty and contributions</h2>
+<p>The main contribution is a way to learn site-specific richness curves from plot surveys across many regions. The curve has an ecological interpretation. Its height is the predicted total species pool, while its shape describes how rapidly surveys approach that total. The neural network allows the parameters to vary across environments while the decoder imposes a finite upper limit.</p>
+<p>This design also separates two questions that can look similar in a map. One is how many additional species a survey might find with more effort inside a fixed boundary. The other is how total richness changes as the boundary grows. The authors can address the second question with estimates for nested target areas. That provides a route from plot observations to maps of richness and spatial species accumulation at several grains.</p>
+</section>
+<section id="critical-evaluation" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="critical-evaluation"><span class="header-section-number">7</span> Critical evaluation</h2>
+<section id="strengths" class="level3" data-number="7.1">
+<h3 data-number="7.1" class="anchored" data-anchor-id="strengths"><span class="header-section-number">7.1</span> Strengths</h3>
+<p>The paper assesses two different prediction tasks with different evidence. Held-out EVA plots test whether the fitted curve predicts counts at observed effort. GIFT inventories test whether its upper limit aligns with independent regional species totals. Reporting both reveals a failure that finite-effort validation alone would miss. The larger-block experiment also quantifies how the choice of spatial split changes the apparent accuracy.</p>
+</section>
+<section id="limitations" class="level3" data-number="7.2">
+<h3 data-number="7.2" class="anchored" data-anchor-id="limitations"><span class="header-section-number">7.2</span> Limitations</h3>
+<p>The GIFT inventories were weighted toward large spatial units, with a median area of 11,695 km² in the filtered inventory set. This leaves weak independent evidence about total richness in small landscapes. Covariates at 1 km also smooth soil, microclimate and habitat differences that may matter at those scales. Within each fold, separate plots can still lie inside overlapping target areas. A fine block split therefore supplies a different and less stringent test than holding out an entire region.</p>
+</section>
+<section id="unresolved-research-questions" class="level3" data-number="7.3">
+<h3 data-number="7.3" class="anchored" data-anchor-id="unresolved-research-questions"><span class="header-section-number">7.3</span> Unresolved research questions</h3>
+<p>How sensitive is the estimated curve to where botanists placed plots? Summed area measures the quantity of observation, but equal effort may cover very different shares of the available habitats. The direction of any bias will depend on which habitats are preferentially or rarely surveyed. It is also unclear how well the method works in environmental conditions poorly represented in the training data.</p>
+</section>
+<section id="potential-improvements" class="level3" data-number="7.4">
+<h3 data-number="7.4" class="anchored" data-anchor-id="potential-improvements"><span class="header-section-number">7.4</span> Potential improvements</h3>
+<p>A follow-up could validate total richness against intensive inventories placed across farmed landscapes, mixed land uses and protected areas at matched spatial grains. Fine-resolution habitat layers could support tests of whether field margins, wetlands or small woodland patches improve transfer. Uncertainty could be tested directly by measuring how often prediction intervals cover independent inventory totals within each grain and region.</p>
+</section>
+</section>
+<section id="research-implications-and-future-directions" class="level2" data-number="8">
+<h2 data-number="8" class="anchored" data-anchor-id="research-implications-and-future-directions"><span class="header-section-number">8</span> Research implications and future directions</h2>
+<p>For landscape ecology, the framework offers a way to compare predicted richness under a common target area and survey effort. One prospective application would be to use disagreement among fold models alongside survey coverage to identify landscapes where additional fieldwork could be especially informative. That prioritisation would need field validation, since low disagreement can coexist with a shared sampling bias.</p>
+<p>For agricultural landscapes, a useful next step would link the approach to observations stratified by habitat or management. The current model predicts aggregate vascular plant richness. A change in that aggregate could arise through species gains, losses or turnover, and separate community data would be needed to distinguish these possibilities.</p>
+</section>
+<section id="reproducibility-and-research-resources" class="level2" data-number="9">
+<h2 data-number="9" class="anchored" data-anchor-id="reproducibility-and-research-resources"><span class="header-section-number">9</span> Reproducibility and research resources</h2>
+<p>The authors provide <a href="https://github.com/vboussange/MuScaRi">analysis code</a>, <a href="https://huggingface.co/datasets/vboussange/muscari-data">curated anonymised datasets and environmental inputs</a>, and <a href="https://huggingface.co/vboussange/muscari">pretrained ensemble weights</a>. The full article’s data statement describes the original EVA records as restricted and available by request. The public release permits inspection of the processed inputs and evaluation workflow. Repeating the original taxonomic curation from named plot records would require access to the underlying data.</p>
+</section>
+<section id="overall-assessment" class="level2" data-number="10">
+<h2 data-number="10" class="anchored" data-anchor-id="overall-assessment"><span class="header-section-number">10</span> Overall assessment</h2>
+<p>MuScaRi is a clear example of using knowledge about how ecological observations are collected to improve a prediction outside the training effort range. Its clearest empirical result is the lower total-richness error on independent European regional inventories. The spatial-block results show that geographic transfer remains challenging, and the available inventories leave fine-grain total-richness accuracy uncertain. The method is a promising starting point for regional-scale biodiversity estimation where model outputs can be interpreted alongside spatial coverage and independent inventories.</p>
+</section>
+<section id="citation" class="level2" data-number="11">
+<h2 data-number="11" class="anchored" data-anchor-id="citation"><span class="header-section-number">11</span> Citation</h2>
+<p><strong>APA.</strong> Boussange, V., Wuyts, B., Brun, P., Malle, J. T., Midolo, G., Portier, J., Sanchez, T., Zimmermann, N. E., Axmanová, I., Bruelheide, H., Chytrý, M., Kambach, S., Lososová, Z., Večeřa, M., Biurrun, I., Ecker, K. T., Lenoir, J., Svenning, J.-C., &amp; Karger, D. N. (2026). MuScaRi: Multi-scale species richness estimation with deep learning. <em>Nature Communications</em>. Advance online publication. https://doi.org/10.1038/s41467-026-79853-3</p>
+<p><strong>DOI.</strong> <a href="https://doi.org/10.1038/s41467-026-79853-3">10.1038/s41467-026-79853-3</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb1-1"><span class="va" style="color: #111111;
+background-color: null;
+font-style: inherit;">@article</span>{<span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">boussange2026muscari</span>,</span>
+<span id="cb1-2">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">title</span>   = {{MuScaRi}: Multi-scale species richness estimation with deep learning},</span>
+<span id="cb1-3">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">author</span>  = {Boussange, Victor and Wuyts, Bert and Brun, Philipp and Malle, Johanna T. and Midolo, Gabriele and Portier, Jeanne and Sanchez, Théophile and Zimmermann, Niklaus E. and Axmanová, Irena and Bruelheide, Helge and Chytrý, Milan and Kambach, Stephan and Lososová, Zdeňka and Večeřa, Martin and Biurrun, Idoia and Ecker, Klaus T. and Lenoir, Jonathan and Svenning, Jens-Christian and Karger, Dirk Nikolaus},</span>
+<span id="cb1-4">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">journal</span> = {Nature Communications},</span>
+<span id="cb1-5">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">year</span>    = {2026},</span>
+<span id="cb1-6">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">doi</span>     = {10.1038/s41467-026-79853-3}</span>
+<span id="cb1-7">}</span></code></pre></div></div>
+</section>
+<section id="verification-and-limitations" class="level2" data-number="12">
+<h2 data-number="12" class="anchored" data-anchor-id="verification-and-limitations"><span class="header-section-number">12</span> Verification and limitations</h2>
+<p>The publisher’s open-access article-in-press PDF was used to check the data, methods, equation, benchmark values and model and benchmark figures. The publisher page confirmed the acceptance and online publication dates, authorship and DOI. The linked public code, dataset and model records were verified. The standalone supplementary PDF could not be inspected, and the models were not rerun. The published article-in-press identifiers are used pending final volume and article numbering.</p>
+
+
+<div id="rn-disclosure" class="rn-disclosure">
+<p><strong>About this note.</strong> This reading note was prepared with AI assistance. It contains explanations, summaries and independent interpretations of the original publication that have not been reviewed by the site author and may contain errors or omissions. It does not represent the views of the paper's authors. Please consult and cite the original publication rather than this note.</p>
+</div>
+<div class="rn-pager" aria-label="Reading note navigation">
+<div class="rn-pager-prev">
+<span class="rn-pager-label">← Previous note</span>
+<a href="../../../reading-notes/2026/2026-12-15-jiang-diversified-cropping-staple-yields/index.html">Diversified cropping systems substantially increase staple crop yields with context-dependent benefits: a global meta-analysis</a>
+</div>
+<div class="rn-pager-next rn-pager-empty">
+
+</div>
+</div>
+</section>
+
+ ]]></description>
+  <category>Biodiversity and resilience</category>
+  <category>Landscape ecology</category>
+  <category>Scientific machine learning</category>
+  <category>Deep learning</category>
+  <guid>https://geonextgis.github.io/reading-notes/2026/2026-12-16-boussange-muscari-species-richness/</guid>
+  <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+  <media:content url="https://geonextgis.github.io/reading-notes/2026/2026-12-16-boussange-muscari-species-richness/methodology.svg" medium="image" type="image/svg+xml"/>
+</item>
 <item>
   <title>Diversified cropping systems substantially increase staple crop yields with context-dependent benefits: a global meta-analysis</title>
   <link>https://geonextgis.github.io/reading-notes/2026/2026-12-15-jiang-diversified-cropping-staple-yields/</link>
@@ -300,8 +598,9 @@ font-style: inherit;">note</span> = {Advance online publication}</span>
 <span class="rn-pager-label">← Previous note</span>
 <a href="../../../reading-notes/2026/2026-12-14-zhuang-risk-aware-wheat-optimization/index.html">Risk-aware optimization reconciles productivity and sustainability in China’s wheat systems</a>
 </div>
-<div class="rn-pager-next rn-pager-empty">
-
+<div class="rn-pager-next">
+<span class="rn-pager-label">Next note →</span>
+<a href="../../../reading-notes/2026/2026-12-16-boussange-muscari-species-richness/index.html">MuScaRi: Multi-scale species richness estimation with deep learning</a>
 </div>
 </div>
 </section>

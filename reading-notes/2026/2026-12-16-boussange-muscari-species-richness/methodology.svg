@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title description">
+<title id="title">From vegetation plots to landscape plant richness</title>
+<desc id="description">Vegetation plots and environmental summaries train a richness curve. Its finite-effort predictions and upper limit are checked against different observations.</desc>
+<defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L11 6 1 11Z" fill="#36513C"/></marker><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#DAC6A0" stroke-width="2"/></pattern></defs>
+<rect width="1600" height="1000" fill="#FBF7EE"/>
+<g font-family="system-ui, sans-serif" fill="#2B2620">
+<text x="66" y="106" font-size="54" font-weight="700">From vegetation plots to landscape plant richness</text>
+<text x="69" y="160" font-size="27" fill="#36513C">MuScaRi estimates how species counts grow as a survey covers more ground.</text>
+<g stroke="#DAC6A0" stroke-width="2">
+<rect x="65" y="215" width="405" height="243" rx="26" fill="#F0F1E7"/><rect x="65" y="485" width="405" height="252" rx="26" fill="#F5EBDD"/>
+<rect x="525" y="215" width="550" height="522" rx="26" fill="#FFFDF8"/>
+<rect x="1130" y="215" width="405" height="243" rx="26" fill="#F0F1E7"/><rect x="1130" y="485" width="405" height="252" rx="26" fill="#F5EBDD"/>
+</g>
+<g font-size="27" font-weight="700">
+<text x="94" y="269">Climate and elevation</text><text x="94" y="540">Vegetation plots</text>
+<text x="556" y="269">A curve for each target area</text>
+<text x="1158" y="269">At a specified effort</text><text x="1158" y="540">At the limit of effort</text>
+</g>
+<rect x="94" y="292" width="344" height="103" rx="12" fill="url(#grid)" stroke="#DAC6A0"/>
+<path d="M111 375L186 309 236 361 296 319 386 375Z" fill="#97A083" stroke="#36513C" stroke-width="3"/><path d="M236 361L296 319 386 375 217 375Z" fill="#36513C"/><circle cx="388" cy="320" r="13" fill="#BC5C32"/>
+<rect x="94" y="564" width="344" height="105" rx="12" fill="url(#grid)" stroke="#DAC6A0"/>
+<path d="M121 602L170 578 276 585 361 576 409 613 376 647 260 654 141 642Z" fill="#E4E7D7" stroke="#6E7350" stroke-width="3"/>
+<g fill="#BC5C32" stroke="#FFFDF8" stroke-width="3"><rect x="156" y="601" width="22" height="22" rx="3"/><rect x="244" y="610" width="22" height="22" rx="3"/><rect x="290" y="590" width="22" height="22" rx="3"/><rect x="353" y="615" width="22" height="22" rx="3"/></g>
+<g font-size="21"><text x="94" y="430">Means and variability across the unit</text><text x="94" y="705">Sum plot areas and pool species lists</text></g>
+<rect x="557" y="292" width="486" height="68" rx="13" fill="#E8EDDF"/>
+<g stroke="#36513C" stroke-width="2" fill="#36513C"><path d="M584 312L610 326 584 340M610 326L635 312M610 326L635 340" fill="none"/><circle cx="584" cy="312" r="4"/><circle cx="584" cy="340" r="4"/><circle cx="610" cy="326" r="4"/><circle cx="635" cy="312" r="4"/><circle cx="635" cy="340" r="4"/></g>
+<text x="655" y="334" font-size="22" font-weight="600">Neural network predicts parameters</text>
+<path d="M801 366V398" fill="none" stroke="#36513C" stroke-width="3" marker-end="url(#arrow)"/>
+<g fill="none" stroke-linecap="round"><path d="M629 415V644H1016" stroke="#2B2620" stroke-width="3"/><path d="M631 453H1010" stroke="#6E7350" stroke-width="2" stroke-dasharray="7 7"/><path d="M642 617C693 607 722 534 780 495S914 456 1009 453" stroke="#36513C" stroke-width="7"/><path d="M775 499V644" stroke="#BC5C32" stroke-width="3" stroke-dasharray="6 6"/></g>
+<circle cx="775" cy="499" r="10" fill="#BC5C32" stroke="#FFFDF8" stroke-width="3"/>
+<text x="1008" y="437" text-anchor="end" font-size="19" fill="#36513C">Estimated total</text>
+<text transform="translate(590 575) rotate(-90)" text-anchor="middle" font-size="20">Expected richness</text>
+<text x="822" y="676" text-anchor="middle" font-size="20">Sampling effort</text><text x="800" y="710" text-anchor="middle" font-size="18" fill="#6E7350">Illustrative curve</text>
+<g fill="none" stroke="#36513C" stroke-width="3" marker-end="url(#arrow)"><path d="M479 326H516"/><path d="M479 616H516"/><path d="M1084 337H1121"/><path d="M1084 610H1121"/></g>
+<g stroke="#36513C" fill="none" stroke-linejoin="round" stroke-width="3">
+<rect x="1160" y="307" width="75" height="70" rx="10"/><path d="M1173 359L1188 346 1200 351 1220 325"/><circle cx="1200" cy="351" r="4" fill="#BC5C32" stroke="none"/>
+<path d="M1160 596L1186 575 1222 581 1240 607 1223 633 1188 638 1161 620Z" fill="#E4E7D7"/><path d="M1181 609L1193 620 1217 594" stroke="#BC5C32" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g font-size="21"><text x="1254" y="333">Expected count</text><text x="1254" y="361">for a given survey</text><text x="1158" y="425" font-weight="650">Check against held-out plots</text><text x="1254" y="602">Estimated count</text><text x="1254" y="630">for the whole unit</text><text x="1158" y="705" font-weight="650">Check against regional inventories</text></g>
+<rect x="65" y="784" width="1470" height="137" rx="24" fill="#36513C"/>
+<text x="99" y="840" font-size="31" font-weight="700" fill="#FFFDF8">Two different areas matter</text>
+<text x="99" y="881" font-size="24" fill="#FFFDF8">Surveyed plot area sets the effort. The target boundary sets the landscape whose richness is estimated.</text>
+</g></svg>

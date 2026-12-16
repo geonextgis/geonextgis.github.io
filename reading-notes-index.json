@@ -1,7 +1,22 @@
 {
-  "generated": "2026-12-15T06:07:56+00:00",
-  "count": 4,
+  "generated": "2026-12-16T06:04:48+00:00",
+  "count": 5,
   "notes": [
+    {
+      "title": "MuScaRi: Multi-scale species richness estimation with deep learning",
+      "doi": "10.1038/s41467-026-79853-3",
+      "date": "2026-12-16",
+      "publication-date": "2026-12-13",
+      "journal": "Nature Communications",
+      "categories": [
+        "Biodiversity and resilience",
+        "Landscape ecology",
+        "Scientific machine learning",
+        "Deep learning"
+      ],
+      "url": "https://geonextgis.github.io/reading-notes/2026/2026-12-16-boussange-muscari-species-richness/",
+      "path": "reading-notes/2026/2026-12-16-boussange-muscari-species-richness/index.qmd"
+    },
     {
       "title": "Diversified cropping systems substantially increase staple crop yields with context-dependent benefits: a global meta-analysis",
       "doi": "10.1038/s41467-026-80236-x",
