@@ -1,0 +1,171 @@
+---
+title: "Crop yield response to drought-pluvial volatility over the contiguous United States"
+description: "County yield records show that corn and soybean responses depend on the order of drought and excess rainfall. Wet-to-dry transitions were associated with widespread losses, while dry-to-wet responses varied by region."
+date: "2026-12-17"
+publication-date: "2026-12-05"
+paper-authors:
+  - "Li, Yichan"
+  - "Cheng, Linyin"
+  - "He, Yaqian"
+  - "Peter, Brad G."
+  - "Yang, Di"
+  - "Feng, Song"
+journal: "Nature Communications"
+doi: "10.1038/s41467-026-79786-x"
+paper-url: "https://www.nature.com/articles/s41467-026-79786-x"
+categories:
+  - "Climate change"
+  - "Agroecosystem modelling"
+keywords: ["corn", "soybean", "compound extremes", "root-zone soil moisture", "superposed epoch analysis", "United States"]
+full-text-access: "open-access"
+verification-status: "ai-assisted-unreviewed"
+study-region: "Contiguous United States"
+image: "methodology.svg"
+image-alt: "County records of rainfall, root-zone water and crop yields feed two ordered event pathways and a seven-year comparison of yield anomalies."
+---
+
+## Executive summary
+
+**Research problem.** A crop can face unusually wet and dry conditions in the same growing season. Typical summaries count each extreme separately or average rainfall over the season. Both can hide which extreme came first. That detail matters because the soil and crop carry the consequences of earlier conditions into the next part of the season.
+
+**Proposed approach.** Li and colleagues analysed county-level corn and soybean yields from 1980 to 2016 across six agricultural climate regions of the contiguous United States. They identified dry spells from modelled root-zone soil moisture and unusually wet months from precipitation. They then aligned yield records around years with each sequence and compared those yields with the surrounding years and with drought-only or pluvial-only years.
+
+**Principal findings.** During moderate dry-to-wet transitions, many Upper Midwest counties had soybean yield anomalies of +10% to +25%. During wet-to-dry transitions, some Upper Midwest and Ohio Valley counties had soybean anomalies of −25% to −30%. These are county-level patterns relative to a local yield baseline. At the pooled scale, the directional difference was small for soybean and negligible for corn by the paper’s effect-size criteria.
+
+**Key takeaways.**
+
+- Wet-to-dry transitions were associated with yield losses across several major producing regions.
+- A wet month after drought sometimes coincided with recovery. The outcome varied by region and season.
+- Local soil and management conditions matter when interpreting a county-level yield anomaly.
+
+## Research background and knowledge gap
+
+Seasonal rainfall totals can hide very different growing conditions. Imagine two seasons with the same total rainfall. In one, rain returns after an early dry spell while the crop can still resume growth. In the other, heavy early rain leaves the soil wet, followed by water deficits when the crop has a high water demand. These are illustrative scenarios. The same rainfall total can accompany different crop stresses because each event changes the conditions in which the next one occurs.
+
+The study combines two kinds of evidence. A **pluvial** is a month with unusually high precipitation relative to local climate. A soil-moisture **drought** is unusually low water content in the modelled root zone. Heavy rain may relieve soil-water deficits, drain rapidly, or leave roots oxygen-limited. The precipitation index alone cannot distinguish these outcomes. This distinction matters especially when comparing counties with different soil textures, drainage and irrigation.
+
+The authors ask whether county yields differ systematically between the two event orders, how those differences compare with yields in years with only one type of extreme, and how the patterns vary across crops, places and parts of the season. The central idea is to examine sequences that farms experienced historically and see which ones coincide with departures from expected yield.
+
+## Data and experimental design
+
+The analysis uses annual harvest records and monthly hydroclimate data for 1980–2016. The regional comparisons cover the Northeast, Upper Midwest, Ohio Valley, Southeast, Northern Great Plains and South. Requiring continuous yield records supports the event-window analysis and favours counties with established production. Within each county, yields and climate variables are aligned to the same spatial unit.
+
+| Input | Resolution or coverage | Role in the study |
+|---|---|---|
+| USDA National Agricultural Statistics Service corn and soybean yields and harvested area | Annual county records | Track production and estimate departures from each county’s yield trend |
+| NOAA climate data | Monthly gridded precipitation, aggregated to counties | Identify unusually wet conditions relative to local climate |
+| North American Land Data Assimilation System Noah soil moisture | Monthly 0.125° data, aggregated to counties | Identify drought using 0–100 cm for corn and 0–40 cm for soybean |
+| USDA Census of Agriculture and POLARIS soil data | County irrigation fractions and gridded soil properties summarised by county | Examine differences associated with irrigation, clay content and saturated hydraulic conductivity |
+
+: Data streams used to identify events, compare yields and explore regional differences. {#tbl-inputs}
+
+The inputs in @tbl-inputs support a retrospective comparison across event types. There is no training set and held-out prediction test. The authors instead compare observed event years with randomly selected years, test regional patterns and vary drought definitions. The main climate reference period is 1981–2010, with 1991–2020 used as a sensitivity check. The pooled growing-season analysis focuses on April through September. Additional analyses group events by onset in February–May, June–August and September.
+
+## Methodology and model architecture
+
+The analysis first assigns each county-month a wetness or dryness score relative to local climate. The one-month Standardized Precipitation Index (SPI-1) describes how unusual that month’s precipitation was. The Standardized Soil Moisture Index (SSI) characterises the comparable departure in modelled soil moisture. For moderate events, the study uses SPI-1 above +1 and SSI below −1. Threshold magnitudes of 0.5 and 1.5 test milder and more extreme events. The authors compare one-month SSI, which captures recent deficits, with three-month SSI, which reflects more persistent dryness.
+
+**Superposed epoch analysis** aligns records by the year an event occurred. For example, a transition in one county in 1990 and a transition in another in 2005 both occupy position zero in their respective windows. Averaging the aligned profiles shows whether crop yields tend to fall above or below the nearby baseline in the event year. Before making that comparison, the authors divide each observed yield by a county-specific trend fitted with locally weighted regression. This makes yield departures comparable across periods with different typical yields.
+
+For a single-year event, the following notation restates the paper’s calculation. Let $r_{c,t}=Y_{c,t}/\widehat Y_{c,t}$ be the trend-adjusted yield ratio for county $c$ in year $t$, where $Y$ is observed yield and $\widehat Y$ is the fitted trend. The event-year anomaly is
+
+$$
+B_{c,t}=\frac{1}{6}\sum_{k\in\{-3,-2,-1,1,2,3\}}r_{c,t+k},
+\qquad A_{c,t}=100\left(\frac{r_{c,t}}{B_{c,t}}-1\right).
+$$ {#eq-anomaly}
+
+In @eq-anomaly, $B$ averages the yield ratios from the six surrounding years. If the event-year ratio were 0.90 and the surrounding average were 1.00, the anomaly would be −10%. That example illustrates the calculation. Consecutive event years are combined and bracketed by the three years before and after the combined period. The authors then average the aligned anomalies for each type of event.
+
+### Methodological workflow
+
+1. **Flag wet and dry months.** Apply the precipitation and root-zone soil moisture thresholds to the county series.
+2. **Track the order.** Use event coincidence analysis to identify wet months that follow drought within the next three months and the reverse sequence. Keep drought-only and pluvial-only years as comparators.
+3. **Align yield histories.** Detrend each series, centre the yield windows on the event and normalise them using their surrounding years.
+4. **Compare event types.** Build county and regional composites. Compare county estimates with distributions from 1,000 sets of randomly assigned event years. Assess regional departures with rank tests, and quantify directional differences using Cliff’s delta.
+
+### Visual methodology schematic
+
+@fig-methodology shows how the monthly event sequences connect to annual county yields. The event tracks and yield marks are schematic.
+
+![How monthly wet and dry events become event-centred comparisons of annual corn and soybean yields.](methodology.svg){#fig-methodology fig-alt="County records of rainfall, root-zone water and crop yields feed two ordered event pathways and a seven-year comparison of yield anomalies."}
+
+## Key results and scientific findings
+
+The order of the extremes was associated with different spatial patterns. In the main moderate-event comparison, dry-to-wet years had positive anomalies in much of the Upper Midwest, while some southern counties had negative anomalies. Wet-to-dry years had negative anomalies over a broader area. @tbl-results distinguishes values read from the county patterns in Figure 2 from the seasonal estimates reported in the results accompanying Figure 5.
+
+| Comparison | Reported yield anomaly | Scale |
+|---|---:|---|
+| Dry to wet, soybean | +10% to +25% | Much of the Upper Midwest, county patterns |
+| Wet to dry, corn | −20% to −30% | Some counties, county patterns |
+| Wet to dry, soybean | −25% to −30% | Some Upper Midwest and Ohio Valley counties |
+| Mid-season dry to wet, soybean | +6.58% | Upper Midwest seasonal estimate |
+| Late-season wet to dry, soybean | −35.48% | Upper Midwest seasonal estimate |
+
+: Selected results relative to event-specific yield baselines in the moderate-event analysis using one-month soil moisture. {#tbl-results}
+
+Compared with drought-only years, dry-to-wet years tended to show higher yields across parts of the Corn Belt. Compared with pluvial-only years, wet-to-dry years tended to show lower yields across much of the study area. These comparisons help separate the sequence signal from the pattern associated with its first event alone.
+
+Cliff’s delta equals the probability that a dry-to-wet anomaly exceeds a wet-to-dry anomaly minus the probability of the reverse outcome. For soybeans, the pooled estimates were 0.229 for one-month SSI and 0.191 for three-month SSI, both in the paper’s small-effect range. For corn, the corresponding values of 0.126 and 0.011 fell in its negligible range. The regional maps show where contrasts can be practically important even when pooling across regions weakens the overall difference.
+
+## Scientific novelty and contributions
+
+The contribution is the combination of explicit event order, crop-specific soil layers and long county-level yield histories in a single analysis. Aligning yield records around dry-to-wet and wet-to-dry years makes the sequence comparison direct. The drought-only and pluvial-only benchmarks add an important reference point. They show where yields during a sequence differ from the patterns seen when only the first kind of extreme occurred.
+
+Using different root-zone depths for corn and soybean also changes what counts as a dry event. A shallow soil layer can dry while a deeper layer retains moisture. That design choice links the drought definition to crop water access and offers a clear sensitivity test for future applications.
+
+## Critical evaluation
+
+### Strengths
+
+- The paper differentiates the atmospheric supply of water from water stored in the soil. This helps explain why counties experiencing similarly unusual rainfall may have different crop responses.
+- Comparing the two event orders, single-extreme years and nearby yield baselines gives readers several perspectives on the same pattern.
+- Sensitivity checks vary severity, drought accumulation period, the reference climatology and the drought indicator. Agreement across these checks supports the broader geographic patterns.
+
+### Limitations
+
+- Monthly indices can smooth over brief waterlogging and flash drought. A wet month flags excess precipitation, while inundation and root oxygen stress remain unmeasured.
+- County yields combine fields with different planting dates, soils, cultivars and irrigation. County soil moisture also comes from a land-surface model, so local errors can change event labels.
+- Nearby counties can share the same weather episode. The paper’s figure captions state that the county-level and seasonal tests shown there were unadjusted for multiple comparisons. Individual significance markers warrant caution, particularly for sparse September events.
+- Because the yield baseline uses years on both sides of the event, it supports historical attribution of patterns. A forecast would need a baseline available before the season ends.
+
+### Unresolved research questions
+
+How much of the wet-to-dry penalty comes from limited root development after early wetness, and how much is explained by later drought severity or coincident heat? The county-level comparisons cannot isolate those pathways. The seasonal results also raise a question about whether differences follow crop developmental stages or differences in which counties contribute events at each time of year.
+
+### Potential improvements
+
+A follow-up could align events with annually observed flowering and grain-fill dates, then test whether the same vulnerability windows recur in independent years and regions. Weekly root-zone estimates and field drainage records would help distinguish short-lived saturation from sustained wet conditions. Spatial and year block resampling could test whether regional evidence holds when nearby counties or shared weather years are resampled together.
+
+## Research implications and future directions
+
+For crop modelling, the findings suggest testing how simulated yields respond to different orders of water stress. Seasonal rainfall totals offer a poor diagnostic for that purpose. A model could reproduce the total and still miss soil-water depletion or recovery during a sensitive stage. One practical evaluation would compare simulated and recorded yield anomalies under each historical event type, stratified by irrigation and region.
+
+For monitoring, the study suggests pairing rainfall anomalies with indicators of root-zone water availability and crop development. An unusually wet month may have different implications in a well-drained soil and a field that remains saturated for days. Connecting that contrast to field measurements would help establish when the historical signal can inform decisions.
+
+## Reproducibility and research resources
+
+The paper names the underlying yield and climate sources. Two verified public entry points are [USDA NASS Quick Stats](https://quickstats.nass.usda.gov/) and [NASA’s NLDAS portal](https://ldas.gsfc.nasa.gov/nldas/). The manuscript states that processed figure data and custom analysis code were deposited together on Zenodo. The repository record was inaccessible during verification, so its files and environment could not be checked. The publisher lists supplementary materials on the article page.
+
+## Overall assessment
+
+The study gives a clearly defined way to examine the agricultural consequences of wet and dry events in sequence. Its strongest evidence concerns the regional differences and the contrast with years dominated by a single kind of extreme. The size of the pooled effect depends on the crop, and the large local estimates need to be read alongside event counts and statistical coverage. The analysis is a useful historical benchmark for crop and hydrology models that represent water stress and recovery through the season.
+
+## Citation
+
+**APA.** Li, Y., Cheng, L., He, Y., Peter, B. G., Yang, D., & Feng, S. (2026). Crop yield response to drought-pluvial volatility over the contiguous United States. *Nature Communications*. Advance online publication. https://doi.org/10.1038/s41467-026-79786-x
+
+**DOI.** [10.1038/s41467-026-79786-x](https://doi.org/10.1038/s41467-026-79786-x)
+
+```bibtex
+@article{li2026droughtpluvial,
+  author  = {Li, Yichan and Cheng, Linyin and He, Yaqian and Peter, Brad G. and Yang, Di and Feng, Song},
+  title   = {Crop yield response to drought-pluvial volatility over the contiguous {United States}},
+  journal = {Nature Communications},
+  year    = {2026},
+  doi     = {10.1038/s41467-026-79786-x}
+}
+```
+
+## Verification and limitations
+
+This note used the publisher’s article record and full peer-reviewed Article in Press PDF. The paper title, author order, online date and DOI were checked in both. The methods, results and main figure descriptions and captions were inspected. The quantitative examples were checked against the main text. The supplementary PDF and Zenodo files could not be independently inspected, and the analysis was not rerun.
