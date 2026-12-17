@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title description" font-family="system-ui, sans-serif">
+  <title id="title">From dry–wet sequences to county yield anomalies</title>
+  <desc id="description">Rainfall and modelled root-zone water identify two opposite sequences of crop-season extremes. Detrended annual yields are aligned around each event and compared against the surrounding years and single-extreme events. All shapes are illustrative.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1l10 5-10 5z" fill="#6E7350"/></marker>
+    <symbol id="rain" viewBox="0 0 80 80">
+      <path d="M17 44a11 11 0 0 1 1-22 16 16 0 0 1 31-4 13 13 0 1 1 8 26Z" fill="#D9E5EB" stroke="#385969" stroke-width="3"/>
+      <path d="m22 52-5 10m22-10-5 10m22-10-5 10" stroke="#385969" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="soil" viewBox="0 0 80 80">
+      <rect x="7" y="12" width="66" height="55" rx="8" fill="#EFDDC2" stroke="#8E5135" stroke-width="3"/>
+      <path d="M8 32h64M8 50h64" stroke="#B98763" stroke-width="2"/>
+      <path d="M41 15v20m0-7L29 37m12-3 11 10m-11-8-4 16" stroke="#8E5135" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <path d="M41 14c-6-10-13-8-16-5 3 6 8 9 16 5Zm0 0c5-12 12-10 16-8-1 6-7 11-16 8Z" fill="#36513C"/>
+    </symbol>
+    <symbol id="crop" viewBox="0 0 80 80">
+      <path d="M39 68V18m0 33C30 38 20 38 13 40c5 12 13 18 26 18m0-17c8-13 18-14 27-12-5 11-13 18-27 21" fill="none" stroke="#36513C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M37 33C29 20 34 10 40 7c7 8 9 17-3 26Z" fill="#DAC6A0" stroke="#6E7350" stroke-width="3"/>
+      <path d="M17 69h48" stroke="#6E7350" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+  <rect width="1600" height="1000" rx="32" fill="#FBF7EE"/>
+  <rect x="54" y="52" width="12" height="78" rx="6" fill="#BC5C32"/>
+  <text x="87" y="82" font-size="46" font-weight="720" fill="#2B2620">From dry–wet sequences to yield anomalies</text>
+  <text x="89" y="124" font-size="25" fill="#4F5647">County-level corn and soybean analysis · contiguous United States · 1980–2016</text>
+  <g fill="#fff" stroke="#D8D1C0" stroke-width="2">
+    <rect x="54" y="179" width="420" height="648" rx="28"/>
+    <rect x="517" y="179" width="514" height="648" rx="28"/>
+    <rect x="1074" y="179" width="472" height="648" rx="28"/>
+  </g>
+  <g fill="#36513C" font-size="30" font-weight="700">
+    <text x="82" y="237">County inputs</text>
+    <text x="545" y="237">Order of extremes</text>
+    <text x="1102" y="237">Yield comparison</text>
+  </g>
+  <g stroke="#D8D1C0" stroke-width="2">
+    <path d="M82 259h364m99 0h458m99 0h416"/>
+  </g>
+  <g fill="#2B2620" font-size="22">
+    <rect x="82" y="287" width="364" height="113" rx="16" fill="#EDF3F5"/>
+    <use href="#rain" x="96" y="306" width="72" height="72"/>
+    <text x="182" y="333" font-weight="700">Monthly rainfall</text>
+    <text x="182" y="362" font-size="19">SPI identifies pluvials</text>
+    <rect x="82" y="421" width="364" height="148" rx="16" fill="#F6EBDE"/>
+    <use href="#soil" x="96" y="450" width="72" height="72"/>
+    <text x="182" y="463" font-weight="700">Root-zone soil water</text>
+    <text x="182" y="493" font-size="19">SSI identifies drought</text>
+    <text x="182" y="524" font-size="16">Corn 0–100 cm</text>
+    <text x="182" y="547" font-size="16">Soybean 0–40 cm</text>
+    <rect x="82" y="638" width="364" height="114" rx="16" fill="#EAF0E8"/>
+    <use href="#crop" x="96" y="656" width="72" height="72"/>
+    <text x="182" y="686" font-weight="700">Annual crop yields</text>
+    <text x="182" y="716" font-size="19">Remove county yield trend</text>
+  </g>
+  <g fill="none" stroke="#6E7350" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M447 419h67"/><path d="M1032 419h40"/>
+    <path d="M264 756v125q0 17 17 17h998q30 0 30-30v-37"/>
+  </g>
+  <g fill="#2B2620">
+    <rect x="545" y="287" width="458" height="144" rx="16" fill="#F7F1E6"/>
+    <rect x="545" y="447" width="458" height="144" rx="16" fill="#EEF2EE"/>
+    <text x="570" y="322" font-size="25" font-weight="700">Dry → wet</text>
+    <text x="570" y="482" font-size="25" font-weight="700">Wet → dry</text>
+    <g font-size="18" font-weight="650">
+      <rect x="570" y="344" width="128" height="54" rx="12" fill="#F3D9C6"/>
+      <rect x="850" y="344" width="128" height="54" rx="12" fill="#D9E5EB"/>
+      <text x="634" y="377" text-anchor="middle" fill="#743A24">Drought</text>
+      <text x="914" y="377" text-anchor="middle" fill="#385969">Pluvial</text>
+      <rect x="570" y="504" width="128" height="54" rx="12" fill="#D9E5EB"/>
+      <rect x="850" y="504" width="128" height="54" rx="12" fill="#F3D9C6"/>
+      <text x="634" y="537" text-anchor="middle" fill="#385969">Pluvial</text>
+      <text x="914" y="537" text-anchor="middle" fill="#743A24">Drought</text>
+    </g>
+    <g fill="none" stroke="#6E7350" stroke-width="2.5" marker-end="url(#arrow)">
+      <path d="M709 382h127"/><path d="M709 542h127"/>
+    </g>
+    <g font-size="16" text-anchor="middle"><text x="773" y="369">≤ 3 months</text><text x="773" y="529">≤ 3 months</text></g>
+    <rect x="545" y="638" width="458" height="114" rx="16" fill="#F4F2E9" stroke="#D8D1C0"/>
+    <text x="570" y="684" font-size="22" font-weight="700">Single-event benchmarks</text>
+    <text x="570" y="717" font-size="19">Drought-only and pluvial-only years</text>
+  </g>
+  <g fill="#2B2620">
+    <text x="1102" y="302" font-size="22" font-weight="700">Align the seven-year windows</text>
+    <text x="1102" y="335" font-size="19">Each transition year becomes year zero.</text>
+    <rect x="1102" y="370" width="416" height="180" rx="16" fill="#F5F5EF"/>
+    <rect x="1284" y="383" width="52" height="112" rx="9" fill="#F3D9C6"/>
+    <path d="M1139 448h342" fill="none" stroke="#97A083" stroke-width="3"/>
+    <g fill="#36513C">
+      <circle cx="1145" cy="448" r="7"/><circle cx="1200" cy="448" r="7"/><circle cx="1255" cy="448" r="7"/>
+      <circle cx="1365" cy="448" r="7"/><circle cx="1420" cy="448" r="7"/><circle cx="1475" cy="448" r="7"/>
+    </g>
+    <circle cx="1310" cy="448" r="10" fill="#A64A29"/>
+    <text x="1310" y="416" font-size="17" font-weight="700" text-anchor="middle">Event</text>
+    <g font-size="17" text-anchor="middle">
+      <text x="1145" y="478">−3</text><text x="1200" y="478">−2</text><text x="1255" y="478">−1</text>
+      <text x="1310" y="478" font-weight="700">0</text>
+      <text x="1365" y="478">+1</text><text x="1420" y="478">+2</text><text x="1475" y="478">+3</text>
+    </g>
+    <text x="1310" y="527" font-size="17" text-anchor="middle">Six surrounding years set the baseline</text>
+    <path d="M1310 561v59" fill="none" stroke="#6E7350" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="1102" y="638" width="416" height="114" rx="16" fill="#36513C"/>
+    <text x="1127" y="685" font-size="23" font-weight="700" fill="#fff">Compare yield anomalies (%)</text>
+    <text x="1127" y="718" font-size="19" fill="#F4F2E9">By sequence, crop, region and season</text>
+  </g>
+</svg>

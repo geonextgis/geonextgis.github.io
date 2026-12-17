@@ -10,7 +10,317 @@
 <atom:link href="https://geonextgis.github.io/reading-notes.xml" rel="self" type="application/rss+xml"/>
 <description>Notes on research papers in agroecosystem science, Earth observation and artificial intelligence.</description>
 <generator>quarto-1.11.9</generator>
-<lastBuildDate>Wed, 16 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Thu, 17 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>Crop yield response to drought-pluvial volatility over the contiguous United States</title>
+  <link>https://geonextgis.github.io/reading-notes/2026/2026-12-17-li-crop-yield-drought-pluvial/</link>
+  <description><![CDATA[ 
+
+
+
+
+<section id="publication-details" class="level2 unnumbered rn-details-title rn-details">
+<h2 class="unnumbered rn-details-title anchored" data-anchor-id="publication-details">Publication details</h2>
+<dl>
+<dt>Authors</dt>
+<dd>
+Li, Yichan, Cheng, Linyin, He, Yaqian, Peter, Brad G., Yang, Di, Feng, Song
+</dd>
+<dt>Journal</dt>
+<dd>
+<em>Nature Communications</em>
+</dd>
+<dt>Published</dt>
+<dd>
+5 December 2026
+</dd>
+<dt>DOI</dt>
+<dd>
+<a href="https://doi.org/10.1038/s41467-026-79786-x">10.1038/s41467-026-79786-x</a>
+</dd>
+<dt>Article</dt>
+<dd>
+<a href="https://www.nature.com/articles/s41467-026-79786-x">Publisher page</a>
+</dd>
+<dt>Full text</dt>
+<dd>
+Open access
+</dd>
+<dt>Study region</dt>
+<dd>
+Contiguous United States
+</dd>
+<dt>Resources</dt>
+<dd>
+No public code or data identified
+</dd>
+<dt>Keywords</dt>
+<dd>
+corn; soybean; compound extremes; root-zone soil moisture; superposed epoch analysis; United States
+</dd>
+<dt>This note</dt>
+<dd>
+Published 17 December 2026 · 12 min read
+</dd>
+<dt>Status</dt>
+<dd>
+AI-assisted, not reviewed by the site author
+</dd>
+</dl>
+</section>
+<section id="executive-summary" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="executive-summary"><span class="header-section-number">1</span> Executive summary</h2>
+<p><strong>Research problem.</strong> A crop can face unusually wet and dry conditions in the same growing season. Typical summaries count each extreme separately or average rainfall over the season. Both can hide which extreme came first. That detail matters because the soil and crop carry the consequences of earlier conditions into the next part of the season.</p>
+<p><strong>Proposed approach.</strong> Li and colleagues analysed county-level corn and soybean yields from 1980 to 2016 across six agricultural climate regions of the contiguous United States. They identified dry spells from modelled root-zone soil moisture and unusually wet months from precipitation. They then aligned yield records around years with each sequence and compared those yields with the surrounding years and with drought-only or pluvial-only years.</p>
+<p><strong>Principal findings.</strong> During moderate dry-to-wet transitions, many Upper Midwest counties had soybean yield anomalies of +10% to +25%. During wet-to-dry transitions, some Upper Midwest and Ohio Valley counties had soybean anomalies of −25% to −30%. These are county-level patterns relative to a local yield baseline. At the pooled scale, the directional difference was small for soybean and negligible for corn by the paper’s effect-size criteria.</p>
+<p><strong>Key takeaways.</strong></p>
+<ul>
+<li>Wet-to-dry transitions were associated with yield losses across several major producing regions.</li>
+<li>A wet month after drought sometimes coincided with recovery. The outcome varied by region and season.</li>
+<li>Local soil and management conditions matter when interpreting a county-level yield anomaly.</li>
+</ul>
+</section>
+<section id="research-background-and-knowledge-gap" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="research-background-and-knowledge-gap"><span class="header-section-number">2</span> Research background and knowledge gap</h2>
+<p>Seasonal rainfall totals can hide very different growing conditions. Imagine two seasons with the same total rainfall. In one, rain returns after an early dry spell while the crop can still resume growth. In the other, heavy early rain leaves the soil wet, followed by water deficits when the crop has a high water demand. These are illustrative scenarios. The same rainfall total can accompany different crop stresses because each event changes the conditions in which the next one occurs.</p>
+<p>The study combines two kinds of evidence. A <strong>pluvial</strong> is a month with unusually high precipitation relative to local climate. A soil-moisture <strong>drought</strong> is unusually low water content in the modelled root zone. Heavy rain may relieve soil-water deficits, drain rapidly, or leave roots oxygen-limited. The precipitation index alone cannot distinguish these outcomes. This distinction matters especially when comparing counties with different soil textures, drainage and irrigation.</p>
+<p>The authors ask whether county yields differ systematically between the two event orders, how those differences compare with yields in years with only one type of extreme, and how the patterns vary across crops, places and parts of the season. The central idea is to examine sequences that farms experienced historically and see which ones coincide with departures from expected yield.</p>
+</section>
+<section id="data-and-experimental-design" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="data-and-experimental-design"><span class="header-section-number">3</span> Data and experimental design</h2>
+<p>The analysis uses annual harvest records and monthly hydroclimate data for 1980–2016. The regional comparisons cover the Northeast, Upper Midwest, Ohio Valley, Southeast, Northern Great Plains and South. Requiring continuous yield records supports the event-window analysis and favours counties with established production. Within each county, yields and climate variables are aligned to the same spatial unit.</p>
+<div id="tbl-inputs" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-inputs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Data streams used to identify events, compare yields and explore regional differences.
+</figcaption>
+<div aria-describedby="tbl-inputs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Input</th>
+<th>Resolution or coverage</th>
+<th>Role in the study</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>USDA National Agricultural Statistics Service corn and soybean yields and harvested area</td>
+<td>Annual county records</td>
+<td>Track production and estimate departures from each county’s yield trend</td>
+</tr>
+<tr class="even">
+<td>NOAA climate data</td>
+<td>Monthly gridded precipitation, aggregated to counties</td>
+<td>Identify unusually wet conditions relative to local climate</td>
+</tr>
+<tr class="odd">
+<td>North American Land Data Assimilation System Noah soil moisture</td>
+<td>Monthly 0.125° data, aggregated to counties</td>
+<td>Identify drought using 0–100 cm for corn and 0–40 cm for soybean</td>
+</tr>
+<tr class="even">
+<td>USDA Census of Agriculture and POLARIS soil data</td>
+<td>County irrigation fractions and gridded soil properties summarised by county</td>
+<td>Examine differences associated with irrigation, clay content and saturated hydraulic conductivity</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The inputs in Table&nbsp;1 support a retrospective comparison across event types. There is no training set and held-out prediction test. The authors instead compare observed event years with randomly selected years, test regional patterns and vary drought definitions. The main climate reference period is 1981–2010, with 1991–2020 used as a sensitivity check. The pooled growing-season analysis focuses on April through September. Additional analyses group events by onset in February–May, June–August and September.</p>
+</section>
+<section id="methodology-and-model-architecture" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="methodology-and-model-architecture"><span class="header-section-number">4</span> Methodology and model architecture</h2>
+<p>The analysis first assigns each county-month a wetness or dryness score relative to local climate. The one-month Standardized Precipitation Index (SPI-1) describes how unusual that month’s precipitation was. The Standardized Soil Moisture Index (SSI) characterises the comparable departure in modelled soil moisture. For moderate events, the study uses SPI-1 above +1 and SSI below −1. Threshold magnitudes of 0.5 and 1.5 test milder and more extreme events. The authors compare one-month SSI, which captures recent deficits, with three-month SSI, which reflects more persistent dryness.</p>
+<p><strong>Superposed epoch analysis</strong> aligns records by the year an event occurred. For example, a transition in one county in 1990 and a transition in another in 2005 both occupy position zero in their respective windows. Averaging the aligned profiles shows whether crop yields tend to fall above or below the nearby baseline in the event year. Before making that comparison, the authors divide each observed yield by a county-specific trend fitted with locally weighted regression. This makes yield departures comparable across periods with different typical yields.</p>
+<p>For a single-year event, the following notation restates the paper’s calculation. Let <img src="https://latex.codecogs.com/png.latex?r_%7Bc,t%7D=Y_%7Bc,t%7D/%5Cwidehat%20Y_%7Bc,t%7D"> be the trend-adjusted yield ratio for county <img src="https://latex.codecogs.com/png.latex?c"> in year <img src="https://latex.codecogs.com/png.latex?t">, where <img src="https://latex.codecogs.com/png.latex?Y"> is observed yield and <img src="https://latex.codecogs.com/png.latex?%5Cwidehat%20Y"> is the fitted trend. The event-year anomaly is</p>
+<p><span id="eq-anomaly"><img src="https://latex.codecogs.com/png.latex?%0AB_%7Bc,t%7D=%5Cfrac%7B1%7D%7B6%7D%5Csum_%7Bk%5Cin%5C%7B-3,-2,-1,1,2,3%5C%7D%7Dr_%7Bc,t+k%7D,%0A%5Cqquad%20A_%7Bc,t%7D=100%5Cleft(%5Cfrac%7Br_%7Bc,t%7D%7D%7BB_%7Bc,t%7D%7D-1%5Cright).%0A%5Ctag%7B1%7D"></span></p>
+<p>In Equation&nbsp;1, <img src="https://latex.codecogs.com/png.latex?B"> averages the yield ratios from the six surrounding years. If the event-year ratio were 0.90 and the surrounding average were 1.00, the anomaly would be −10%. That example illustrates the calculation. Consecutive event years are combined and bracketed by the three years before and after the combined period. The authors then average the aligned anomalies for each type of event.</p>
+<section id="methodological-workflow" class="level3" data-number="4.1">
+<h3 data-number="4.1" class="anchored" data-anchor-id="methodological-workflow"><span class="header-section-number">4.1</span> Methodological workflow</h3>
+<ol type="1">
+<li><strong>Flag wet and dry months.</strong> Apply the precipitation and root-zone soil moisture thresholds to the county series.</li>
+<li><strong>Track the order.</strong> Use event coincidence analysis to identify wet months that follow drought within the next three months and the reverse sequence. Keep drought-only and pluvial-only years as comparators.</li>
+<li><strong>Align yield histories.</strong> Detrend each series, centre the yield windows on the event and normalise them using their surrounding years.</li>
+<li><strong>Compare event types.</strong> Build county and regional composites. Compare county estimates with distributions from 1,000 sets of randomly assigned event years. Assess regional departures with rank tests, and quantify directional differences using Cliff’s delta.</li>
+</ol>
+</section>
+<section id="visual-methodology-schematic" class="level3" data-number="4.2">
+<h3 data-number="4.2" class="anchored" data-anchor-id="visual-methodology-schematic"><span class="header-section-number">4.2</span> Visual methodology schematic</h3>
+<p>Figure&nbsp;1 shows how the monthly event sequences connect to annual county yields. The event tracks and yield marks are schematic.</p>
+<div id="fig-methodology" class="quarto-float quarto-figure quarto-figure-center anchored" alt="County records of rainfall, root-zone water and crop yields feed two ordered event pathways and a seven-year comparison of yield anomalies.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-methodology-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="methodology.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: How monthly wet and dry events become event-centred comparisons of annual corn and soybean yields."><img src="https://geonextgis.github.io/reading-notes/2026/2026-12-17-li-crop-yield-drought-pluvial/methodology.svg" class="img-fluid figure-img" alt="County records of rainfall, root-zone water and crop yields feed two ordered event pathways and a seven-year comparison of yield anomalies."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-methodology-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: How monthly wet and dry events become event-centred comparisons of annual corn and soybean yields.
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="key-results-and-scientific-findings" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="key-results-and-scientific-findings"><span class="header-section-number">5</span> Key results and scientific findings</h2>
+<p>The order of the extremes was associated with different spatial patterns. In the main moderate-event comparison, dry-to-wet years had positive anomalies in much of the Upper Midwest, while some southern counties had negative anomalies. Wet-to-dry years had negative anomalies over a broader area. Table&nbsp;2 distinguishes values read from the county patterns in Figure 2 from the seasonal estimates reported in the results accompanying Figure 5.</p>
+<div id="tbl-results" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Selected results relative to event-specific yield baselines in the moderate-event analysis using one-month soil moisture.
+</figcaption>
+<div aria-describedby="tbl-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 40%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Comparison</th>
+<th style="text-align: right;">Reported yield anomaly</th>
+<th>Scale</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dry to wet, soybean</td>
+<td style="text-align: right;">+10% to +25%</td>
+<td>Much of the Upper Midwest, county patterns</td>
+</tr>
+<tr class="even">
+<td>Wet to dry, corn</td>
+<td style="text-align: right;">−20% to −30%</td>
+<td>Some counties, county patterns</td>
+</tr>
+<tr class="odd">
+<td>Wet to dry, soybean</td>
+<td style="text-align: right;">−25% to −30%</td>
+<td>Some Upper Midwest and Ohio Valley counties</td>
+</tr>
+<tr class="even">
+<td>Mid-season dry to wet, soybean</td>
+<td style="text-align: right;">+6.58%</td>
+<td>Upper Midwest seasonal estimate</td>
+</tr>
+<tr class="odd">
+<td>Late-season wet to dry, soybean</td>
+<td style="text-align: right;">−35.48%</td>
+<td>Upper Midwest seasonal estimate</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Compared with drought-only years, dry-to-wet years tended to show higher yields across parts of the Corn Belt. Compared with pluvial-only years, wet-to-dry years tended to show lower yields across much of the study area. These comparisons help separate the sequence signal from the pattern associated with its first event alone.</p>
+<p>Cliff’s delta equals the probability that a dry-to-wet anomaly exceeds a wet-to-dry anomaly minus the probability of the reverse outcome. For soybeans, the pooled estimates were 0.229 for one-month SSI and 0.191 for three-month SSI, both in the paper’s small-effect range. For corn, the corresponding values of 0.126 and 0.011 fell in its negligible range. The regional maps show where contrasts can be practically important even when pooling across regions weakens the overall difference.</p>
+</section>
+<section id="scientific-novelty-and-contributions" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="scientific-novelty-and-contributions"><span class="header-section-number">6</span> Scientific novelty and contributions</h2>
+<p>The contribution is the combination of explicit event order, crop-specific soil layers and long county-level yield histories in a single analysis. Aligning yield records around dry-to-wet and wet-to-dry years makes the sequence comparison direct. The drought-only and pluvial-only benchmarks add an important reference point. They show where yields during a sequence differ from the patterns seen when only the first kind of extreme occurred.</p>
+<p>Using different root-zone depths for corn and soybean also changes what counts as a dry event. A shallow soil layer can dry while a deeper layer retains moisture. That design choice links the drought definition to crop water access and offers a clear sensitivity test for future applications.</p>
+</section>
+<section id="critical-evaluation" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="critical-evaluation"><span class="header-section-number">7</span> Critical evaluation</h2>
+<section id="strengths" class="level3" data-number="7.1">
+<h3 data-number="7.1" class="anchored" data-anchor-id="strengths"><span class="header-section-number">7.1</span> Strengths</h3>
+<ul>
+<li>The paper differentiates the atmospheric supply of water from water stored in the soil. This helps explain why counties experiencing similarly unusual rainfall may have different crop responses.</li>
+<li>Comparing the two event orders, single-extreme years and nearby yield baselines gives readers several perspectives on the same pattern.</li>
+<li>Sensitivity checks vary severity, drought accumulation period, the reference climatology and the drought indicator. Agreement across these checks supports the broader geographic patterns.</li>
+</ul>
+</section>
+<section id="limitations" class="level3" data-number="7.2">
+<h3 data-number="7.2" class="anchored" data-anchor-id="limitations"><span class="header-section-number">7.2</span> Limitations</h3>
+<ul>
+<li>Monthly indices can smooth over brief waterlogging and flash drought. A wet month flags excess precipitation, while inundation and root oxygen stress remain unmeasured.</li>
+<li>County yields combine fields with different planting dates, soils, cultivars and irrigation. County soil moisture also comes from a land-surface model, so local errors can change event labels.</li>
+<li>Nearby counties can share the same weather episode. The paper’s figure captions state that the county-level and seasonal tests shown there were unadjusted for multiple comparisons. Individual significance markers warrant caution, particularly for sparse September events.</li>
+<li>Because the yield baseline uses years on both sides of the event, it supports historical attribution of patterns. A forecast would need a baseline available before the season ends.</li>
+</ul>
+</section>
+<section id="unresolved-research-questions" class="level3" data-number="7.3">
+<h3 data-number="7.3" class="anchored" data-anchor-id="unresolved-research-questions"><span class="header-section-number">7.3</span> Unresolved research questions</h3>
+<p>How much of the wet-to-dry penalty comes from limited root development after early wetness, and how much is explained by later drought severity or coincident heat? The county-level comparisons cannot isolate those pathways. The seasonal results also raise a question about whether differences follow crop developmental stages or differences in which counties contribute events at each time of year.</p>
+</section>
+<section id="potential-improvements" class="level3" data-number="7.4">
+<h3 data-number="7.4" class="anchored" data-anchor-id="potential-improvements"><span class="header-section-number">7.4</span> Potential improvements</h3>
+<p>A follow-up could align events with annually observed flowering and grain-fill dates, then test whether the same vulnerability windows recur in independent years and regions. Weekly root-zone estimates and field drainage records would help distinguish short-lived saturation from sustained wet conditions. Spatial and year block resampling could test whether regional evidence holds when nearby counties or shared weather years are resampled together.</p>
+</section>
+</section>
+<section id="research-implications-and-future-directions" class="level2" data-number="8">
+<h2 data-number="8" class="anchored" data-anchor-id="research-implications-and-future-directions"><span class="header-section-number">8</span> Research implications and future directions</h2>
+<p>For crop modelling, the findings suggest testing how simulated yields respond to different orders of water stress. Seasonal rainfall totals offer a poor diagnostic for that purpose. A model could reproduce the total and still miss soil-water depletion or recovery during a sensitive stage. One practical evaluation would compare simulated and recorded yield anomalies under each historical event type, stratified by irrigation and region.</p>
+<p>For monitoring, the study suggests pairing rainfall anomalies with indicators of root-zone water availability and crop development. An unusually wet month may have different implications in a well-drained soil and a field that remains saturated for days. Connecting that contrast to field measurements would help establish when the historical signal can inform decisions.</p>
+</section>
+<section id="reproducibility-and-research-resources" class="level2" data-number="9">
+<h2 data-number="9" class="anchored" data-anchor-id="reproducibility-and-research-resources"><span class="header-section-number">9</span> Reproducibility and research resources</h2>
+<p>The paper names the underlying yield and climate sources. Two verified public entry points are <a href="https://quickstats.nass.usda.gov/">USDA NASS Quick Stats</a> and <a href="https://ldas.gsfc.nasa.gov/nldas/">NASA’s NLDAS portal</a>. The manuscript states that processed figure data and custom analysis code were deposited together on Zenodo. The repository record was inaccessible during verification, so its files and environment could not be checked. The publisher lists supplementary materials on the article page.</p>
+</section>
+<section id="overall-assessment" class="level2" data-number="10">
+<h2 data-number="10" class="anchored" data-anchor-id="overall-assessment"><span class="header-section-number">10</span> Overall assessment</h2>
+<p>The study gives a clearly defined way to examine the agricultural consequences of wet and dry events in sequence. Its strongest evidence concerns the regional differences and the contrast with years dominated by a single kind of extreme. The size of the pooled effect depends on the crop, and the large local estimates need to be read alongside event counts and statistical coverage. The analysis is a useful historical benchmark for crop and hydrology models that represent water stress and recovery through the season.</p>
+</section>
+<section id="citation" class="level2" data-number="11">
+<h2 data-number="11" class="anchored" data-anchor-id="citation"><span class="header-section-number">11</span> Citation</h2>
+<p><strong>APA.</strong> Li, Y., Cheng, L., He, Y., Peter, B. G., Yang, D., &amp; Feng, S. (2026). Crop yield response to drought-pluvial volatility over the contiguous United States. <em>Nature Communications</em>. Advance online publication. https://doi.org/10.1038/s41467-026-79786-x</p>
+<p><strong>DOI.</strong> <a href="https://doi.org/10.1038/s41467-026-79786-x">10.1038/s41467-026-79786-x</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb1-1"><span class="va" style="color: #111111;
+background-color: null;
+font-style: inherit;">@article</span>{<span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">li2026droughtpluvial</span>,</span>
+<span id="cb1-2">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">author</span>  = {Li, Yichan and Cheng, Linyin and He, Yaqian and Peter, Brad G. and Yang, Di and Feng, Song},</span>
+<span id="cb1-3">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">title</span>   = {Crop yield response to drought-pluvial volatility over the contiguous {United States}},</span>
+<span id="cb1-4">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">journal</span> = {Nature Communications},</span>
+<span id="cb1-5">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">year</span>    = {2026},</span>
+<span id="cb1-6">  <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">doi</span>     = {10.1038/s41467-026-79786-x}</span>
+<span id="cb1-7">}</span></code></pre></div></div>
+</section>
+<section id="verification-and-limitations" class="level2" data-number="12">
+<h2 data-number="12" class="anchored" data-anchor-id="verification-and-limitations"><span class="header-section-number">12</span> Verification and limitations</h2>
+<p>This note used the publisher’s article record and full peer-reviewed Article in Press PDF. The paper title, author order, online date and DOI were checked in both. The methods, results and main figure descriptions and captions were inspected. The quantitative examples were checked against the main text. The supplementary PDF and Zenodo files could not be independently inspected, and the analysis was not rerun.</p>
+
+
+<div id="rn-disclosure" class="rn-disclosure">
+<p><strong>About this note.</strong> This reading note was prepared with AI assistance. It contains explanations, summaries and independent interpretations of the original publication that have not been reviewed by the site author and may contain errors or omissions. It does not represent the views of the paper's authors. Please consult and cite the original publication rather than this note.</p>
+</div>
+<div class="rn-pager" aria-label="Reading note navigation">
+<div class="rn-pager-prev">
+<span class="rn-pager-label">← Previous note</span>
+<a href="../../../reading-notes/2026/2026-12-16-boussange-muscari-species-richness/index.html">MuScaRi: Multi-scale species richness estimation with deep learning</a>
+</div>
+<div class="rn-pager-next rn-pager-empty">
+
+</div>
+</div>
+</section>
+
+ ]]></description>
+  <category>Climate change</category>
+  <category>Agroecosystem modelling</category>
+  <guid>https://geonextgis.github.io/reading-notes/2026/2026-12-17-li-crop-yield-drought-pluvial/</guid>
+  <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+  <media:content url="https://geonextgis.github.io/reading-notes/2026/2026-12-17-li-crop-yield-drought-pluvial/methodology.svg" medium="image" type="image/svg+xml"/>
+</item>
 <item>
   <title>MuScaRi: Multi-scale species richness estimation with deep learning</title>
   <link>https://geonextgis.github.io/reading-notes/2026/2026-12-16-boussange-muscari-species-richness/</link>
@@ -294,8 +604,9 @@ font-style: inherit;">doi</span>     = {10.1038/s41467-026-79853-3}</span>
 <span class="rn-pager-label">← Previous note</span>
 <a href="../../../reading-notes/2026/2026-12-15-jiang-diversified-cropping-staple-yields/index.html">Diversified cropping systems substantially increase staple crop yields with context-dependent benefits: a global meta-analysis</a>
 </div>
-<div class="rn-pager-next rn-pager-empty">
-
+<div class="rn-pager-next">
+<span class="rn-pager-label">Next note →</span>
+<a href="../../../reading-notes/2026/2026-12-17-li-crop-yield-drought-pluvial/index.html">Crop yield response to drought-pluvial volatility over the contiguous United States</a>
 </div>
 </div>
 </section>

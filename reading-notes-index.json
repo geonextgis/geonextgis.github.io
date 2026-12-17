@@ -1,7 +1,20 @@
 {
-  "generated": "2026-12-16T06:04:48+00:00",
-  "count": 5,
+  "generated": "2026-12-17T06:07:36+00:00",
+  "count": 6,
   "notes": [
+    {
+      "title": "Crop yield response to drought-pluvial volatility over the contiguous United States",
+      "doi": "10.1038/s41467-026-79786-x",
+      "date": "2026-12-17",
+      "publication-date": "2026-12-05",
+      "journal": "Nature Communications",
+      "categories": [
+        "Climate change",
+        "Agroecosystem modelling"
+      ],
+      "url": "https://geonextgis.github.io/reading-notes/2026/2026-12-17-li-crop-yield-drought-pluvial/",
+      "path": "reading-notes/2026/2026-12-17-li-crop-yield-drought-pluvial/index.qmd"
+    },
     {
       "title": "MuScaRi: Multi-scale species richness estimation with deep learning",
       "doi": "10.1038/s41467-026-79853-3",
